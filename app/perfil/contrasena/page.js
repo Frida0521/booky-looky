@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import { mensajeDeError } from "@/lib/mensajesAuth";
+import Logo from "@/components/Logo";
 
 export default function CambiarContrasena() {
   const [contrasena, setContrasena] = useState("");
@@ -36,7 +37,7 @@ export default function CambiarContrasena() {
   return (
     <main className="inicio">
       <Link href="/biblioteca" className="logo">
-        <span aria-hidden="true">📚</span> Booky Looky
+        <Logo />
       </Link>
 
       {estado === "guardada" ? (
