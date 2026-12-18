@@ -41,7 +41,7 @@ export default async function Sala() {
       <h1 className="titulo-tarjeta">Sala de lectura 🕯️</h1>
       <p>
         Siéntate a leer y mira quién más está leyendo ahora mismo. Nadie te
-        habla: solo os hacéis compañía. ☕
+        habla: solo se hacen compañía. ☕
       </p>
       <SalaEnVivo
         yo={{ id: lectora.sub, nombre: perfil.nombre, avatar: perfil.avatar }}

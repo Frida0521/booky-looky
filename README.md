@@ -39,11 +39,13 @@ booky-looky/
 │   └── lectora/[id]/  ← El perfil público de una lectora…
 │       └── libro/[lecturaId]/ ← …y la página de cada una de sus lecturas
 ├── components/        ← Piezas que se repiten en varias páginas (menú, estanterías)
+├── app/clubes/        ← Los clubes de lectura (lista y página de cada club)
 ├── app/sala/          ← La sala de lectura en vivo (quién lee ahora mismo)
 ├── lib/supabase/      ← Las piezas para hablar con Supabase
 ├── lib/perfil.js      ← Los avatares y cómo leer un perfil
 ├── lib/lecturas.js    ← Los estados de un libro y cómo leer las lecturas
 ├── lib/tablero.js     ← Fondos, tipos de pin y reproductor de playlists
+├── lib/clubes.js      ← Emojis de los clubes y "hace cuánto" de los comentarios
 ├── lib/mensajesAuth.js← Mensajes de error de las cuentas, en español
 ├── supabase/migrations/ ← Instrucciones (SQL) para crear tablas en la base de datos
 ├── proxy.js           ← El "portero" que revisa la sesión antes de cada página
@@ -96,6 +98,12 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   📖 Leyendo ahora, pulsas "Sentarme a leer" y apareces al momento en la pantalla
   de las demás, con tu libro y cuánto tiempo llevas leyendo. Al cerrar la pestaña
   o pulsar "Terminar por hoy" te levantas sola. No se guarda nada en la base de datos.
+- **`clubes/page.js`**: todos los **clubes de lectura** y el formulario para crear
+  uno (nombre, emoji, libro y descripción). Quien crea un club entra en él sola.
+- **`clubes/[id]/page.js`**: la página de un club: el libro que están leyendo,
+  las lectoras del club (👑 = la creadora), el botón **Unirme / Salirme** y los
+  **comentarios**. Solo las miembros pueden comentar; la creadora puede borrar el club.
+- **`clubes/acciones.js`**: crear un club, unirse, salirse, comentar y borrar.
 - **`comunidad/page.js`**: todas las lectoras con perfil. Pulsa una para ver el suyo.
 - **`lectora/[id]/page.js`**: el **perfil público** de una lectora con sus estanterías.
   Los corchetes `[id]` significan "aquí va el id de la lectora": una sola página
@@ -118,7 +126,7 @@ Piezas que reutilizamos para conectarnos a Supabase:
 
 ### 📁 `components/`
 Piezas reutilizables:
-- **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Comunidad).
+- **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Clubes, Comunidad).
 - **`SalaEnVivo.js`**: la parte "en vivo" de la sala. Usa **Supabase Realtime
   Presence**: una especie de "lista de asistencia" que Supabase mantiene al día
   y avisa a todas cuando alguien entra o sale.
@@ -135,12 +143,14 @@ verlos (¡es una red social!), pero cada una solo añade, cambia o borra los suy
 tabla de **pines** (solo puedes pegar pines en tus propias lecturas).
 `..._sala_de_lectura.sql` no crea tablas: dice que solo las lectoras con sesión
 pueden entrar a la sala en vivo y ver quién está leyendo.
+`..._clubes.sql` crea los **clubes**, sus **miembros** y sus **comentarios**: todas
+los ven, pero solo las miembros comentan y solo la creadora borra su club.
 Se ejecutan una sola vez, **en orden**, en Supabase → **SQL Editor** (ver abajo).
 
 ### 📄 `proxy.js`
 El "portero" de la web: se ejecuta antes de cada página. Renueva la sesión
 de la lectora para que no se cierre sola y no deja pasar a las páginas privadas
-(biblioteca, perfil, sala, comunidad…) a quien no haya entrado.
+(biblioteca, perfil, sala, clubes, comunidad…) a quien no haya entrado.
 
 ### 📁 `public/`
 Aquí irán las imágenes (por ejemplo, un logo dibujado o ilustraciones).
@@ -229,4 +239,4 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 2. ~~Guardar libros y verlos en perfiles públicos (red social de libros).~~ ✅
 3. ~~Visión board de cada lectura: fondo temático, pines (💡❤️😭🤔🔥) y playlist.~~ ✅
 4. ~~Sala de lectura: quién está leyendo ahora mismo.~~ ✅
-5. Clubes de lectura y comentarios.
+5. ~~Clubes de lectura y comentarios.~~ ✅
