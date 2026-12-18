@@ -1,5 +1,6 @@
 -- Tabla de lecturas: los libros de cada lectora y en qué estado están.
 -- Cómo usarla: copia todo este archivo en Supabase → SQL Editor y pulsa "Run".
+-- Se puede ejecutar más de una vez sin problema.
 
 create table if not exists public.lecturas (
   id uuid primary key default gen_random_uuid(),
@@ -21,23 +22,27 @@ create index if not exists lecturas_lectora_id_idx on public.lecturas (lectora_i
 alter table public.lecturas enable row level security;
 
 -- Es una red social: las lectoras con sesión pueden ver las lecturas de todas.
+drop policy if exists "Lectoras con sesión ven las lecturas" on public.lecturas;
 create policy "Lectoras con sesión ven las lecturas"
   on public.lecturas for select
   to authenticated
   using (true);
 
 -- Pero cada una solo añade, cambia o borra SUS libros.
+drop policy if exists "Cada lectora añade sus libros" on public.lecturas;
 create policy "Cada lectora añade sus libros"
   on public.lecturas for insert
   to authenticated
   with check ((select auth.uid()) = lectora_id);
 
+drop policy if exists "Cada lectora edita sus libros" on public.lecturas;
 create policy "Cada lectora edita sus libros"
   on public.lecturas for update
   to authenticated
   using ((select auth.uid()) = lectora_id)
   with check ((select auth.uid()) = lectora_id);
 
+drop policy if exists "Cada lectora borra sus libros" on public.lecturas;
 create policy "Cada lectora borra sus libros"
   on public.lecturas for delete
   to authenticated
