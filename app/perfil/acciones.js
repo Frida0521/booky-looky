@@ -32,7 +32,10 @@ export async function guardarPerfil(formulario) {
     libro_favorito: libroFavorito || null,
     actualizado_en: new Date().toISOString(),
   });
-  if (error) redirect("/perfil?error=guardar");
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect("/perfil?error=guardar");
+  }
 
   redirect("/biblioteca");
 }

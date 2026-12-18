@@ -38,7 +38,10 @@ export async function agregarLectura(formulario) {
     estado,
     portada_url: portada || null,
   });
-  if (error) redirect("/biblioteca?error=guardar");
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect("/biblioteca?error=guardar");
+  }
 
   revalidatePath("/biblioteca");
 }

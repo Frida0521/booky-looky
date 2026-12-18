@@ -57,7 +57,10 @@ export async function crearClub(formulario) {
     })
     .select("id")
     .single();
-  if (error) redirect("/clubes?error=guardar");
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect("/clubes?error=guardar");
+  }
 
   // Quien crea el club entra en él automáticamente
   await supabase
@@ -107,7 +110,10 @@ export async function comentar(formulario) {
   const { error } = await supabase
     .from("comentarios_club")
     .insert({ club_id: clubId, lectora_id: lectoraId, texto });
-  if (error) redirect(`/clubes/${clubId}?error=guardar`);
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect(`/clubes/${clubId}?error=guardar`);
+  }
 
   revalidatePath(`/clubes/${clubId}`);
 }
@@ -136,7 +142,10 @@ export async function borrarClub(formulario) {
     .delete()
     .eq("id", clubId)
     .eq("creadora_id", lectoraId);
-  if (error) redirect(`/clubes/${clubId}?error=guardar`);
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect(`/clubes/${clubId}?error=guardar`);
+  }
 
   revalidatePath("/clubes");
   redirect("/clubes");

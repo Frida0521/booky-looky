@@ -44,7 +44,10 @@ export async function guardarTablero(formulario) {
     })
     .eq("id", lecturaId)
     .eq("lectora_id", lectoraId);
-  if (error) redirect(`${ruta}?error=guardar`);
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect(`${ruta}?error=guardar`);
+  }
 
   revalidatePath(ruta);
   redirect(ruta);
@@ -73,7 +76,10 @@ export async function agregarPin(formulario) {
     pagina: pagina || null,
     texto,
   });
-  if (error) redirect(`${ruta}?error=guardar`);
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect(`${ruta}?error=guardar`);
+  }
 
   revalidatePath(ruta);
 }
