@@ -7,7 +7,8 @@ import { leerPerfil } from "@/lib/perfil";
 import { leerLecturas } from "@/lib/lecturas";
 import Navegacion from "@/components/Navegacion";
 import SalaEnVivo from "@/components/SalaEnVivo";
-import RegistroLectura, { duracionBonita } from "@/components/RegistroLectura";
+import RegistroLectura from "@/components/RegistroLectura";
+import { duracionBonita } from "@/lib/tiempo";
 
 // Una sesión olvidada abierta más de 12 horas ya no se muestra en la sala
 const HORAS_MAXIMAS = 12;
