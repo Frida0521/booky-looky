@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
+import { duracionBonita } from "@/lib/tiempo";
 
 const nadaQueEscuchar = () => () => {};
 // true en el navegador, false en el servidor
@@ -11,12 +12,6 @@ function useEnNavegador() {
   return useSyncExternalStore(nadaQueEscuchar, () => true, () => false);
 }
 
-// 65 → "1 h 5 min"
-export function duracionBonita(minutos) {
-  if (minutos < 60) return `${minutos} min`;
-  const resto = minutos % 60;
-  return `${Math.floor(minutos / 60)} h${resto ? ` ${resto} min` : ""}`;
-}
 
 const minutosDe = (s) =>
   Math.round((new Date(s.terminada_en) - new Date(s.empezada_en)) / 60000);
