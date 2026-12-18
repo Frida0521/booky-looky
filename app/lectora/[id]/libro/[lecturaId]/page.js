@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { esIdValido, leerPerfil } from "@/lib/perfil";
-import { colorDelLibro, nombreEstado } from "@/lib/lecturas";
+import { nombreEstado } from "@/lib/lecturas";
+import Portada from "@/components/Portada";
 import { FONDOS, TIPOS_PIN, reproductorDe, tipoPin } from "@/lib/tablero";
 import Navegacion from "@/components/Navegacion";
 import { agregarPin, guardarTablero, quitarPin } from "./acciones";
@@ -27,7 +28,7 @@ export default async function PaginaLectura({ params, searchParams }) {
 
   const { data: lectura, error: errorLectura } = await supabase
     .from("lecturas")
-    .select("titulo, autora, estado, fondo, playlist_url, resena")
+    .select("titulo, autora, estado, fondo, playlist_url, resena, portada_url")
     .eq("id", lecturaId)
     .eq("lectora_id", id)
     .maybeSingle();
@@ -77,13 +78,11 @@ export default async function PaginaLectura({ params, searchParams }) {
       {/* El tablero: todo lo que está dentro lleva el fondo temático */}
       <div className={`tablero fondo-${fondo}`}>
         <article className="tarjeta tarjeta-ancha lectura">
-          <div
-            className="libro-portada libro-portada-grande"
-            style={{ background: colorDelLibro(lectura.titulo) }}
-            aria-hidden="true"
-          >
-            <span className="libro-titulo">{lectura.titulo}</span>
-          </div>
+          <Portada
+            titulo={lectura.titulo}
+            portadaUrl={lectura.portada_url}
+            className="libro-portada-grande"
+          />
           <div className="lectura-datos">
             <h1 className="titulo-tarjeta">{lectura.titulo}</h1>
             {lectura.autora && <p>de {lectura.autora}</p>}

@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { esIdValido } from "@/lib/perfil";
 import { EMOJIS_CLUB } from "@/lib/clubes";
+import { esPortadaValida } from "@/lib/portadas";
 
 async function lectoraConSesion() {
   const supabase = await crearClienteServidor();
@@ -28,6 +29,7 @@ export async function crearClub(formulario) {
   const descripcion = String(formulario.get("descripcion") ?? "").trim();
   const libroTitulo = String(formulario.get("libro_titulo") ?? "").trim();
   const libroAutora = String(formulario.get("libro_autora") ?? "").trim();
+  const portada = String(formulario.get("portada_url") ?? "");
 
   const datosValidos =
     nombre.length >= 1 &&
@@ -36,7 +38,8 @@ export async function crearClub(formulario) {
     descripcion.length <= 300 &&
     libroTitulo.length >= 1 &&
     libroTitulo.length <= 150 &&
-    libroAutora.length <= 100;
+    libroAutora.length <= 100 &&
+    (portada === "" || esPortadaValida(portada));
   if (!datosValidos) redirect("/clubes?error=datos");
 
   const { supabase, lectoraId } = await lectoraConSesion();
@@ -49,6 +52,7 @@ export async function crearClub(formulario) {
       descripcion: descripcion || null,
       libro_titulo: libroTitulo,
       libro_autora: libroAutora || null,
+      portada_url: portada || null,
       creadora_id: lectoraId,
     })
     .select("id")

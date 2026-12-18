@@ -45,6 +45,7 @@ booky-looky/
 ├── lib/perfil.js      ← Los avatares y cómo leer un perfil
 ├── lib/lecturas.js    ← Los estados de un libro y cómo leer las lecturas
 ├── lib/tablero.js     ← Fondos, tipos de pin y reproductor de playlists
+├── lib/portadas.js   ← Buscar libros y portadas en Open Library
 ├── lib/clubes.js      ← Emojis de los clubes y "hace cuánto" de los comentarios
 ├── lib/mensajesAuth.js← Mensajes de error de las cuentas, en español
 ├── supabase/migrations/ ← Instrucciones (SQL) para crear tablas en la base de datos
@@ -127,6 +128,10 @@ Piezas que reutilizamos para conectarnos a Supabase:
 ### 📁 `components/`
 Piezas reutilizables:
 - **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Clubes, Comunidad).
+- **`BuscadorLibro.js`**: los campos "Título" y "Autor/a" con buscador. Mientras
+  escribes, enseña libros de **Open Library** (una biblioteca abierta y gratis) con
+  su portada; si eliges uno, rellena el autor/a y guarda la portada.
+- **`Portada.js`**: dibuja la portada real de un libro, o el rectángulo de color si no tiene.
 - **`SalaEnVivo.js`**: la parte "en vivo" de la sala. Usa **Supabase Realtime
   Presence**: una especie de "lista de asistencia" que Supabase mantiene al día
   y avisa a todas cuando alguien entra o sale.
@@ -145,6 +150,8 @@ tabla de **pines** (solo puedes pegar pines en tus propias lecturas).
 pueden entrar a la sala en vivo y ver quién está leyendo.
 `..._clubes.sql` crea los **clubes**, sus **miembros** y sus **comentarios**: todas
 los ven, pero solo las miembros comentan y solo la creadora borra su club.
+`..._portadas.sql` añade la portada a los libros y a los clubes (solo acepta
+portadas de Open Library).
 Se ejecutan una sola vez, **en orden**, en Supabase → **SQL Editor** (ver abajo).
 
 ### 📄 `proxy.js`
@@ -240,3 +247,4 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 3. ~~Visión board de cada lectura: fondo temático, pines (💡❤️😭🤔🔥) y playlist.~~ ✅
 4. ~~Sala de lectura: quién está leyendo ahora mismo.~~ ✅
 5. ~~Clubes de lectura y comentarios.~~ ✅
+6. ~~Portadas reales de los libros.~~ ✅

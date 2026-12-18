@@ -371,7 +371,18 @@ a.boton-secundario {
   transition: transform 0.15s;
 }
 
-a.libro-portada:hover {
+.libro-enlace {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.libro-enlace .libro-portada {
+  display: flex;
+}
+
+.libro-enlace:hover .libro-portada,
+.libro-enlace:focus-visible .libro-portada {
   transform: translateY(-4px) rotate(-1deg);
 }
 
@@ -933,4 +944,117 @@ a.libro-portada:hover {
 /* En tarjetas anchas, los botones de emoji no se estiran */
 .tarjeta-ancha .avatares {
   grid-template-columns: repeat(auto-fill, 3.75rem);
+}
+
+/* ---------- Portadas reales ---------- */
+.libro-portada.con-foto {
+  padding: 0;
+  overflow: hidden;
+  background: var(--crema);
+}
+
+.libro-portada.con-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.libro-club-cabecera {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.libro-portada-club {
+  width: 6rem;
+  flex-shrink: 0;
+}
+
+/* El buscador de libros (título con sugerencias) */
+.buscador-libro {
+  position: relative;
+}
+
+.resultados-libro {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  min-width: 18rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  background: #fffdf8;
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 1rem;
+  box-shadow: 0 5px 0 var(--cafe-chocolate);
+}
+
+.resultados-libro ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resultados-libro li button {
+  width: 100%;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.4rem;
+  font: inherit;
+  color: var(--cafe-chocolate);
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.resultados-libro li button:hover,
+.resultados-libro li button:focus-visible {
+  background: var(--amarillo-mantequilla);
+}
+
+.resultados-libro li button > span:last-child {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+.resultados-libro img,
+.sin-portada {
+  width: 2.5rem;
+  height: 3.75rem;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 2px solid var(--cafe-chocolate);
+  border-radius: 0.25rem;
+  display: grid;
+  place-items: center;
+  background: var(--crema);
+}
+
+.resultado-aviso {
+  margin: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.portada-elegida {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.portada-elegida img {
+  width: 2.25rem;
+  height: 3.4rem;
+  object-fit: cover;
+  border: 2px solid var(--cafe-chocolate);
+  border-radius: 0.25rem;
 }
