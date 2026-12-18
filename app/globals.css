@@ -1368,3 +1368,92 @@ a.boton-secundario {
 .mi-sesion > div:first-child {
   flex: 1 1 18rem;
 }
+
+/* ---------- Registro de lectura de la sala ---------- */
+.pestana[aria-current="page"] {
+  background: var(--rosa-fresa);
+}
+
+a.pestana {
+  text-align: center;
+  text-decoration: none;
+}
+
+.registro-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.registro-cabecera .estanteria-titulo {
+  margin: 0;
+}
+
+.registro-pestanas {
+  min-width: 14rem;
+}
+
+.registro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.registro-fecha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.35rem;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.1rem;
+  border-bottom: 3px dotted var(--cafe-chocolate);
+}
+
+.registro-fecha > span:first-child::first-letter {
+  text-transform: uppercase;
+}
+
+.registro-total {
+  font-family: var(--fuente-texto), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.registro-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.registro-fila {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.9rem;
+  background: var(--crema);
+}
+
+.registro-quien,
+.registro-tiempo {
+  display: flex;
+  flex-direction: column;
+}
+
+.registro-quien {
+  flex: 1;
+  min-width: 0;
+}
+
+.registro-tiempo {
+  align-items: flex-end;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

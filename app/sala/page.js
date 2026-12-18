@@ -7,6 +7,7 @@ import { leerPerfil } from "@/lib/perfil";
 import { leerLecturas } from "@/lib/lecturas";
 import Navegacion from "@/components/Navegacion";
 import SalaEnVivo from "@/components/SalaEnVivo";
+import RegistroLectura, { duracionBonita } from "@/components/RegistroLectura";
 
 // Una sesión olvidada abierta más de 12 horas ya no se muestra en la sala
 const HORAS_MAXIMAS = 12;
@@ -19,15 +20,15 @@ const MENSAJES_ERROR = {
   guardar: "No pudimos guardar tu sesión. Inténtalo de nuevo en un ratito. 🌷",
 };
 
-// "1 h 5 min", "25 min"
-function duracionBonita(minutos) {
-  if (minutos < 60) return `${minutos} min`;
-  const resto = minutos % 60;
-  return `${Math.floor(minutos / 60)} h${resto ? ` ${resto} min` : ""}`;
+// El registro enseña lo leído en los últimos 30 días
+const DIAS_REGISTRO = 30;
+function inicioRegistro() {
+  return new Date(Date.now() - DIAS_REGISTRO * 24 * 60 * 60 * 1000).toISOString();
 }
 
 export default async function Sala({ searchParams }) {
-  const { error, leido } = await searchParams;
+  const { error, leido, registro } = await searchParams;
+  const soloMias = registro === "mias";
 
   const supabase = await crearClienteServidor();
   const { data } = await supabase.auth.getClaims();
@@ -51,7 +52,16 @@ export default async function Sala({ searchParams }) {
     );
   }
 
-  const [{ lecturas }, { data: sesiones, error: errorSesiones }] = await Promise.all([
+  let consultaRegistro = supabase
+    .from("sesiones_lectura")
+    .select("id, lectora_id, lectura_id, titulo, empezada_en, terminada_en, perfiles(nombre, avatar, foto_url)")
+    .not("terminada_en", "is", null)
+    .gte("empezada_en", inicioRegistro())
+    .order("empezada_en", { ascending: false })
+    .limit(300);
+  if (soloMias) consultaRegistro = consultaRegistro.eq("lectora_id", lectora.sub);
+
+  const [{ lecturas }, { data: sesiones, error: errorSesiones }, { data: terminadas }] = await Promise.all([
     leerLecturas(supabase, lectora.sub),
     supabase
       .from("sesiones_lectura")
@@ -59,7 +69,13 @@ export default async function Sala({ searchParams }) {
       .is("terminada_en", null)
       .gte("empezada_en", limiteSesiones())
       .order("empezada_en", { ascending: true }),
+    consultaRegistro,
   ]);
+
+  // Quitamos las sesiones de menos de 1 minuto (seguramente fue sin querer)
+  const registroLectura = (terminadas ?? []).filter(
+    (s) => new Date(s.terminada_en) - new Date(s.empezada_en) >= 60000
+  );
   const faltaTabla = Boolean(errorSesiones);
 
   const leyendo = lecturas
@@ -101,6 +117,32 @@ export default async function Sala({ searchParams }) {
         sesiones={sesiones ?? []}
         desactivada={faltaTabla}
       />
+
+      <section className="tarjeta tarjeta-ancha" id="registro" aria-labelledby="titulo-registro">
+        <div className="registro-cabecera">
+          <h2 id="titulo-registro" className="estanteria-titulo">
+            📜 Registro de lectura
+          </h2>
+          <nav className="pestanas registro-pestanas" aria-label="Filtrar el registro">
+            <Link
+              href="/sala#registro"
+              className="pestana"
+              aria-current={soloMias ? undefined : "page"}
+            >
+              Todas
+            </Link>
+            <Link
+              href="/sala?registro=mias#registro"
+              className="pestana"
+              aria-current={soloMias ? "page" : undefined}
+            >
+              Solo yo
+            </Link>
+          </nav>
+        </div>
+        <p className="opcional">Lo leído en la sala en los últimos {DIAS_REGISTRO} días.</p>
+        <RegistroLectura sesiones={registroLectura} />
+      </section>
     </main>
   );
 }

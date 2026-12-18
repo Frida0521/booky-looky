@@ -101,7 +101,9 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   al momento en la pantalla de las demás, cada una con su cronómetro. Si cierras la
   pestaña, **tu cronómetro sigue** (sale «🌙 pestaña cerrada») hasta que pulses
   "Terminar por hoy"; entonces te dice cuánto leíste. Una sesión olvidada más de
-  12 horas deja de mostrarse.
+  12 horas deja de mostrarse. Abajo está el **📜 Registro de lectura**: quién leyó,
+  qué libro, cuánto tiempo y a qué hora, agrupado por día (últimos 30 días), con
+  pestañas «Todas» y «Solo yo».
 - **`sala/acciones.js`**: empezar y terminar una sesión de lectura.
 - **`clubes/page.js`**: todos los **clubes de lectura** y el formulario para crear
   uno (nombre, emoji, libro y descripción). Quien crea un club entra en él sola.
@@ -143,6 +145,8 @@ Piezas reutilizables:
   📝 texto, 🔠 título, • lista, ❝ cita, 💡 nota destacada y ➖ separador. La dueña
   puede editar (✏️), subir (↑), bajar (↓) o borrar (🗑️) cada bloque.
 - **`Portada.js`**: dibuja la portada real de un libro, o el rectángulo de color si no tiene.
+- **`RegistroLectura.js`**: el registro de la sala, con las fechas y horas en la
+  zona horaria de tu dispositivo.
 - **`SalaEnVivo.js`**: la parte "en vivo" de la sala: los cronómetros que avanzan
   cada segundo, **Supabase Realtime** (avisa al momento cuando alguien empieza o
   termina) y **Presence** (una "lista de asistencia" para saber quién tiene la sala
