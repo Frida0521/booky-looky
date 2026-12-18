@@ -10,6 +10,7 @@ export default function Navegacion() {
       <div className="navegacion-enlaces">
         <Link href="/biblioteca">Mi biblioteca</Link>
         <Link href="/sala">Sala de lectura</Link>
+        <Link href="/clubes">Clubes</Link>
         <Link href="/comunidad">Comunidad</Link>
       </div>
     </nav>

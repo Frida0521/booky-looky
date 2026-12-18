@@ -841,3 +841,96 @@ a.libro-portada:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Clubes de lectura ---------- */
+.fila-dos {
+  grid-template-columns: 1fr 1fr;
+}
+
+.libro-del-club {
+  border-left: 1rem solid var(--color-libro, var(--rosa-fresa));
+}
+
+.libro-del-club p {
+  margin: 0.2rem 0;
+}
+
+.titulo-libro-club {
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.acciones-club {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.miembros-club {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.miembro-club {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  background: #fffdf8;
+  border: 2px solid var(--cafe-chocolate);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.miembro-club:hover {
+  background: var(--amarillo-mantequilla);
+}
+
+.comentarios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.comentario {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: #fffdf8;
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 1.25rem;
+  padding: 0.8rem 1.1rem;
+}
+
+.comentario p {
+  margin: 0;
+}
+
+.comentario-texto {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 0.2rem !important;
+}
+
+.borrar-club {
+  margin-top: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .fila-dos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* En tarjetas anchas, los botones de emoji no se estiran */
+.tarjeta-ancha .avatares {
+  grid-template-columns: repeat(auto-fill, 3.75rem);
+}
