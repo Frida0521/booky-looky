@@ -71,3 +71,31 @@ export async function terminarSesion() {
   revalidatePath("/sala");
   redirect(`/sala?leido=${minutos}`);
 }
+
+// ---------- Chat grupal de la sala ----------
+
+export async function enviarMensajeSala(formulario) {
+  const texto = String(formulario.get("texto") ?? "").trim();
+  if (texto.length < 1 || texto.length > 1000) return;
+
+  const { supabase, lectoraId } = await lectoraConSesion();
+  const { error } = await supabase
+    .from("mensajes_sala")
+    .insert({ lectora_id: lectoraId, texto });
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect("/sala?error=chat#chat");
+  }
+
+  revalidatePath("/sala");
+}
+
+export async function borrarMensajeSala(formulario) {
+  const id = String(formulario.get("id") ?? "");
+  if (!esIdValido(id)) return;
+
+  const { supabase, lectoraId } = await lectoraConSesion();
+  await supabase.from("mensajes_sala").delete().eq("id", id).eq("lectora_id", lectoraId);
+
+  revalidatePath("/sala");
+}
