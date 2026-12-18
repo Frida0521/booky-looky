@@ -1,4 +1,6 @@
 // La página de inicio: lo que ves al entrar en la web.
+import Link from "next/link";
+
 export default function Inicio() {
   return (
     <main className="inicio">
@@ -13,10 +15,10 @@ export default function Inicio() {
         favoritos con otras lectoras.
       </p>
 
-      {/* Por ahora el botón no hace nada. Más adelante abrirá tu cuenta. */}
-      <button type="button" className="boton-rosa">
+      {/* El botón lleva a la página para entrar con tu correo */}
+      <Link href="/entrar" className="boton-rosa">
         Sentarme a leer
-      </button>
+      </Link>
     </main>
   );
 }
