@@ -1,139 +1,130 @@
 "use client";
-// La parte "en vivo" de la sala: se conecta a Supabase Realtime y muestra,
-// al momento, quién está sentada leyendo. No se guarda nada: si cierras la
-// pestaña, desapareces de la sala sola.
-import { useEffect, useRef, useState } from "react";
+// La parte "en vivo" de la sala de lectura.
+// - Las sesiones (quién lee y desde cuándo) se guardan en la base de datos, así el
+//   cronómetro sigue aunque cierres la pestaña, hasta que pulses "Terminar por hoy".
+// - Supabase Realtime nos avisa al momento cuando alguien empieza o termina.
+// - "Presence" nos dice quién tiene la sala abierta ahora mismo (puntito verde).
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import { colorDelLibro } from "@/lib/lecturas";
+import { empezarSesion, terminarSesion } from "@/app/sala/acciones";
 import Avatar from "@/components/Avatar";
 
-const CANAL = "sala-de-lectura";
+const CANAL_PRESENCIA = "sala-de-lectura";
 
-// "hace 5 min", "hace 1 h 20 min"...
-function tiempoLeyendo(desde, ahora) {
-  const minutos = Math.max(0, Math.floor((ahora - new Date(desde)) / 60000));
-  if (minutos < 1) return "acaba de sentarse";
-  if (minutos < 60) return `lleva ${minutos} min`;
-  const horas = Math.floor(minutos / 60);
-  const resto = minutos % 60;
-  return `lleva ${horas} h${resto ? ` ${resto} min` : ""}`;
+// 3725 segundos → "1:02:05"
+function cronometro(desde, ahora) {
+  const total = Math.max(0, Math.floor((ahora - new Date(desde)) / 1000));
+  const horas = Math.floor(total / 3600);
+  const minutos = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+  const segundos = String(total % 60).padStart(2, "0");
+  return `${horas}:${minutos}:${segundos}`;
 }
 
-export default function SalaEnVivo({ yo, libros }) {
-  const [conexion, setConexion] = useState("conectando"); // conectando | lista | error
-  const [lectoras, setLectoras] = useState([]);
-  const [libroId, setLibroId] = useState(libros[0]?.id ?? "");
-  const [sentada, setSentada] = useState(false);
+export default function SalaEnVivo({ yo, libros, sesiones, desactivada }) {
+  const router = useRouter();
   const [ahora, setAhora] = useState(() => Date.now());
-  const canalRef = useRef(null);
+  const [enLaSala, setEnLaSala] = useState(() => new Set());
+  const [conexion, setConexion] = useState("conectando"); // conectando | lista | error
 
-  // Conectarse a la sala al abrir la página (y salir al cerrarla)
+  const miSesion = sesiones.find((s) => s.lectora_id === yo.id);
+
+  // El cronómetro: avanza cada segundo
+  useEffect(() => {
+    const intervalo = setInterval(() => setAhora(Date.now()), 1000);
+    return () => clearInterval(intervalo);
+  }, []);
+
+  // Conexión en vivo con Supabase
   useEffect(() => {
     const supabase = crearClienteNavegador();
-    let canal;
+    let canales = [];
     let cancelado = false;
 
     async function conectar() {
-      // La sala es privada: le pasamos a Realtime la sesión de la lectora
       await supabase.realtime.setAuth();
       if (cancelado) return;
 
-      canal = supabase.channel(CANAL, {
-        config: { private: true, presence: { key: yo.id } },
-      });
-      canalRef.current = canal;
-
-      canal
-        .on("presence", { event: "sync" }, () => {
-          const estado = canal.presenceState();
-          const lista = Object.values(estado)
-            .map((datos) => datos[datos.length - 1])
-            .filter(Boolean)
-            .sort((a, b) => new Date(a.desde) - new Date(b.desde));
-          setLectoras(lista);
-        })
+      // 1. Cambios en las sesiones: alguien se sentó o terminó → recargamos la lista
+      const cambios = supabase
+        .channel("sala-cambios")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "sesiones_lectura" },
+          () => router.refresh()
+        )
         .subscribe((estado) => {
           if (estado === "SUBSCRIBED") setConexion("lista");
-          if (estado === "CHANNEL_ERROR" || estado === "TIMED_OUT")
-            setConexion("error");
+          if (estado === "CHANNEL_ERROR" || estado === "TIMED_OUT") setConexion("error");
         });
+
+      // 2. Quién tiene la sala abierta ahora mismo
+      const presencia = supabase.channel(CANAL_PRESENCIA, {
+        config: { private: true, presence: { key: yo.id } },
+      });
+      presencia
+        .on("presence", { event: "sync" }, () => {
+          setEnLaSala(new Set(Object.keys(presencia.presenceState())));
+        })
+        .subscribe(async (estado) => {
+          if (estado === "SUBSCRIBED") await presencia.track({ id: yo.id });
+        });
+
+      canales = [cambios, presencia];
     }
 
     conectar();
     return () => {
       cancelado = true;
-      canalRef.current = null;
-      if (canal) supabase.removeChannel(canal);
+      canales.forEach((canal) => supabase.removeChannel(canal));
     };
-  }, [yo.id]);
-
-  // El reloj de "lleva X min" se actualiza cada medio minuto
-  useEffect(() => {
-    const intervalo = setInterval(() => setAhora(Date.now()), 30000);
-    return () => clearInterval(intervalo);
-  }, []);
-
-  async function sentarme(evento) {
-    evento.preventDefault();
-    const libro = libros.find((l) => l.id === libroId);
-    if (!canalRef.current || !libro) return;
-    await canalRef.current.track({
-      id: yo.id,
-      nombre: yo.nombre,
-      avatar: yo.avatar,
-      foto_url: yo.foto_url,
-      libro,
-      desde: new Date().toISOString(),
-    });
-    setSentada(true);
-  }
-
-  async function levantarme() {
-    await canalRef.current?.untrack();
-    setSentada(false);
-  }
+  }, [yo.id, router]);
 
   return (
     <>
       <section className="tarjeta tarjeta-ancha">
         {conexion === "error" && (
           <p className="aviso" role="alert">
-            No pudimos abrir la sala. Si es la primera vez, falta ejecutar el
-            SQL de la sala en Supabase (mira el README). Si no, recarga la
-            página en un ratito. 🌷
+            No pudimos conectar la sala en vivo. Recarga la página en un ratito. 🌷
           </p>
         )}
 
-        {libros.length === 0 ? (
+        {miSesion ? (
+          <div className="mi-sesion">
+            <div>
+              <p className="etiqueta">📖 Estás leyendo</p>
+              <p className="titulo-libro-club">{miSesion.titulo}</p>
+              <p className="opcional">
+                Puedes cerrar la pestaña: el cronómetro sigue contando hasta que
+                pulses «Terminar por hoy». 🕯️
+              </p>
+            </div>
+            <div className="mi-cronometro">
+              <p className="cronometro-grande" suppressHydrationWarning>
+                {cronometro(miSesion.empezada_en, ahora)}
+              </p>
+              <form action={terminarSesion}>
+                <button type="submit" className="boton-secundario">
+                  Terminar por hoy
+                </button>
+              </form>
+            </div>
+          </div>
+        ) : libros.length === 0 ? (
           <p>
             Para sentarte necesitas un libro en tu estantería de{" "}
             <strong>📖 Leyendo ahora</strong>.{" "}
             <Link href="/biblioteca">Añádelo en tu biblioteca</Link>.
           </p>
-        ) : sentada ? (
-          <div className="sentada">
-            <p>
-              Estás leyendo{" "}
-              <strong>{libros.find((l) => l.id === libroId)?.titulo}</strong>.
-              Deja esta pestaña abierta mientras lees. 📖✨
-            </p>
-            <button type="button" className="boton-secundario" onClick={levantarme}>
-              Terminar por hoy
-            </button>
-          </div>
         ) : (
-          <form className="fila-sala" onSubmit={sentarme}>
+          <form className="fila-sala" action={empezarSesion}>
             <div className="campo-con-etiqueta">
-              <label htmlFor="libro" className="etiqueta">
+              <label htmlFor="lectura_id" className="etiqueta">
                 ¿Qué vas a leer?
               </label>
-              <select
-                id="libro"
-                className="campo"
-                value={libroId}
-                onChange={(e) => setLibroId(e.target.value)}
-              >
+              <select id="lectura_id" name="lectura_id" className="campo">
                 {libros.map((l) => (
                   <option key={l.id} value={l.id}>
                     {l.titulo}
@@ -142,50 +133,58 @@ export default function SalaEnVivo({ yo, libros }) {
                 ))}
               </select>
             </div>
-            <button
-              type="submit"
-              className="boton-rosa"
-              disabled={conexion !== "lista"}
-            >
-              {conexion === "conectando" ? "Abriendo la sala…" : "Sentarme a leer"}
+            <button type="submit" className="boton-rosa" disabled={desactivada}>
+              Sentarme a leer ⏱️
             </button>
           </form>
         )}
       </section>
 
-      <h2 className="estanteria-titulo">
-        Leyendo ahora {conexion === "lista" && `(${lectoras.length})`}
-      </h2>
+      <h2 className="estanteria-titulo">Leyendo ahora ({sesiones.length})</h2>
 
-      {conexion === "lista" && lectoras.length === 0 && (
+      {sesiones.length === 0 && (
         <p className="estanteria-vacia">
           La sala está tranquila… ¡siéntate tú primero! 🕯️
         </p>
       )}
 
       <ul className="lista-lectoras">
-        {lectoras.map((l) => (
-          <li key={l.id}>
-            <Link
-              href={`/lectora/${l.id}/libro/${l.libro?.id}`}
-              className="tarjeta-lectora tarjeta-en-sala"
-              style={{ "--color-libro": colorDelLibro(l.libro?.titulo ?? "") }}
-            >
-              <Avatar perfil={l} />
-              <span>
-                <strong>
-                  {l.nombre}
-                  {l.id === yo.id && " (tú)"}
-                </strong>
-                <span className="dato-lectora">📖 {l.libro?.titulo}</span>
-                <span className="dato-lectora tiempo-leyendo">
-                  <span className="punto-en-vivo" aria-hidden="true" />{" "}
-                  {tiempoLeyendo(l.desde, ahora)}
+        {sesiones.map((s) => {
+          const conectada = enLaSala.has(s.lectora_id);
+          const enlace = s.lectura_id
+            ? `/lectora/${s.lectora_id}/libro/${s.lectura_id}`
+            : `/lectora/${s.lectora_id}`;
+          return (
+            <li key={s.id}>
+              <Link
+                href={enlace}
+                className="tarjeta-lectora tarjeta-en-sala"
+                style={{ "--color-libro": colorDelLibro(s.titulo) }}
+              >
+                <Avatar perfil={s.perfiles} />
+                <span>
+                  <strong>
+                    {s.perfiles?.nombre ?? "Una lectora"}
+                    {s.lectora_id === yo.id && " (tú)"}
+                  </strong>
+                  <span className="dato-lectora">📖 {s.titulo}</span>
+                  <span className="cronometro" suppressHydrationWarning>
+                    ⏱️ {cronometro(s.empezada_en, ahora)}
+                  </span>
+                  <span className="dato-lectora tiempo-leyendo">
+                    {conectada ? (
+                      <>
+                        <span className="punto-en-vivo" aria-hidden="true" /> en la sala
+                      </>
+                    ) : (
+                      "🌙 pestaña cerrada"
+                    )}
+                  </span>
                 </span>
-              </span>
-            </Link>
-          </li>
-        ))}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

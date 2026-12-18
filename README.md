@@ -97,9 +97,12 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   ✅ Terminados y 🌱 Quiero leer. Si aún no tienes perfil, te invita a crearlo.
 - **`biblioteca/acciones.js`**: añadir un libro, cambiarlo de estantería o quitarlo.
 - **`sala/page.js`**: la **sala de lectura en vivo**. Eliges uno de tus libros de
-  📖 Leyendo ahora, pulsas "Sentarme a leer" y apareces al momento en la pantalla
-  de las demás, con tu libro y cuánto tiempo llevas leyendo. Al cerrar la pestaña
-  o pulsar "Terminar por hoy" te levantas sola. No se guarda nada en la base de datos.
+  📖 Leyendo ahora, pulsas "Sentarme a leer ⏱️" y empieza tu **cronómetro**. Apareces
+  al momento en la pantalla de las demás, cada una con su cronómetro. Si cierras la
+  pestaña, **tu cronómetro sigue** (sale «🌙 pestaña cerrada») hasta que pulses
+  "Terminar por hoy"; entonces te dice cuánto leíste. Una sesión olvidada más de
+  12 horas deja de mostrarse.
+- **`sala/acciones.js`**: empezar y terminar una sesión de lectura.
 - **`clubes/page.js`**: todos los **clubes de lectura** y el formulario para crear
   uno (nombre, emoji, libro y descripción). Quien crea un club entra en él sola.
 - **`clubes/[id]/page.js`**: la página de un club: el libro que están leyendo,
@@ -140,9 +143,10 @@ Piezas reutilizables:
   📝 texto, 🔠 título, • lista, ❝ cita, 💡 nota destacada y ➖ separador. La dueña
   puede editar (✏️), subir (↑), bajar (↓) o borrar (🗑️) cada bloque.
 - **`Portada.js`**: dibuja la portada real de un libro, o el rectángulo de color si no tiene.
-- **`SalaEnVivo.js`**: la parte "en vivo" de la sala. Usa **Supabase Realtime
-  Presence**: una especie de "lista de asistencia" que Supabase mantiene al día
-  y avisa a todas cuando alguien entra o sale.
+- **`SalaEnVivo.js`**: la parte "en vivo" de la sala: los cronómetros que avanzan
+  cada segundo, **Supabase Realtime** (avisa al momento cuando alguien empieza o
+  termina) y **Presence** (una "lista de asistencia" para saber quién tiene la sala
+  abierta ahora mismo: el puntito verde).
 - **`Estanteria.js`**: las estanterías de libros. En tu biblioteca muestra además
   los botones para cambiar el estado o quitar cada libro.
 
@@ -156,6 +160,8 @@ verlos (¡es una red social!), pero cada una solo añade, cambia o borra los suy
 tabla de **pines** (solo puedes pegar pines en tus propias lecturas).
 `..._sala_de_lectura.sql` no crea tablas: dice que solo las lectoras con sesión
 pueden entrar a la sala en vivo y ver quién está leyendo.
+`..._sesiones_lectura.sql` guarda las **sesiones de lectura** de la sala (cuándo
+empezó y terminó cada una), para que el cronómetro siga aunque cierres la pestaña.
 `..._clubes.sql` crea los **clubes**, sus **miembros** y sus **comentarios**: todas
 los ven, pero solo las miembros comentan y solo la creadora borra su club.
 `..._portadas.sql` añade la portada a los libros y a los clubes (solo acepta

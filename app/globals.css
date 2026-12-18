@@ -1320,3 +1320,51 @@ a.boton-secundario {
   outline: 3px dashed var(--rosa-fresa);
   outline-offset: 3px;
 }
+
+/* ---------- Cronómetros de la sala ---------- */
+.mi-sesion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.mi-sesion p {
+  margin: 0.15rem 0;
+}
+
+.mi-cronometro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cronometro-grande {
+  margin: 0;
+  padding: 0.4rem 1.2rem;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--amarillo-mantequilla);
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 1rem;
+  box-shadow: 0 5px 0 var(--cafe-chocolate);
+}
+
+.cronometro {
+  font-family: var(--fuente-titulos), sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.aviso-feliz {
+  background: var(--verde-salvia);
+}
+
+.mi-sesion > div:first-child {
+  flex: 1 1 18rem;
+}
