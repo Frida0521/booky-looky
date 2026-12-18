@@ -784,3 +784,60 @@ a.libro-portada:hover {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* ---------- Sala de lectura en vivo ---------- */
+.fila-sala {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.sentada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sentada p {
+  margin: 0;
+}
+
+.tarjeta-en-sala {
+  border-left: 0.75rem solid var(--color-libro, var(--rosa-fresa));
+}
+
+.tiempo-leyendo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.punto-en-vivo {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--verde-salvia);
+  border: 2px solid var(--cafe-chocolate);
+  animation: latido 1.6s ease-in-out infinite;
+}
+
+@keyframes latido {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .punto-en-vivo {
+    animation: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .fila-sala {
+    grid-template-columns: 1fr;
+  }
+}
