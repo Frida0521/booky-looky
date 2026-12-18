@@ -3,8 +3,12 @@
 **Booky Looky** es una comunidad lectora acogedora, con estilo kawaii de librería.
 Aquí vas a poder leer, comentar y compartir libros en compañía.
 
-Por ahora es solo la **base del proyecto**: una página de inicio con el logo,
-el título "Lee acompañada" y un botón rosa "Sentarme a leer" (que todavía no hace nada).
+Ya tiene una página de inicio con el logo, el título "Lee acompañada" y un botón
+rosa "Sentarme a leer". El botón lleva a una página para **entrar con un enlace
+mágico**: escribes tu correo, te llega un enlace y, al pulsarlo, entras a tu rincón
+de lectura. Sin contraseñas.
+
+🌍 La web publicada: **https://booky-looky.vercel.app**
 
 ---
 
@@ -14,8 +18,8 @@ el título "Lee acompañada" y un botón rosa "Sentarme a leer" (que todavía no
 | --- | --- |
 | **Next.js** | El "motor" de la web. Convierte nuestros archivos en páginas que se ven en el navegador. |
 | **React** | La forma de escribir las piezas de cada página (títulos, botones…). Viene con Next.js. |
-| **Supabase** *(más adelante)* | Guardará las cuentas de usuaria y la base de datos (libros, comentarios…). |
-| **Vercel** *(más adelante)* | El lugar donde publicaremos la web para que cualquiera la vea en internet. |
+| **Supabase** | Guarda las cuentas de las lectoras (y más adelante, libros y comentarios). |
+| **Vercel** | Publica la web en internet. Cada cambio que llega a `main` se publica solo. |
 
 ---
 
@@ -26,7 +30,12 @@ booky-looky/
 ├── app/               ← Las páginas de la web
 │   ├── layout.js      ← El "marco" común a todas las páginas
 │   ├── page.js        ← La página de inicio
-│   └── globals.css    ← Los colores y estilos de toda la web
+│   ├── globals.css    ← Los colores y estilos de toda la web
+│   ├── entrar/        ← Página para entrar con tu correo (/entrar)
+│   ├── auth/confirmar/← Adonde llega el enlace mágico del correo
+│   └── biblioteca/    ← El rincón de cada lectora (solo con sesión iniciada)
+├── lib/supabase/      ← Las piezas para hablar con Supabase
+├── proxy.js           ← El "portero" que revisa la sesión antes de cada página
 ├── public/            ← Imágenes y archivos que se ven tal cual
 ├── .env.example       ← Plantilla para las claves secretas (Supabase)
 ├── .gitignore         ← Lista de cosas que NO se suben a GitHub
@@ -58,6 +67,25 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   | Verde salvia | `#9cc5a1` |
 
   Si cambias un color ahí, cambia en toda la web.
+- **`entrar/page.js`**: el formulario donde la lectora escribe su correo.
+  Supabase le manda un correo con un enlace mágico.
+- **`auth/confirmar/route.js`**: no es una página que se vea. Cuando la lectora
+  pulsa el enlace del correo, llega aquí; comprobamos con Supabase que el enlace
+  es bueno y la mandamos a su biblioteca.
+- **`biblioteca/page.js`**: el rincón de la lectora. Si alguien intenta entrar sin
+  haber iniciado sesión, lo mandamos a `/entrar`. Tiene un botón para "levantarse"
+  (cerrar sesión).
+
+### 📁 `lib/supabase/`
+Piezas que reutilizamos para conectarnos a Supabase:
+- **`config.js`**: lee la dirección y la llave pública de Supabase.
+- **`client.js`**: la conexión desde el **navegador**.
+- **`server.js`**: la conexión desde el **servidor** (lee las cookies para saber quién eres).
+
+### 📄 `proxy.js`
+El "portero" de la web: se ejecuta antes de cada página. Renueva la sesión
+de la lectora para que no se cierre sola y no deja pasar a `/biblioteca` a quien
+no haya entrado.
 
 ### 📁 `public/`
 Aquí irán las imágenes (por ejemplo, un logo dibujado o ilustraciones).
@@ -69,9 +97,10 @@ La ficha del proyecto: su nombre, las herramientas que usa (en "dependencies")
 y los **comandos** que puedes ejecutar (en "scripts").
 
 ### 📄 `.env.example`
-Una plantilla para las **claves secretas** que nos dará Supabase.
-Cuando llegue el momento, la copiarás como `.env.local` y pondrás ahí las claves.
-El archivo `.env.local` **nunca se sube a GitHub**, para que nadie vea tus secretos.
+Una plantilla con los datos de Supabase que necesita la web **en tu ordenador**.
+Cópiala como `.env.local` y rellénala (ver "Conectar Supabase en tu ordenador", abajo).
+El archivo `.env.local` **nunca se sube a GitHub**.
+En Vercel no hace falta: allí los datos ya están guardados.
 
 ### 📄 `.gitignore`
 Le dice a Git qué cosas no guardar: la carpeta `node_modules/` (las herramientas
@@ -112,8 +141,30 @@ Mientras está encendida, si cambias y guardas un archivo, la página se actuali
 
 ---
 
+## 🔐 Conectar Supabase en tu ordenador
+
+Para que "Enviarme el enlace" funcione con `npm run dev`:
+
+1. Entra en [supabase.com/dashboard](https://supabase.com/dashboard), abre el proyecto
+   **booky-looky** y pulsa **Connect** (o ve a Project Settings → API Keys).
+2. En la carpeta del proyecto, haz una copia de `.env.example` y llámala `.env.local`.
+3. Pega ahí la **Project URL** y la **Publishable key** (la que empieza por `sb_publishable_`).
+   ⚠️ Nunca pongas la *secret key* ni la *service_role*: esas no se usan en la web.
+4. Apaga la web (`Ctrl + C`) y vuelve a encenderla con `npm run dev`.
+
+**Ajuste necesario en Supabase** (una sola vez): en **Authentication → URL Configuration**
+- **Site URL**: `https://booky-looky.vercel.app`
+- **Redirect URLs**: añade `https://booky-looky.vercel.app/**` y `http://localhost:3000/**`
+
+Sin esto, el enlace del correo no sabría a qué web volver.
+
+> 💡 Supabase gratis solo envía unos pocos correos por hora. Si no llega el enlace,
+> espera un rato y vuelve a intentarlo.
+
+---
+
 ## 🌱 Próximos pasos
 
-1. Conectar **Supabase** para crear cuentas y guardar datos.
-2. Hacer que el botón "Sentarme a leer" lleve a iniciar sesión.
-3. Publicar la web en **Vercel**.
+1. Crear el perfil de cada lectora (nombre, avatar, libro favorito).
+2. Guardar libros en la base de datos y mostrarlos en la biblioteca.
+3. Clubes de lectura y comentarios.
