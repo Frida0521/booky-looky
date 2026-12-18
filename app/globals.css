@@ -38,15 +38,31 @@ body {
   text-align: center;
 }
 
+/* El logo dibujado (public/logo.svg) */
 .logo {
+  display: inline-flex;
   margin: 0;
-  font-family: var(--fuente-titulos), sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  background: var(--verde-salvia);
-  padding: 0.4rem 1.2rem;
-  border-radius: 999px;
-  border: 3px solid var(--cafe-chocolate);
+  border-radius: 0.75rem;
+}
+
+.logo:focus-visible {
+  outline: 3px dashed var(--rosa-fresa);
+  outline-offset: 4px;
+}
+
+.logo-imagen {
+  display: block;
+  width: auto;
+  height: 2.6rem;
+}
+
+.logo-portada {
+  margin: 0;
+}
+
+.logo-imagen.logo-grande {
+  width: min(34rem, 88vw);
+  height: auto;
 }
 
 .titulo {
@@ -287,7 +303,9 @@ a.boton-secundario {
 
 .navegacion-enlaces {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  white-space: nowrap;
   font-family: var(--fuente-titulos), sans-serif;
   font-weight: 600;
 }
@@ -1213,4 +1231,12 @@ a.boton-secundario {
 
 .nuevo-bloque summary::-webkit-details-marker {
   display: none;
+}
+
+/* En el celular, el menú en letra un poco más pequeña */
+@media (max-width: 40rem) {
+  .navegacion-enlaces {
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
 }

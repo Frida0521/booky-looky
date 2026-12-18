@@ -1,11 +1,12 @@
 // La página de inicio: lo que ves al entrar en la web.
 import Link from "next/link";
+import Logo from "@/components/Logo";
 
 export default function Inicio() {
   return (
     <main className="inicio">
-      <p className="logo">
-        <span aria-hidden="true">📚</span> Booky Looky
+      <p className="logo-portada">
+        <Logo grande prioridad />
       </p>
 
       <h1 className="titulo">Lee acompañada</h1>

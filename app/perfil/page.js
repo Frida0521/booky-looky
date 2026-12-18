@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { AVATARES, leerPerfil } from "@/lib/perfil";
 import { guardarPerfil } from "./acciones";
+import Logo from "@/components/Logo";
 
 const MENSAJES_ERROR = {
   datos: "Revisa el formulario: el nombre es obligatorio (máximo 40 letras).",
@@ -24,7 +25,7 @@ export default async function Perfil({ searchParams }) {
   return (
     <main className="inicio">
       <Link href="/biblioteca" className="logo">
-        <span aria-hidden="true">📚</span> Booky Looky
+        <Logo />
       </Link>
 
       <form className="tarjeta" action={guardarPerfil}>

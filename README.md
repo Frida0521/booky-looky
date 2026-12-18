@@ -128,6 +128,7 @@ Piezas que reutilizamos para conectarnos a Supabase:
 
 ### 📁 `components/`
 Piezas reutilizables:
+- **`Logo.js`**: el **logo dibujado** de Booky Looky (usa `public/logo.svg`).
 - **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Clubes, Comunidad).
 - **`BuscadorLibro.js`**: los campos "Título" y "Autor/a" con buscador. Mientras
   escribes, enseña libros de **Open Library** (una biblioteca abierta y gratis) con
@@ -170,9 +171,12 @@ de la lectora para que no se cierre sola y no deja pasar a las páginas privadas
 (biblioteca, perfil, sala, clubes, comunidad…) a quien no haya entrado.
 
 ### 📁 `public/`
-Aquí irán las imágenes (por ejemplo, un logo dibujado o ilustraciones).
-Un archivo `public/gatito.png` se podrá usar en la web como `/gatito.png`.
-Ahora solo tiene `.gitkeep`, un archivo vacío para que la carpeta no desaparezca.
+Aquí van las imágenes que se ven tal cual. Un archivo `public/gatito.png` se
+puede usar en la web como `/gatito.png`.
+- **`logo.svg`**: tu logo «Booky Looky» en letra cursiva con los libritos abiertos,
+  en café chocolate. Es un dibujo **SVG** (hecho de líneas, no de puntitos), así se
+  ve nítido en cualquier tamaño. Para cambiar su color, busca `fill="#5b3a29"` dentro
+  del archivo.
 
 ### 📄 `package.json`
 La ficha del proyecto: su nombre, las herramientas que usa (en "dependencies")

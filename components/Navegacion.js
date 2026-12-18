@@ -1,11 +1,12 @@
 // El menú de arriba de las páginas de la comunidad.
 import Link from "next/link";
+import Logo from "@/components/Logo";
 
 export default function Navegacion() {
   return (
     <nav className="navegacion" aria-label="Menú principal">
       <Link href="/biblioteca" className="logo">
-        <span aria-hidden="true">📚</span> Booky Looky
+        <Logo />
       </Link>
       <div className="navegacion-enlaces">
         <Link href="/biblioteca">Mi biblioteca</Link>

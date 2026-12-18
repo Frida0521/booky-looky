@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import { supabaseListo } from "@/lib/supabase/config";
 import { mensajeDeError } from "@/lib/mensajesAuth";
+import Logo from "@/components/Logo";
 
 // Mensaje que se muestra después de enviar cada tipo de correo
 const MENSAJES_ENVIADO = {
@@ -112,7 +113,7 @@ export default function Entrar({ searchParams }) {
   return (
     <main className="inicio">
       <Link href="/" className="logo">
-        <span aria-hidden="true">📚</span> Booky Looky
+        <Logo />
       </Link>
 
       {estado === "enviado" && enviado ? (
