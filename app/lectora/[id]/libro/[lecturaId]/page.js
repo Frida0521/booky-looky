@@ -8,12 +8,14 @@ import { nombreEstado } from "@/lib/lecturas";
 import Portada from "@/components/Portada";
 import { FONDOS, TIPOS_PIN, reproductorDe, tipoPin } from "@/lib/tablero";
 import Navegacion from "@/components/Navegacion";
+import Notas from "@/components/Notas";
 import { agregarPin, guardarTablero, quitarPin } from "./acciones";
 
 const MENSAJES_ERROR = {
   datos: "Revisa el formulario: la reseña puede tener como máximo 2000 letras.",
   playlist: "La playlist tiene que ser un enlace de Spotify o de YouTube. 🎧",
   pin: "Tu pin necesita un texto (máximo 500 letras).",
+  bloque: "Tu bloque necesita un texto (máximo 2000 letras). Solo el separador va vacío.",
   guardar: "No pudimos guardar los cambios. Inténtalo de nuevo en un ratito. 🌷",
 };
 
@@ -40,6 +42,13 @@ export default async function PaginaLectura({ params, searchParams }) {
     .from("pines")
     .select("id, tipo, pagina, texto")
     .eq("lectura_id", lecturaId)
+    .order("creado_en", { ascending: true });
+
+  const { data: bloques } = await supabase
+    .from("bloques")
+    .select("id, tipo, contenido")
+    .eq("lectura_id", lecturaId)
+    .order("orden", { ascending: true })
     .order("creado_en", { ascending: true });
 
   const { perfil } = await leerPerfil(supabase, id);
@@ -112,6 +121,8 @@ export default async function PaginaLectura({ params, searchParams }) {
             />
           </section>
         )}
+
+        <Notas bloques={bloques ?? []} lecturaId={lecturaId} esMia={esMia} />
 
         <section aria-labelledby="titulo-pines">
           <h2 id="titulo-pines" className="titulo-tablero">

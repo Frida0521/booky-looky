@@ -45,6 +45,7 @@ booky-looky/
 ├── lib/perfil.js      ← Los avatares y cómo leer un perfil
 ├── lib/lecturas.js    ← Los estados de un libro y cómo leer las lecturas
 ├── lib/tablero.js     ← Fondos, tipos de pin y reproductor de playlists
+├── lib/bloques.js     ← Los tipos de bloque de "Mis notas" (tipo Notion)
 ├── lib/portadas.js   ← Buscar libros y portadas en Open Library
 ├── lib/clubes.js      ← Emojis de los clubes y "hace cuánto" de los comentarios
 ├── lib/mensajesAuth.js← Mensajes de error de las cuentas, en español
@@ -131,6 +132,9 @@ Piezas reutilizables:
 - **`BuscadorLibro.js`**: los campos "Título" y "Autor/a" con buscador. Mientras
   escribes, enseña libros de **Open Library** (una biblioteca abierta y gratis) con
   su portada; si eliges uno, rellena el autor/a y guarda la portada.
+- **`Notas.js`**: **"Mis notas"** del visión board, con bloques como en Notion:
+  📝 texto, 🔠 título, • lista, ❝ cita, 💡 nota destacada y ➖ separador. La dueña
+  puede editar (✏️), subir (↑), bajar (↓) o borrar (🗑️) cada bloque.
 - **`Portada.js`**: dibuja la portada real de un libro, o el rectángulo de color si no tiene.
 - **`SalaEnVivo.js`**: la parte "en vivo" de la sala. Usa **Supabase Realtime
   Presence**: una especie de "lista de asistencia" que Supabase mantiene al día
@@ -152,6 +156,12 @@ pueden entrar a la sala en vivo y ver quién está leyendo.
 los ven, pero solo las miembros comentan y solo la creadora borra su club.
 `..._portadas.sql` añade la portada a los libros y a los clubes (solo acepta
 portadas de Open Library).
+`..._bloques.sql` crea la tabla de **bloques** de "Mis notas": todas los leen, pero
+solo la dueña de la lectura los escribe.
+
+> 💡 Si después de ejecutar un SQL que agrega columnas o tablas algo no se guarda,
+> ejecuta `notify pgrst, 'reload schema';` en el SQL Editor: le pide a Supabase que
+> vuelva a leer la estructura de las tablas.
 Se ejecutan una sola vez, **en orden**, en Supabase → **SQL Editor** (ver abajo).
 
 ### 📄 `proxy.js`
@@ -248,3 +258,4 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 4. ~~Sala de lectura: quién está leyendo ahora mismo.~~ ✅
 5. ~~Clubes de lectura y comentarios.~~ ✅
 6. ~~Portadas reales de los libros.~~ ✅
+7. ~~Notas tipo Notion en el visión board.~~ ✅
