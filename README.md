@@ -33,8 +33,11 @@ booky-looky/
 │   ├── globals.css    ← Los colores y estilos de toda la web
 │   ├── entrar/        ← Página para entrar con tu correo (/entrar)
 │   ├── auth/confirmar/← Adonde llega el enlace mágico del correo
-│   └── biblioteca/    ← El rincón de cada lectora (solo con sesión iniciada)
+│   ├── biblioteca/    ← El rincón de cada lectora (solo con sesión iniciada)
+│   └── perfil/        ← Crear o editar tu perfil (nombre, avatar, libro favorito)
 ├── lib/supabase/      ← Las piezas para hablar con Supabase
+├── lib/perfil.js      ← Los avatares y cómo leer un perfil
+├── supabase/migrations/ ← Instrucciones (SQL) para crear tablas en la base de datos
 ├── proxy.js           ← El "portero" que revisa la sesión antes de cada página
 ├── public/            ← Imágenes y archivos que se ven tal cual
 ├── .env.example       ← Plantilla para las claves secretas (Supabase)
@@ -72,15 +75,26 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 - **`auth/confirmar/route.js`**: no es una página que se vea. Cuando la lectora
   pulsa el enlace del correo, llega aquí; comprobamos con Supabase que el enlace
   es bueno y la mandamos a su biblioteca.
-- **`biblioteca/page.js`**: el rincón de la lectora. Si alguien intenta entrar sin
-  haber iniciado sesión, lo mandamos a `/entrar`. Tiene un botón para "levantarse"
+- **`biblioteca/page.js`**: el rincón de la lectora. La saluda por su nombre y
+  avatar (o la invita a crear su perfil). Si alguien intenta entrar sin haber
+  iniciado sesión, lo mandamos a `/entrar`. Tiene un botón para "levantarse"
   (cerrar sesión).
+- **`perfil/page.js`**: el formulario del perfil: nombre, avatar kawaii
+  (🐱🐰🐻🦊🐸🐼🐧🦉) y libro favorito.
+- **`perfil/acciones.js`**: lo que pasa al pulsar "Guardar mi perfil": comprueba
+  los datos y los guarda en Supabase.
 
 ### 📁 `lib/supabase/`
 Piezas que reutilizamos para conectarnos a Supabase:
 - **`config.js`**: lee la dirección y la llave pública de Supabase.
 - **`client.js`**: la conexión desde el **navegador**.
 - **`server.js`**: la conexión desde el **servidor** (lee las cookies para saber quién eres).
+
+### 📁 `supabase/migrations/`
+Archivos `.sql` con instrucciones para la base de datos: crean tablas y sus
+**reglas de seguridad** (RLS). Por ejemplo, `..._perfiles.sql` crea la tabla de
+perfiles y dice que cada lectora solo puede editar **su propio** perfil.
+Se ejecutan una sola vez, en Supabase → **SQL Editor** (ver abajo).
 
 ### 📄 `proxy.js`
 El "portero" de la web: se ejecuta antes de cada página. Renueva la sesión
@@ -158,6 +172,11 @@ Para que "Enviarme el enlace" funcione con `npm run dev`:
 
 Sin esto, el enlace del correo no sabría a qué web volver.
 
+**Crear las tablas** (una sola vez por cada archivo de `supabase/migrations/`):
+1. En Supabase, abre **SQL Editor** (menú de la izquierda).
+2. Copia todo el contenido del archivo `.sql` y pégalo.
+3. Pulsa **Run**. Debería decir "Success".
+
 > 💡 Supabase gratis solo envía unos pocos correos por hora. Si no llega el enlace,
 > espera un rato y vuelve a intentarlo.
 
@@ -165,6 +184,6 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 
 ## 🌱 Próximos pasos
 
-1. Crear el perfil de cada lectora (nombre, avatar, libro favorito).
+1. ~~Crear el perfil de cada lectora (nombre, avatar, libro favorito).~~ ✅
 2. Guardar libros en la base de datos y mostrarlos en la biblioteca.
 3. Clubes de lectura y comentarios.

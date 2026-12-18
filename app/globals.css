@@ -179,3 +179,84 @@ a.boton-rosa {
   padding: 0.6rem 1.4rem;
   cursor: pointer;
 }
+
+/* ---------- Perfil de lectora ---------- */
+a.boton-secundario {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.boton-enlace {
+  margin-top: 0.5rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--cafe-chocolate);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.opcional {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.grupo-avatares {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.avatares {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.avatar-opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  aspect-ratio: 1;
+  background: var(--crema);
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+/* El círculo de la opción no se ve (cubre toda la cajita), pero funciona con ratón y teclado */
+.avatar-opcion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.avatar-opcion:hover {
+  transform: translateY(-2px);
+}
+
+/* El avatar elegido se pinta de rosa */
+.avatar-opcion:has(input:checked) {
+  background: var(--rosa-fresa);
+  box-shadow: 0 4px 0 var(--cafe-chocolate);
+}
+
+.avatar-opcion:has(input:focus-visible) {
+  outline: 3px dashed var(--cafe-chocolate);
+  outline-offset: 3px;
+}
+
+.avatar-grande {
+  font-size: 3.5rem;
+  line-height: 1;
+}

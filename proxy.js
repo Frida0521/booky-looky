@@ -1,5 +1,5 @@
 // El "portero": se ejecuta antes de cada página.
-// Mantiene viva la sesión de la lectora y protege su rincón (/biblioteca).
+// Mantiene viva la sesión de la lectora y protege sus páginas privadas.
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { supabaseUrl, supabaseKey, supabaseListo } from "./lib/supabase/config";
@@ -34,8 +34,12 @@ export async function proxy(request) {
   const { data } = await supabase.auth.getClaims();
   const lectora = data?.claims;
 
-  // Si alguien sin sesión intenta entrar a /biblioteca, la mandamos a /entrar.
-  if (!lectora && request.nextUrl.pathname.startsWith("/biblioteca")) {
+  // Si alguien sin sesión intenta entrar a una página privada, la mandamos a /entrar.
+  const paginasPrivadas = ["/biblioteca", "/perfil"];
+  const esPrivada = paginasPrivadas.some((ruta) =>
+    request.nextUrl.pathname.startsWith(ruta)
+  );
+  if (!lectora && esPrivada) {
     const url = request.nextUrl.clone();
     url.pathname = "/entrar";
     return NextResponse.redirect(url);

@@ -27,7 +27,14 @@ export default function Entrar({ searchParams }) {
     });
 
     if (error) {
-      setMensajeError(error.message);
+      // Supabase gratis solo envía unos pocos correos por hora
+      const muchosCorreos =
+        error.code === "over_email_send_rate_limit" || error.status === 429;
+      setMensajeError(
+        muchosCorreos
+          ? "Hemos enviado muchos enlaces en poco tiempo. Espera un ratito (hasta una hora) y vuelve a intentarlo. ☕"
+          : `Ups, algo salió mal: ${error.message}`
+      );
       setEstado("error");
     } else {
       setEstado("enviado");
@@ -91,7 +98,7 @@ export default function Entrar({ searchParams }) {
           )}
           {estado === "error" && (
             <p className="aviso" role="alert">
-              Ups, algo salió mal: {mensajeError}
+              {mensajeError}
             </p>
           )}
         </form>
