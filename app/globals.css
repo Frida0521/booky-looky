@@ -1,0 +1,97 @@
+/* Estilos que se aplican a toda la web. */
+
+/* Nuestra paleta kawaii de librería. Cámbiala aquí y cambia en todas partes. */
+:root {
+  --cafe-chocolate: #5b3a29;
+  --crema: #fff6ea;
+  --rosa-fresa: #ff8fab;
+  --amarillo-mantequilla: #ffd98a;
+  --verde-salvia: #9cc5a1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--crema);
+  color: var(--cafe-chocolate);
+  font-family: var(--fuente-texto), system-ui, sans-serif;
+  /* Lunares suaves de fondo, como papel de regalo */
+  background-image: radial-gradient(
+    var(--amarillo-mantequilla) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 28px 28px;
+}
+
+.inicio {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.logo {
+  margin: 0;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: var(--verde-salvia);
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  border: 3px solid var(--cafe-chocolate);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.subtitulo {
+  margin: 0;
+  max-width: 32rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.boton-rosa {
+  margin-top: 0.5rem;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--cafe-chocolate);
+  background: var(--rosa-fresa);
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 999px;
+  padding: 0.85rem 2.2rem;
+  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.boton-rosa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--cafe-chocolate);
+}
+
+/* Efecto de "aplastar" el botón al hacer clic */
+.boton-rosa:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--cafe-chocolate);
+}
+
+/* Contorno visible para quien navega con teclado */
+.boton-rosa:focus-visible {
+  outline: 3px dashed var(--cafe-chocolate);
+  outline-offset: 5px;
+}

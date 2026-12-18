@@ -1,0 +1,17 @@
+# Paquetes descargados (se reinstalan con "npm install")
+/node_modules
+
+# Archivos que Next.js genera solo
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# Secretos: aquí irán las claves de Supabase. ¡Nunca se suben a GitHub!
+.env*
+!.env.example
+
+# Basura del sistema y registros
+.DS_Store
+*.log
+.vercel
