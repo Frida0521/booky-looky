@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { esIdValido, leerPerfil } from "@/lib/perfil";
 import { colorDelLibro } from "@/lib/lecturas";
+import Portada from "@/components/Portada";
 import { faltaLaTabla, haceCuanto } from "@/lib/clubes";
 import Navegacion from "@/components/Navegacion";
 import {
@@ -31,7 +32,7 @@ export default async function PaginaClub({ params, searchParams }) {
 
   const { data: club, error: errorClub } = await supabase
     .from("clubes")
-    .select("id, nombre, emoji, descripcion, libro_titulo, libro_autora, creadora_id")
+    .select("id, nombre, emoji, descripcion, libro_titulo, libro_autora, creadora_id, portada_url")
     .eq("id", id)
     .maybeSingle();
 
@@ -92,9 +93,19 @@ export default async function PaginaClub({ params, searchParams }) {
         className="tarjeta tarjeta-ancha libro-del-club"
         style={{ "--color-libro": colorDelLibro(club.libro_titulo) }}
       >
-        <p className="etiqueta">📖 Estamos leyendo</p>
-        <p className="titulo-libro-club">{club.libro_titulo}</p>
-        {club.libro_autora && <p>{club.libro_autora}</p>}
+        <div className="libro-club-cabecera">
+          <Portada
+            titulo={club.libro_titulo}
+            autora={club.libro_autora}
+            portadaUrl={club.portada_url}
+            className="libro-portada-club"
+          />
+          <div>
+            <p className="etiqueta">📖 Estamos leyendo</p>
+            <p className="titulo-libro-club">{club.libro_titulo}</p>
+            {club.libro_autora && <p>{club.libro_autora}</p>}
+          </div>
+        </div>
 
         {soyMiembro ? (
           <div className="acciones-club">

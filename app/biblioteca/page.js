@@ -6,6 +6,7 @@ import { leerPerfil } from "@/lib/perfil";
 import { ESTADOS, leerLecturas } from "@/lib/lecturas";
 import Navegacion from "@/components/Navegacion";
 import Estanteria from "@/components/Estanteria";
+import BuscadorLibro from "@/components/BuscadorLibro";
 import { agregarLectura } from "./acciones";
 
 const MENSAJES_ERROR = {
@@ -85,6 +86,9 @@ export default async function Biblioteca({ searchParams }) {
 
       <form className="tarjeta tarjeta-ancha" action={agregarLectura}>
         <h2 className="estanteria-titulo">Añadir un libro</h2>
+        <p className="opcional">
+          Escribe el título y elige tu libro de la lista para ponerle su portada. 📕
+        </p>
 
         {faltaTabla && (
           <p className="aviso" role="alert">
@@ -98,31 +102,7 @@ export default async function Biblioteca({ searchParams }) {
         )}
 
         <div className="fila-formulario">
-          <div className="campo-con-etiqueta">
-            <label htmlFor="titulo" className="etiqueta">
-              Título
-            </label>
-            <input
-              id="titulo"
-              name="titulo"
-              required
-              maxLength={150}
-              placeholder="Orgullo y prejuicio"
-              className="campo"
-            />
-          </div>
-          <div className="campo-con-etiqueta">
-            <label htmlFor="autora" className="etiqueta">
-              Autor/a <span className="opcional">(opcional)</span>
-            </label>
-            <input
-              id="autora"
-              name="autora"
-              maxLength={100}
-              placeholder="Jane Austen"
-              className="campo"
-            />
-          </div>
+          <BuscadorLibro />
           <div className="campo-con-etiqueta">
             <label htmlFor="estado" className="etiqueta">
               Estado

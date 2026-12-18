@@ -1,7 +1,8 @@
 // Las estanterías de libros de una lectora, agrupadas por estado.
 // Si "editable" es true (es tu biblioteca), cada libro tiene botones para cambiarlo.
 import Link from "next/link";
-import { ESTADOS, colorDelLibro } from "@/lib/lecturas";
+import { ESTADOS } from "@/lib/lecturas";
+import Portada from "@/components/Portada";
 import { cambiarEstado, quitarLectura } from "@/app/biblioteca/acciones";
 
 export default function Estanteria({ lecturas, lectoraId, editable = false }) {
@@ -27,13 +28,14 @@ export default function Estanteria({ lecturas, lectoraId, editable = false }) {
             <li key={libro.id} className="libro">
               <Link
                 href={`/lectora/${lectoraId}/libro/${libro.id}`}
-                className="libro-portada"
-                style={{ background: colorDelLibro(libro.titulo) }}
+                className="libro-enlace"
+                aria-label={`${libro.titulo}${libro.autora ? `, de ${libro.autora}` : ""}`}
               >
-                <span className="libro-titulo">{libro.titulo}</span>
-                {libro.autora && (
-                  <span className="libro-autora">{libro.autora}</span>
-                )}
+                <Portada
+                  titulo={libro.titulo}
+                  autora={libro.autora}
+                  portadaUrl={libro.portada_url}
+                />
               </Link>
 
               {editable && (

@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { VALORES_ESTADO } from "@/lib/lecturas";
+import { esPortadaValida } from "@/lib/portadas";
 
 // Devuelve la conexión a Supabase y el id de la lectora (o la manda a /entrar)
 async function lectoraConSesion() {
@@ -19,12 +20,14 @@ export async function agregarLectura(formulario) {
   const titulo = String(formulario.get("titulo") ?? "").trim();
   const autora = String(formulario.get("autora") ?? "").trim();
   const estado = String(formulario.get("estado") ?? "leyendo");
+  const portada = String(formulario.get("portada_url") ?? "");
 
   const datosValidos =
     titulo.length >= 1 &&
     titulo.length <= 150 &&
     autora.length <= 100 &&
-    VALORES_ESTADO.includes(estado);
+    VALORES_ESTADO.includes(estado) &&
+    (portada === "" || esPortadaValida(portada));
   if (!datosValidos) redirect("/biblioteca?error=datos");
 
   const { supabase, lectoraId } = await lectoraConSesion();
@@ -33,6 +36,7 @@ export async function agregarLectura(formulario) {
     titulo,
     autora: autora || null,
     estado,
+    portada_url: portada || null,
   });
   if (error) redirect("/biblioteca?error=guardar");
 

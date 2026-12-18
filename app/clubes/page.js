@@ -5,6 +5,7 @@ import { crearClienteServidor } from "@/lib/supabase/server";
 import { leerPerfil } from "@/lib/perfil";
 import { EMOJIS_CLUB, faltaLaTabla } from "@/lib/clubes";
 import Navegacion from "@/components/Navegacion";
+import BuscadorLibro from "@/components/BuscadorLibro";
 import { crearClub } from "./acciones";
 
 const MENSAJES_ERROR = {
@@ -118,31 +119,13 @@ export default async function Clubes({ searchParams }) {
           </div>
 
           <div className="fila-formulario fila-dos">
-            <div className="campo-con-etiqueta">
-              <label htmlFor="libro_titulo" className="etiqueta">
-                ¿Qué libro van a leer?
-              </label>
-              <input
-                id="libro_titulo"
-                name="libro_titulo"
-                required
-                maxLength={150}
-                placeholder="Mujercitas"
-                className="campo"
-              />
-            </div>
-            <div className="campo-con-etiqueta">
-              <label htmlFor="libro_autora" className="etiqueta">
-                Autor/a <span className="opcional">(opcional)</span>
-              </label>
-              <input
-                id="libro_autora"
-                name="libro_autora"
-                maxLength={100}
-                placeholder="Louisa May Alcott"
-                className="campo"
-              />
-            </div>
+            <BuscadorLibro
+              nombreTitulo="libro_titulo"
+              nombreAutora="libro_autora"
+              etiquetaTitulo="¿Qué libro van a leer?"
+              placeholderTitulo="Mujercitas"
+              placeholderAutora="Louisa May Alcott"
+            />
           </div>
 
           <div className="campo-con-etiqueta">
