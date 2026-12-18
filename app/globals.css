@@ -1058,3 +1058,159 @@ a.boton-secundario {
   border: 2px solid var(--cafe-chocolate);
   border-radius: 0.25rem;
 }
+
+/* ---------- Bloques tipo Notion ("Mis notas") ---------- */
+.bloques {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bloque {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.75rem;
+}
+
+.bloque > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.bloque:hover,
+.bloque:focus-within {
+  background: var(--crema);
+}
+
+.bloque-titulo {
+  margin: 0.6rem 0 0.1rem;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+.bloque-texto {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.bloque-lista {
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.6;
+}
+
+.bloque-lista li::marker {
+  color: var(--rosa-fresa);
+}
+
+.bloque-cita {
+  margin: 0.25rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 4px solid var(--cafe-chocolate);
+  font-style: italic;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.bloque-destacado {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.25rem 0;
+  padding: 0.75rem 1rem;
+  background: #fff3b0;
+  border: 2px solid var(--cafe-chocolate);
+  border-radius: 0.75rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.bloque-separador {
+  border: none;
+  border-top: 3px dotted var(--cafe-chocolate);
+  margin: 0.9rem 0;
+  opacity: 0.5;
+}
+
+/* Las herramientas de cada bloque: se ven al pasar por encima */
+.bloque-herramientas {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.2rem;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.bloque:hover .bloque-herramientas,
+.bloque:focus-within .bloque-herramientas {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .bloque-herramientas {
+    opacity: 1;
+  }
+}
+
+.bloque-herramientas > form > button,
+.bloque-editar summary {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  color: var(--cafe-chocolate);
+  background: #fffdf8;
+  border: 2px solid var(--cafe-chocolate);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.bloque-editar summary::-webkit-details-marker {
+  display: none;
+}
+
+.bloque-herramientas > form > button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Al editar, el formulario ocupa todo el ancho debajo del bloque */
+.bloque:has(.bloque-editar[open]) {
+  flex-wrap: wrap;
+  background: var(--crema);
+}
+
+.bloque:has(.bloque-editar[open]) .bloque-herramientas {
+  opacity: 1;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+}
+
+.bloque-editar[open] {
+  flex-basis: 100%;
+  order: 10;
+}
+
+.bloque-editar[open] summary {
+  background: var(--amarillo-mantequilla);
+}
+
+.nuevo-bloque {
+  margin-top: 0.75rem;
+}
+
+.nuevo-bloque summary {
+  display: inline-block;
+  list-style: none;
+}
+
+.nuevo-bloque summary::-webkit-details-marker {
+  display: none;
+}
