@@ -77,6 +77,8 @@ export default async function Biblioteca({ searchParams }) {
             <Link href={`/lectora/${lectora.sub}`}>Ver mi perfil público</Link>
             {" · "}
             <Link href="/perfil">Editar mi perfil</Link>
+            {" · "}
+            <Link href="/perfil/contrasena">Mi contraseña</Link>
           </p>
         </div>
       </header>

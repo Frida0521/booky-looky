@@ -747,3 +747,40 @@ a.libro-portada:hover {
   gap: 0.75rem;
   margin-top: 1rem;
 }
+
+/* ---------- Pestañas de "Sentarme a leer" ---------- */
+.pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--crema);
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 999px;
+}
+
+.pestana {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cafe-chocolate);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 0.5rem;
+  cursor: pointer;
+}
+
+.pestana[aria-pressed="true"] {
+  background: var(--rosa-fresa);
+}
+
+.pestana:focus-visible {
+  outline: 3px dashed var(--cafe-chocolate);
+  outline-offset: 2px;
+}
+
+.boton-secundario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
