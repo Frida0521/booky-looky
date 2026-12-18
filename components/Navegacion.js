@@ -1,0 +1,16 @@
+// El menú de arriba de las páginas de la comunidad.
+import Link from "next/link";
+
+export default function Navegacion() {
+  return (
+    <nav className="navegacion" aria-label="Menú principal">
+      <Link href="/biblioteca" className="logo">
+        <span aria-hidden="true">📚</span> Booky Looky
+      </Link>
+      <div className="navegacion-enlaces">
+        <Link href="/biblioteca">Mi biblioteca</Link>
+        <Link href="/comunidad">Comunidad</Link>
+      </div>
+    </nav>
+  );
+}

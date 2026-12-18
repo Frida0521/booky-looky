@@ -33,10 +33,15 @@ booky-looky/
 │   ├── globals.css    ← Los colores y estilos de toda la web
 │   ├── entrar/        ← Página para entrar con tu correo (/entrar)
 │   ├── auth/confirmar/← Adonde llega el enlace mágico del correo
-│   ├── biblioteca/    ← El rincón de cada lectora (solo con sesión iniciada)
-│   └── perfil/        ← Crear o editar tu perfil (nombre, avatar, libro favorito)
+│   ├── biblioteca/    ← Tu biblioteca: tu perfil y tus estanterías de libros
+│   ├── perfil/        ← Crear o editar tu perfil (nombre, avatar, libro favorito)
+│   ├── comunidad/     ← La lista de lectoras de Booky Looky
+│   └── lectora/[id]/  ← El perfil público de una lectora…
+│       └── libro/[lecturaId]/ ← …y la página de cada una de sus lecturas
+├── components/        ← Piezas que se repiten en varias páginas (menú, estanterías)
 ├── lib/supabase/      ← Las piezas para hablar con Supabase
 ├── lib/perfil.js      ← Los avatares y cómo leer un perfil
+├── lib/lecturas.js    ← Los estados de un libro y cómo leer las lecturas
 ├── supabase/migrations/ ← Instrucciones (SQL) para crear tablas en la base de datos
 ├── proxy.js           ← El "portero" que revisa la sesión antes de cada página
 ├── public/            ← Imágenes y archivos que se ven tal cual
@@ -75,10 +80,16 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 - **`auth/confirmar/route.js`**: no es una página que se vea. Cuando la lectora
   pulsa el enlace del correo, llega aquí; comprobamos con Supabase que el enlace
   es bueno y la mandamos a su biblioteca.
-- **`biblioteca/page.js`**: el rincón de la lectora. La saluda por su nombre y
-  avatar (o la invita a crear su perfil). Si alguien intenta entrar sin haber
-  iniciado sesión, lo mandamos a `/entrar`. Tiene un botón para "levantarse"
-  (cerrar sesión).
+- **`biblioteca/page.js`**: "Mi biblioteca". Te saluda por tu nombre, tiene el
+  formulario para **añadir libros** y tus estanterías: 📖 Leyendo ahora,
+  ✅ Terminados y 🌱 Quiero leer. Si aún no tienes perfil, te invita a crearlo.
+- **`biblioteca/acciones.js`**: añadir un libro, cambiarlo de estantería o quitarlo.
+- **`comunidad/page.js`**: todas las lectoras con perfil. Pulsa una para ver el suyo.
+- **`lectora/[id]/page.js`**: el **perfil público** de una lectora con sus estanterías.
+  Los corchetes `[id]` significan "aquí va el id de la lectora": una sola página
+  sirve para todas.
+- **`lectora/[id]/libro/[lecturaId]/page.js`**: la página de una lectura. Aquí
+  irá el **visión board** (fondo temático, pines y playlist).
 - **`perfil/page.js`**: el formulario del perfil: nombre, avatar kawaii
   (🐱🐰🐻🦊🐸🐼🐧🦉) y libro favorito.
 - **`perfil/acciones.js`**: lo que pasa al pulsar "Guardar mi perfil": comprueba
@@ -90,11 +101,19 @@ Piezas que reutilizamos para conectarnos a Supabase:
 - **`client.js`**: la conexión desde el **navegador**.
 - **`server.js`**: la conexión desde el **servidor** (lee las cookies para saber quién eres).
 
+### 📁 `components/`
+Piezas reutilizables:
+- **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Comunidad).
+- **`Estanteria.js`**: las estanterías de libros. En tu biblioteca muestra además
+  los botones para cambiar el estado o quitar cada libro.
+
 ### 📁 `supabase/migrations/`
 Archivos `.sql` con instrucciones para la base de datos: crean tablas y sus
 **reglas de seguridad** (RLS). Por ejemplo, `..._perfiles.sql` crea la tabla de
 perfiles y dice que cada lectora solo puede editar **su propio** perfil.
-Se ejecutan una sola vez, en Supabase → **SQL Editor** (ver abajo).
+`..._lecturas.sql` crea la tabla de libros: todas las lectoras con sesión pueden
+verlos (¡es una red social!), pero cada una solo añade, cambia o borra los suyos.
+Se ejecutan una sola vez, **en orden**, en Supabase → **SQL Editor** (ver abajo).
 
 ### 📄 `proxy.js`
 El "portero" de la web: se ejecuta antes de cada página. Renueva la sesión
@@ -185,5 +204,7 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 ## 🌱 Próximos pasos
 
 1. ~~Crear el perfil de cada lectora (nombre, avatar, libro favorito).~~ ✅
-2. Guardar libros en la base de datos y mostrarlos en la biblioteca.
-3. Clubes de lectura y comentarios.
+2. ~~Guardar libros y verlos en perfiles públicos (red social de libros).~~ ✅
+3. Visión board de cada lectura: fondo temático, pines (💡❤️😭🤔🔥) y playlist.
+4. Sala de lectura: quién está leyendo ahora mismo.
+5. Clubes de lectura y comentarios.

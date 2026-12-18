@@ -260,3 +260,237 @@ a.boton-secundario {
   font-size: 3.5rem;
   line-height: 1;
 }
+
+/* ---------- Páginas anchas (biblioteca, comunidad, perfiles) ---------- */
+.pagina {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pagina a,
+.inicio .navegacion a {
+  color: var(--cafe-chocolate);
+}
+
+.navegacion {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navegacion-enlaces {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-weight: 600;
+}
+
+.cabecera-perfil {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  line-height: 1.5;
+}
+
+.cabecera-perfil p {
+  margin: 0;
+}
+
+.enlaces-perfil {
+  font-size: 0.95rem;
+}
+
+.tarjeta-ancha {
+  max-width: none;
+}
+
+.fila-formulario {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  gap: 0.75rem;
+}
+
+.campo-con-etiqueta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .fila-formulario {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Estanterías y libros ---------- */
+.estanteria-titulo {
+  margin: 0 0 0.75rem;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.4rem;
+}
+
+.estanteria-vacia {
+  text-align: center;
+}
+
+.libros {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1rem;
+}
+
+.libro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* La "portada": un rectángulo de color con el título, como un libro */
+.libro-portada {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.9rem 0.75rem 0.9rem 1.1rem;
+  border: 3px solid var(--cafe-chocolate);
+  border-left-width: 10px; /* el lomo del libro */
+  border-radius: 0.5rem 1rem 1rem 0.5rem;
+  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+a.libro-portada:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.libro-titulo {
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.libro-autora {
+  font-size: 0.85rem;
+}
+
+.libro-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.libro-estado {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.libro-acciones select,
+.libro-acciones button {
+  font: inherit;
+  color: var(--cafe-chocolate);
+  background: #fffdf8;
+  border: 2px solid var(--cafe-chocolate);
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+}
+
+.libro-acciones .boton-quitar {
+  background: none;
+  border-color: transparent;
+  text-decoration: underline;
+}
+
+/* Texto que solo leen los lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pie-pagina {
+  text-align: center;
+}
+
+/* ---------- Comunidad ---------- */
+.lista-lectoras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta-lectora {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #fffdf8;
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 1.25rem;
+  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  padding: 0.9rem 1.1rem;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.tarjeta-lectora:hover {
+  transform: translateY(-3px);
+}
+
+.tarjeta-lectora > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.avatar-mediano {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.dato-lectora {
+  font-size: 0.9rem;
+}
+
+/* ---------- Página de una lectura ---------- */
+.lectura {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.libro-portada-grande {
+  width: 9rem;
+  flex-shrink: 0;
+}
+
+.etiqueta-estado {
+  display: inline-block;
+  background: var(--amarillo-mantequilla);
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  font-weight: 700;
+}
+
+.proximamente {
+  border-style: dashed;
+}
