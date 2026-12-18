@@ -43,6 +43,7 @@ booky-looky/
 ├── lib/perfil.js      ← Los avatares y cómo leer un perfil
 ├── lib/lecturas.js    ← Los estados de un libro y cómo leer las lecturas
 ├── lib/tablero.js     ← Fondos, tipos de pin y reproductor de playlists
+├── lib/mensajesAuth.js← Mensajes de error de las cuentas, en español
 ├── supabase/migrations/ ← Instrucciones (SQL) para crear tablas en la base de datos
 ├── proxy.js           ← El "portero" que revisa la sesión antes de cada página
 ├── public/            ← Imágenes y archivos que se ven tal cual
@@ -76,11 +77,16 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   | Verde salvia | `#9cc5a1` |
 
   Si cambias un color ahí, cambia en toda la web.
-- **`entrar/page.js`**: el formulario donde la lectora escribe su correo.
-  Supabase le manda un correo con un enlace mágico.
+- **`entrar/page.js`**: la página para entrar, con dos pestañas:
+  - 🔐 **Contraseña**: entrar con correo y contraseña, **crear una cuenta nueva**
+    o "¿Olvidaste tu contraseña?" (te llega un correo para crear otra).
+  - ✨ **Enlace mágico**: escribes tu correo y te llega un enlace para entrar.
+- **`perfil/contrasena/page.js`**: crear o cambiar tu contraseña (por ejemplo, si
+  siempre entraste con enlace mágico, o al recuperarla).
 - **`auth/confirmar/route.js`**: no es una página que se vea. Cuando la lectora
-  pulsa el enlace del correo, llega aquí; comprobamos con Supabase que el enlace
-  es bueno y la mandamos a su biblioteca.
+  pulsa el enlace de un correo (enlace mágico, confirmar cuenta o recuperar
+  contraseña), llega aquí; comprobamos con Supabase que el enlace es bueno y la
+  mandamos a su biblioteca (o a crear su contraseña nueva).
 - **`biblioteca/page.js`**: "Mi biblioteca". Te saluda por tu nombre, tiene el
   formulario para **añadir libros** y tus estanterías: 📖 Leyendo ahora,
   ✅ Terminados y 🌱 Quiero leer. Si aún no tienes perfil, te invita a crearlo.
