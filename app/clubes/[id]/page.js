@@ -7,6 +7,7 @@ import { colorDelLibro } from "@/lib/lecturas";
 import Portada from "@/components/Portada";
 import { faltaLaTabla, haceCuanto } from "@/lib/clubes";
 import Navegacion from "@/components/Navegacion";
+import Avatar from "@/components/Avatar";
 import {
   borrarClub,
   borrarComentario,
@@ -51,12 +52,12 @@ export default async function PaginaClub({ params, searchParams }) {
   const [{ data: miembros }, { data: comentarios }, { perfil }] = await Promise.all([
     supabase
       .from("miembros_club")
-      .select("lectora_id, perfiles(nombre, avatar)")
+      .select("lectora_id, perfiles(nombre, avatar, foto_url)")
       .eq("club_id", id)
       .order("unido_en", { ascending: true }),
     supabase
       .from("comentarios_club")
-      .select("id, texto, creado_en, lectora_id, perfiles(nombre, avatar)")
+      .select("id, texto, creado_en, lectora_id, perfiles(nombre, avatar, foto_url)")
       .eq("club_id", id)
       .order("creado_en", { ascending: true }),
     leerPerfil(supabase, lectora.sub),
@@ -143,7 +144,7 @@ export default async function PaginaClub({ params, searchParams }) {
         {(miembros ?? []).map((m) => (
           <li key={m.lectora_id}>
             <Link href={`/lectora/${m.lectora_id}`} className="miembro-club">
-              <span aria-hidden="true">{m.perfiles?.avatar}</span>{" "}
+              <Avatar perfil={m.perfiles} tamano="chico" />{" "}
               {m.perfiles?.nombre}
               {m.lectora_id === club.creadora_id && " 👑"}
             </Link>
@@ -162,9 +163,7 @@ export default async function PaginaClub({ params, searchParams }) {
       <ul className="comentarios">
         {(comentarios ?? []).map((c) => (
           <li key={c.id} className="comentario">
-            <span className="avatar-mediano" aria-hidden="true">
-              {c.perfiles?.avatar}
-            </span>
+            <Avatar perfil={c.perfiles} />
             <div>
               <p className="comentario-cabecera">
                 <Link href={`/lectora/${c.lectora_id}`}>

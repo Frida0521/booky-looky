@@ -8,6 +8,7 @@ import Navegacion from "@/components/Navegacion";
 import Estanteria from "@/components/Estanteria";
 import BuscadorLibro from "@/components/BuscadorLibro";
 import { agregarLectura } from "./acciones";
+import Avatar from "@/components/Avatar";
 
 const MENSAJES_ERROR = {
   datos: "Revisa el libro: el título es obligatorio (máximo 150 letras).",
@@ -64,8 +65,8 @@ export default async function Biblioteca({ searchParams }) {
       <Navegacion />
 
       <header className="cabecera-perfil">
-        <p className="avatar-grande" aria-hidden="true">
-          {perfil.avatar}
+        <p className="cabecera-avatar">
+          <Avatar perfil={perfil} tamano="grande" />
         </p>
         <div>
           <h1 className="titulo-tarjeta">¡Hola, {perfil.nombre}! ☕</h1>

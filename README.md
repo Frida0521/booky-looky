@@ -128,6 +128,9 @@ Piezas que reutilizamos para conectarnos a Supabase:
 
 ### 📁 `components/`
 Piezas reutilizables:
+- **`Avatar.js`**: el avatar de una lectora: su imagen si subió una, o su emoji.
+- **`SubirAvatar.js`**: el botón «Subir una imagen» del perfil. Recorta la imagen
+  en un cuadrado pequeño y la guarda en **Supabase Storage**, en la carpeta de la lectora.
 - **`Logo.js`**: el **logo dibujado** de Booky Looky (usa `public/logo.svg`).
 - **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Clubes, Comunidad).
 - **`BuscadorLibro.js`**: los campos "Título" y "Autor/a" con buscador. Mientras
@@ -159,6 +162,9 @@ los ven, pero solo las miembros comentan y solo la creadora borra su club.
 portadas de Open Library).
 `..._bloques.sql` crea la tabla de **bloques** de "Mis notas": todas los leen, pero
 solo la dueña de la lectura los escribe.
+`..._foto_avatar.sql` crea la carpeta **avatares** en Supabase Storage (pública para
+ver, máximo 1 MB) y añade la imagen al perfil: cada lectora solo puede subir o
+cambiar imágenes en **su** carpeta.
 
 > 💡 Si después de ejecutar un SQL que agrega columnas o tablas algo no se guarda,
 > ejecuta `notify pgrst, 'reload schema';` en el SQL Editor: le pide a Supabase que
@@ -263,3 +269,4 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 5. ~~Clubes de lectura y comentarios.~~ ✅
 6. ~~Portadas reales de los libros.~~ ✅
 7. ~~Notas tipo Notion en el visión board.~~ ✅
+8. ~~Avatar con imagen (personajes o dibujos).~~ ✅

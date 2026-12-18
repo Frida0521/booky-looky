@@ -1240,3 +1240,83 @@ a.boton-secundario {
     font-size: 0.95rem;
   }
 }
+
+/* ---------- Avatares con imagen ---------- */
+.avatar-foto {
+  display: inline-block;
+  object-fit: cover;
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 50%;
+  background: var(--crema);
+  vertical-align: middle;
+}
+
+.avatar-grande.avatar-foto {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.avatar-mediano.avatar-foto {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+}
+
+.avatar-chico {
+  display: inline-block;
+  line-height: 1;
+}
+
+.avatar-chico.avatar-foto {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: 2px;
+}
+
+.cabecera-avatar {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.subir-avatar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.subir-avatar p {
+  margin: 0;
+}
+
+.subir-avatar-fila {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subir-avatar-vacio {
+  width: 4.5rem;
+  height: 4.5rem;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  border: 3px dashed var(--cafe-chocolate);
+  border-radius: 50%;
+}
+
+.subir-avatar-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.subir-avatar-botones label {
+  cursor: pointer;
+}
+
+.subir-avatar-botones label:focus-within {
+  outline: 3px dashed var(--rosa-fresa);
+  outline-offset: 3px;
+}
