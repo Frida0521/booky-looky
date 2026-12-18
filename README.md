@@ -42,6 +42,7 @@ booky-looky/
 ├── lib/supabase/      ← Las piezas para hablar con Supabase
 ├── lib/perfil.js      ← Los avatares y cómo leer un perfil
 ├── lib/lecturas.js    ← Los estados de un libro y cómo leer las lecturas
+├── lib/tablero.js     ← Fondos, tipos de pin y reproductor de playlists
 ├── supabase/migrations/ ← Instrucciones (SQL) para crear tablas en la base de datos
 ├── proxy.js           ← El "portero" que revisa la sesión antes de cada página
 ├── public/            ← Imágenes y archivos que se ven tal cual
@@ -88,8 +89,11 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 - **`lectora/[id]/page.js`**: el **perfil público** de una lectora con sus estanterías.
   Los corchetes `[id]` significan "aquí va el id de la lectora": una sola página
   sirve para todas.
-- **`lectora/[id]/libro/[lecturaId]/page.js`**: la página de una lectura. Aquí
-  irá el **visión board** (fondo temático, pines y playlist).
+- **`lectora/[id]/libro/[lecturaId]/page.js`**: el **visión board** de una lectura:
+  fondo temático (🌿☕🌙🌸🌊🕯️), reseña, playlist de Spotify o YouTube y
+  **pines** de visión lectora (💡 idea, ❤️ frase, 😭 me hizo llorar, 🤔 pregunta,
+  🔥 giro). Todas lo ven; solo la dueña lo decora.
+- **`lectora/[id]/libro/[lecturaId]/acciones.js`**: guardar el tablero, pegar y quitar pines.
 - **`perfil/page.js`**: el formulario del perfil: nombre, avatar kawaii
   (🐱🐰🐻🦊🐸🐼🐧🦉) y libro favorito.
 - **`perfil/acciones.js`**: lo que pasa al pulsar "Guardar mi perfil": comprueba
@@ -113,6 +117,8 @@ Archivos `.sql` con instrucciones para la base de datos: crean tablas y sus
 perfiles y dice que cada lectora solo puede editar **su propio** perfil.
 `..._lecturas.sql` crea la tabla de libros: todas las lectoras con sesión pueden
 verlos (¡es una red social!), pero cada una solo añade, cambia o borra los suyos.
+`..._vision_board.sql` añade fondo, playlist y reseña a cada lectura, y crea la
+tabla de **pines** (solo puedes pegar pines en tus propias lecturas).
 Se ejecutan una sola vez, **en orden**, en Supabase → **SQL Editor** (ver abajo).
 
 ### 📄 `proxy.js`
@@ -205,6 +211,6 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 
 1. ~~Crear el perfil de cada lectora (nombre, avatar, libro favorito).~~ ✅
 2. ~~Guardar libros y verlos en perfiles públicos (red social de libros).~~ ✅
-3. Visión board de cada lectura: fondo temático, pines (💡❤️😭🤔🔥) y playlist.
+3. ~~Visión board de cada lectura: fondo temático, pines (💡❤️😭🤔🔥) y playlist.~~ ✅
 4. Sala de lectura: quién está leyendo ahora mismo.
 5. Clubes de lectura y comentarios.
