@@ -44,7 +44,12 @@ export default async function Sala() {
         habla: solo se hacen compañía. ☕
       </p>
       <SalaEnVivo
-        yo={{ id: lectora.sub, nombre: perfil.nombre, avatar: perfil.avatar }}
+        yo={{
+          id: lectora.sub,
+          nombre: perfil.nombre,
+          avatar: perfil.avatar,
+          foto_url: perfil.foto_url ?? null,
+        }}
         libros={leyendo}
       />
     </main>

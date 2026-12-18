@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import { colorDelLibro } from "@/lib/lecturas";
+import Avatar from "@/components/Avatar";
 
 const CANAL = "sala-de-lectura";
 
@@ -81,6 +82,7 @@ export default function SalaEnVivo({ yo, libros }) {
       id: yo.id,
       nombre: yo.nombre,
       avatar: yo.avatar,
+      foto_url: yo.foto_url,
       libro,
       desde: new Date().toISOString(),
     });
@@ -169,9 +171,7 @@ export default function SalaEnVivo({ yo, libros }) {
               className="tarjeta-lectora tarjeta-en-sala"
               style={{ "--color-libro": colorDelLibro(l.libro?.titulo ?? "") }}
             >
-              <span className="avatar-mediano" aria-hidden="true">
-                {l.avatar}
-              </span>
+              <Avatar perfil={l} />
               <span>
                 <strong>
                   {l.nombre}

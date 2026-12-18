@@ -74,7 +74,7 @@ export default async function PaginaLectura({ params, searchParams }) {
 
       <p>
         <Link href={`/lectora/${id}`}>
-          ← {perfil?.avatar} Estantería de {perfil?.nombre ?? "la lectora"}
+          ← Estantería de {perfil?.nombre ?? "la lectora"}
         </Link>
       </p>
 

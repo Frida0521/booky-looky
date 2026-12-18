@@ -5,10 +5,12 @@ import { crearClienteServidor } from "@/lib/supabase/server";
 import { AVATARES, leerPerfil } from "@/lib/perfil";
 import { guardarPerfil } from "./acciones";
 import Logo from "@/components/Logo";
+import SubirAvatar from "@/components/SubirAvatar";
 
 const MENSAJES_ERROR = {
   datos: "Revisa el formulario: el nombre es obligatorio (máximo 40 letras).",
   guardar: "No pudimos guardar tu perfil. Inténtalo de nuevo en un ratito. 🌷",
+  foto: "Esa imagen no se pudo guardar. Prueba a subirla otra vez. 🖼️",
 };
 
 export default async function Perfil({ searchParams }) {
@@ -72,6 +74,13 @@ export default async function Perfil({ searchParams }) {
               </label>
             ))}
           </div>
+        </fieldset>
+
+        <fieldset className="grupo-avatares">
+          <legend className="etiqueta">
+            O sube tu propia imagen <span className="opcional">(opcional)</span>
+          </legend>
+          <SubirAvatar lectoraId={lectora.sub} fotoInicial={perfil?.foto_url} />
         </fieldset>
 
         <label htmlFor="libro_favorito" className="etiqueta">

@@ -5,6 +5,7 @@ import { esIdValido, leerPerfil } from "@/lib/perfil";
 import { leerLecturas } from "@/lib/lecturas";
 import Navegacion from "@/components/Navegacion";
 import Estanteria from "@/components/Estanteria";
+import Avatar from "@/components/Avatar";
 
 export default async function PerfilLectora({ params }) {
   const { id } = await params;
@@ -25,8 +26,8 @@ export default async function PerfilLectora({ params }) {
       <Navegacion />
 
       <header className="cabecera-perfil">
-        <p className="avatar-grande" aria-hidden="true">
-          {perfil.avatar}
+        <p className="cabecera-avatar">
+          <Avatar perfil={perfil} tamano="grande" />
         </p>
         <div>
           <h1 className="titulo-tarjeta">{perfil.nombre}</h1>

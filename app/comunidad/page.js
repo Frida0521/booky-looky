@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import Navegacion from "@/components/Navegacion";
+import Avatar from "@/components/Avatar";
 
 export default async function Comunidad() {
   const supabase = await crearClienteServidor();
@@ -11,7 +12,7 @@ export default async function Comunidad() {
 
   const { data: perfiles } = await supabase
     .from("perfiles")
-    .select("id, nombre, avatar, libro_favorito")
+    .select("id, nombre, avatar, foto_url, libro_favorito")
     .order("creado_en", { ascending: true });
 
   return (
@@ -24,9 +25,7 @@ export default async function Comunidad() {
         {(perfiles ?? []).map((p) => (
           <li key={p.id}>
             <Link href={`/lectora/${p.id}`} className="tarjeta-lectora">
-              <span className="avatar-mediano" aria-hidden="true">
-                {p.avatar}
-              </span>
+              <Avatar perfil={p} />
               <span>
                 <strong>{p.nombre}</strong>
                 {p.libro_favorito && (
