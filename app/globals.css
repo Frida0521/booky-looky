@@ -2034,6 +2034,10 @@ a {
 
 /* Pie de página */
 .pie-kawaii {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
   text-align: center;
   font-size: 0.85rem;
   color: var(--tinta-suave);
@@ -2298,6 +2302,16 @@ a {
   --marca-celeste: #d7ebfd;
   --marca-verde: #ddf3c4;
   --marca-naranja: #ffe0c2;
+
+  /* Los colores de las portadas sin foto (lib/lecturas.js) */
+  --lomo-1: #ffb5d1;
+  --lomo-2: #ffec8f;
+  --lomo-3: #93dccd;
+  --lomo-4: #e7c6ff;
+  --lomo-5: #90caf9;
+  --lomo-6: #ffc48a;
+  --lomo-7: #b5e48c;
+  --lomo-8: #fec5bb;
 }
 
 body {
@@ -2759,3 +2773,207 @@ body {
     gap: 0.8rem;
   }
 }
+
+/* ---------- 🌙 Botón de modo nocturno ---------- */
+.boton-tema {
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+
+.boton-tema:hover {
+  background: var(--marca-lavanda);
+}
+
+.boton-tema:focus-visible {
+  outline: 3px solid var(--sb-lavanda);
+  outline-offset: 2px;
+}
+
+.pie-kawaii p {
+  margin: 0;
+}
+
+.navegacion .boton-tema {
+  border: none;
+  background: transparent;
+}
+
+/* =====================================================================
+   🌙 Modo nocturno: fondo negro, colores neón y letra blanca.
+   Se activa con <html data-tema="noche"> (lo pone el botón BotonTema).
+   ===================================================================== */
+html[data-tema="noche"] {
+  color-scheme: dark; /* campos, listas y barras del navegador en oscuro */
+
+  --tinta: #f7f2ff;
+  --tinta-suave: #b9aed3;
+  --papel: #0c0a13;
+  --superficie: #17131f;
+  --borde: #342a4d;
+  --sombra: 0 4px 0 #050409, 0 0 18px rgba(199, 125, 255, 0.12);
+  --sombra-alta: 0 6px 0 #050409, 0 0 24px rgba(199, 125, 255, 0.2);
+  --acento: #ff6ec7;
+  --acento-suave: rgba(255, 46, 151, 0.22);
+
+  /* Neón */
+  --sb-rosa: #ff3ea5;
+  --sb-rosa-sombra: #b0156a;
+  --sb-menta: #1ff2c4;
+  --sb-menta-clara: #1ff2c4;
+  --sb-menta-sombra: #0b9e7f;
+  --sb-lavanda: #c77dff;
+  --sb-amarillo: #fff23a;
+  --sb-durazno: #ff7a6b;
+  --sb-naranja: #ff9f1c;
+  --sb-celeste: #3fc8ff;
+  --sb-azul: #2f8cff;
+  --sb-celeste-claro: #7fdcff;
+  --sb-verde-hoja: #5dff6e;
+  --sb-verde: #9dff3a;
+  --sb-lima: #d4ff3a;
+
+  /* Marcatextos neón (transparentes para que la letra blanca se lea) */
+  --marca-rosa: rgba(255, 62, 165, 0.4);
+  --marca-menta: rgba(31, 242, 196, 0.3);
+  --marca-amarillo: rgba(255, 242, 58, 0.28);
+  --marca-lavanda: rgba(199, 125, 255, 0.36);
+  --marca-celeste: rgba(63, 200, 255, 0.32);
+  --marca-verde: rgba(157, 255, 58, 0.28);
+  --marca-naranja: rgba(255, 159, 28, 0.34);
+
+  /* Los tonos suaves de fondo (pines, avisos, etiquetas…) */
+  --amarillo-mantequilla: rgba(255, 242, 58, 0.2);
+  --verde-salvia: rgba(31, 242, 196, 0.2);
+  --lavanda: #c77dff;
+  --lavanda-clara: rgba(199, 125, 255, 0.24);
+  --celeste: rgba(63, 200, 255, 0.22);
+  --durazno: #ff7a6b;
+  --durazno-claro: rgba(255, 122, 107, 0.24);
+  --limon: rgba(212, 255, 58, 0.18);
+  --rosa-chicle: rgba(255, 62, 165, 0.24);
+  --verde-te: rgba(157, 255, 58, 0.16);
+  --rojo-fresa: #ff3b5c;
+
+  /* Portadas de color en neón */
+  --lomo-1: #ff3ea5;
+  --lomo-2: #fff23a;
+  --lomo-3: #1ff2c4;
+  --lomo-4: #c77dff;
+  --lomo-5: #3fc8ff;
+  --lomo-6: #ff9f1c;
+  --lomo-7: #9dff3a;
+  --lomo-8: #ff7a6b;
+}
+
+html[data-tema="noche"] body {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+/* Campos de formulario con letra blanca */
+html[data-tema="noche"] :is(input, select, textarea, .campo) {
+  color: var(--tinta);
+}
+
+html[data-tema="noche"] .campo::placeholder {
+  color: #8a7fa6;
+}
+
+/* Sobre neón, la letra va oscura para que se lea */
+html[data-tema="noche"] :is(.boton-rosa, .boton-secundario, .etiqueta-ultima-hora, .libro-portada:not(.con-foto)),
+html[data-tema="noche"] .libro-portada:not(.con-foto) :is(.libro-titulo, .libro-autora) {
+  color: #120d1c;
+}
+
+/* Brillo neón en botones, títulos y tarjetas */
+html[data-tema="noche"] .boton-rosa {
+  box-shadow: 0 4px 0 var(--sb-rosa-sombra), 0 0 18px rgba(255, 62, 165, 0.55);
+}
+
+html[data-tema="noche"] .boton-secundario {
+  box-shadow: 0 3px 0 var(--sb-menta-sombra), 0 0 14px rgba(31, 242, 196, 0.45);
+}
+
+html[data-tema="noche"] :is(.titulo, .titulo-tarjeta, .novedades-titulo) {
+  text-shadow: 0 0 14px rgba(255, 62, 165, 0.65), 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+html[data-tema="noche"] .tarjeta {
+  border-color: var(--borde);
+}
+
+html[data-tema="noche"] .libro-portada:not(.con-foto) {
+  border-color: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.14);
+}
+
+html[data-tema="noche"] .enlace-nav[aria-current="page"] {
+  box-shadow: 0 0 12px rgba(255, 62, 165, 0.5);
+}
+
+html[data-tema="noche"] .enlace-nav:hover,
+html[data-tema="noche"] .boton-tema:hover {
+  background: var(--marca-lavanda);
+}
+
+/* El logo (líneas marrones) se vuelve blanco con brillo rosa */
+html[data-tema="noche"] .logo-imagen {
+  filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 62, 165, 0.8));
+}
+
+/* Booky brilla un poquito para que se vea sobre el negro */
+html[data-tema="noche"] .booky {
+  filter: drop-shadow(0 0 10px rgba(255, 62, 165, 0.55));
+}
+
+html[data-tema="noche"] :is(.estanteria-vacia, .chat-vacio)::before {
+  filter: drop-shadow(0 0 8px rgba(199, 125, 255, 0.6));
+}
+
+/* La franja de "Ahora" */
+html[data-tema="noche"] .periodico-ultima-hora {
+  background: rgba(255, 242, 58, 0.12);
+  border-color: var(--sb-amarillo);
+  box-shadow: 0 0 18px rgba(255, 242, 58, 0.35);
+}
+
+/* Estrellas */
+html[data-tema="noche"] :is(.estrella-vacia, .estrella) {
+  color: #3a3052;
+}
+
+html[data-tema="noche"] .estrella-llena {
+  color: #fff23a;
+  text-shadow: 0 0 10px rgba(255, 242, 58, 0.8);
+}
+
+/* Polaroids oscuras */
+html[data-tema="noche"] .foto-polaroid {
+  background: #221c30;
+  box-shadow: 0 0 16px rgba(199, 125, 255, 0.25);
+}
+
+html[data-tema="noche"] .globo-sin-leer {
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 59, 92, 0.7);
+}
+
+/* Pines: fondo oscuro sólido con su tono neón, para leerse sobre cualquier dibujo */
+html[data-tema="noche"] .pin {
+  --tono-pin: var(--limon);
+  --neon-pin: var(--sb-lima);
+  background: linear-gradient(var(--tono-pin), var(--tono-pin)) var(--superficie);
+  border-color: var(--neon-pin);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--neon-pin) 45%, transparent);
+}
+
+html[data-tema="noche"] .pin-frase { --tono-pin: var(--rosa-chicle); --neon-pin: var(--sb-rosa); }
+html[data-tema="noche"] .pin-llorar { --tono-pin: var(--celeste); --neon-pin: var(--sb-celeste); }
+html[data-tema="noche"] .pin-pregunta { --tono-pin: var(--lavanda-clara); --neon-pin: var(--sb-lavanda); }
+html[data-tema="noche"] .pin-giro { --tono-pin: var(--durazno-claro); --neon-pin: var(--sb-durazno); }
