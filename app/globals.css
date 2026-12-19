@@ -1,24 +1,38 @@
 /* Estilos que se aplican a toda la web. */
 
-/* Nuestra paleta "Spring Bliss". Cámbiala aquí y cambia en todas partes. */
+/* Nuestra paleta: base neutra y cálida (papel y tinta) con acentos de la
+   paleta "Spring Bliss". Cámbiala aquí y cambia en todas partes. */
 :root {
-  /* Texto y bordes (se queda oscuro para que todo se lea bien) */
-  --cafe-chocolate: #5b3a29;
-  /* Los colores principales */
-  --crema: #f8e5eb; /* fondo rosita pálido */
-  --rosa-fresa: #f0acb7; /* botones principales */
-  --amarillo-mantequilla: #eace84;
-  --verde-salvia: #b0e3cd; /* verde menta */
-  /* Acentos */
+  /* La base */
+  --tinta: #3f342e; /* texto */
+  --tinta-suave: #7a6d64; /* textos secundarios */
+  --papel: #faf7f2; /* fondo de la página */
+  --superficie: #fffdfa; /* tarjetas */
+  --borde: #e7ded4; /* líneas finas */
+  --sombra: 0 1px 2px rgba(63, 52, 46, 0.05), 0 6px 18px rgba(63, 52, 46, 0.06);
+  --sombra-alta: 0 2px 4px rgba(63, 52, 46, 0.06), 0 12px 28px rgba(63, 52, 46, 0.1);
+
+  /* El acento: verde azulado de Spring Bliss */
+  --acento: #33736f;
+  --acento-suave: #e1eeea;
+
+  /* Tonos suaves para detalles (de Spring Bliss, más apagados) */
+  --amarillo-mantequilla: #f3e6c4;
+  --verde-salvia: #e4eedd;
   --lavanda: #bab9e1;
-  --lavanda-clara: #cccbf2;
-  --celeste: #bdd4f6;
+  --lavanda-clara: #e6e5f5;
+  --celeste: #e1ebf8;
   --durazno: #f7a97b;
-  --durazno-claro: #ebcfb2;
-  --limon: #faf5af;
-  --rosa-chicle: #f3c9e4;
-  --verde-te: #dde4be;
-  --rojo-fresa: #eb5a6d;
+  --durazno-claro: #f3e3d3;
+  --limon: #f8f3d6;
+  --rosa-chicle: #f6e1ea;
+  --verde-te: #eef1e2;
+  --rojo-fresa: #d95666;
+
+  /* Nombres antiguos (los usa el resto del archivo) */
+  --cafe-chocolate: var(--tinta);
+  --crema: var(--papel);
+  --rosa-fresa: var(--acento-suave);
 }
 
 * {
@@ -31,12 +45,6 @@ body {
   background-color: var(--crema);
   color: var(--cafe-chocolate);
   font-family: var(--fuente-texto), system-ui, sans-serif;
-  /* Lunares suaves de fondo, como papel de regalo */
-  background-image: radial-gradient(
-    var(--amarillo-mantequilla) 1.5px,
-    transparent 1.5px
-  );
-  background-size: 28px 28px;
 }
 
 .inicio {
@@ -99,23 +107,23 @@ body {
   font-weight: 600;
   color: var(--cafe-chocolate);
   background: var(--rosa-fresa);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   padding: 0.85rem 2.2rem;
-  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .boton-rosa:hover {
   transform: translateY(-2px);
-  box-shadow: 0 7px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra-alta);
 }
 
 /* Efecto de "aplastar" el botón al hacer clic */
 .boton-rosa:active {
   transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--cafe-chocolate);
+  box-shadow: none;
 }
 
 /* Contorno visible para quien navega con teclado */
@@ -149,10 +157,10 @@ a.boton-rosa {
   flex-direction: column;
   align-items: stretch;
   gap: 0.75rem;
-  background: #fffdf8;
-  border: 3px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 1.5rem;
-  box-shadow: 0 6px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
   padding: 2rem 1.75rem;
   line-height: 1.5;
 }
@@ -178,7 +186,7 @@ a.boton-rosa {
   font: inherit;
   color: var(--cafe-chocolate);
   background: var(--crema);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   padding: 0.7rem 1.1rem;
 }
@@ -202,7 +210,7 @@ a.boton-rosa {
   font-weight: 600;
   color: var(--cafe-chocolate);
   background: var(--verde-salvia);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   padding: 0.6rem 1.4rem;
   cursor: pointer;
@@ -252,7 +260,7 @@ a.boton-secundario {
   font-size: 2rem;
   aspect-ratio: 1;
   background: var(--crema);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 1rem;
   cursor: pointer;
   transition: transform 0.1s;
@@ -276,7 +284,7 @@ a.boton-secundario {
 /* El avatar elegido se pinta de rosa */
 .avatar-opcion:has(input:checked) {
   background: var(--rosa-fresa);
-  box-shadow: 0 4px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
 }
 
 .avatar-opcion:has(input:focus-visible) {
@@ -393,10 +401,10 @@ a.boton-secundario {
   justify-content: center;
   gap: 0.4rem;
   padding: 0.9rem 0.75rem 0.9rem 1.1rem;
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-left-width: 10px; /* el lomo del libro */
   border-radius: 0.5rem 1rem 1rem 0.5rem;
-  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
   text-decoration: none;
   transition: transform 0.15s;
 }
@@ -444,8 +452,8 @@ a.boton-secundario {
 .libro-acciones button {
   font: inherit;
   color: var(--cafe-chocolate);
-  background: #fffdf8;
-  border: 2px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   padding: 0.15rem 0.5rem;
   cursor: pointer;
@@ -485,10 +493,10 @@ a.boton-secundario {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  background: #fffdf8;
-  border: 3px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 1.25rem;
-  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
   padding: 0.9rem 1.1rem;
   text-decoration: none;
   transition: transform 0.15s;
@@ -542,9 +550,9 @@ a.boton-secundario {
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 2rem;
-  box-shadow: 0 6px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
 }
 
 /* Los 6 fondos temáticos (hechos solo con degradados de colores) */
@@ -613,8 +621,8 @@ a.boton-secundario {
   padding: 0.3rem 1rem;
   font-family: var(--fuente-titulos), sans-serif;
   font-size: 1.4rem;
-  background: #fffdf8;
-  border: 3px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 999px;
 }
 
@@ -646,9 +654,9 @@ a.boton-secundario {
 .pin {
   position: relative;
   padding: 1.4rem 1rem 1rem;
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 0.5rem;
-  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
   transform: rotate(-1.5deg);
 }
 
@@ -666,7 +674,7 @@ a.boton-secundario {
   height: 18px;
   margin-left: -9px;
   background: var(--rosa-fresa);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 50%;
 }
 
@@ -712,7 +720,7 @@ a.boton-secundario {
 
 .chip {
   position: relative;
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   /* background-color (y no background) para que los fondos temáticos se vean en su pastilla */
   background-color: var(--crema);
@@ -732,7 +740,7 @@ a.boton-secundario {
 
 .chip:has(input:checked) {
   background-color: var(--rosa-fresa);
-  box-shadow: 0 3px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
 }
 
 .chip:has(input:focus-visible) {
@@ -747,7 +755,7 @@ a.boton-secundario {
 
 .chip-fondo span {
   display: inline-block;
-  background: #fffdf8;
+  background: var(--superficie);
   border-radius: 999px;
   padding: 0.15rem 0.7rem;
 }
@@ -796,7 +804,7 @@ a.boton-secundario {
   gap: 0.25rem;
   padding: 0.25rem;
   background: var(--crema);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
 }
 
@@ -861,7 +869,7 @@ a.boton-secundario {
   height: 0.6rem;
   border-radius: 50%;
   background: var(--verde-salvia);
-  border: 2px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   animation: latido 1.6s ease-in-out infinite;
 }
 
@@ -922,8 +930,8 @@ a.boton-secundario {
 .miembro-club {
   display: inline-block;
   padding: 0.35rem 0.9rem;
-  background: #fffdf8;
-  border: 2px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   text-decoration: none;
 }
@@ -945,8 +953,8 @@ a.boton-secundario {
   display: flex;
   gap: 0.9rem;
   align-items: flex-start;
-  background: #fffdf8;
-  border: 3px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 1.25rem;
   padding: 0.8rem 1.1rem;
 }
@@ -1017,10 +1025,10 @@ a.boton-secundario {
   overflow-y: auto;
   margin-top: 0.4rem;
   padding: 0.5rem;
-  background: #fffdf8;
-  border: 3px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 1rem;
-  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
 }
 
 .resultados-libro ul {
@@ -1061,7 +1069,7 @@ a.boton-secundario {
   height: 3.75rem;
   flex-shrink: 0;
   object-fit: cover;
-  border: 2px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 0.25rem;
   display: grid;
   place-items: center;
@@ -1085,7 +1093,7 @@ a.boton-secundario {
   width: 2.25rem;
   height: 3.4rem;
   object-fit: cover;
-  border: 2px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 0.25rem;
 }
 
@@ -1154,7 +1162,7 @@ a.boton-secundario {
   margin: 0.25rem 0;
   padding: 0.75rem 1rem;
   background: var(--limon);
-  border: 2px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 0.75rem;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -1195,8 +1203,8 @@ a.boton-secundario {
   place-items: center;
   font: inherit;
   color: var(--cafe-chocolate);
-  background: #fffdf8;
-  border: 2px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 0.5rem;
   cursor: pointer;
   list-style: none;
@@ -1257,7 +1265,7 @@ a.boton-secundario {
 .avatar-foto {
   display: inline-block;
   object-fit: cover;
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 50%;
   background: var(--crema);
   vertical-align: middle;
@@ -1313,7 +1321,7 @@ a.boton-secundario {
   display: grid;
   place-items: center;
   font-size: 2rem;
-  border: 3px dashed var(--cafe-chocolate);
+  border: 1px dashed var(--borde);
   border-radius: 50%;
 }
 
@@ -1361,9 +1369,9 @@ a.boton-secundario {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   background: var(--amarillo-mantequilla);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 1rem;
-  box-shadow: 0 5px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
 }
 
 .cronometro {
@@ -1489,7 +1497,7 @@ a.pestana {
   min-height: 9rem;
   overflow-y: auto;
   background: var(--crema);
-  border: 3px dashed var(--cafe-chocolate);
+  border: 1px dashed var(--borde);
   border-radius: 1.25rem;
 }
 
@@ -1518,14 +1526,14 @@ a.pestana {
 
 .chat-burbuja {
   position: relative;
-  background: #fffdf8;
-  border: 2px solid var(--cafe-chocolate);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
   padding: 0.5rem 0.85rem;
 }
 
 .chat-mio .chat-burbuja {
-  background: var(--rosa-chicle);
+  background: var(--acento-suave);
   border-radius: 1.1rem 1.1rem 0.3rem 1.1rem;
 }
 
@@ -1566,7 +1574,7 @@ a.pestana {
 .chat-borrar button {
   font-size: 0.8rem;
   background: var(--crema);
-  border: 2px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   padding: 0.1rem 0.3rem;
   cursor: pointer;
@@ -1622,7 +1630,7 @@ a.pestana {
   font-size: 1.3rem;
   text-decoration: none;
   background: var(--amarillo-mantequilla);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   width: 2.6rem;
   height: 2.6rem;
@@ -1678,7 +1686,7 @@ a.pestana {
   font-weight: 800;
   color: #fff;
   background: var(--rojo-fresa);
-  border: 2px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   vertical-align: middle;
 }
@@ -1715,7 +1723,7 @@ a.pestana {
   gap: 0.9rem;
   align-items: flex-start;
   background: var(--crema);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 1.1rem;
   padding: 0.75rem;
 }
@@ -1755,27 +1763,31 @@ a.pestana {
 }
 
 .proponer-libro {
-  border-top: 3px dashed var(--cafe-chocolate);
+  border-top: 1px dashed var(--borde);
   padding-top: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
 /* En portadas pequeñas sin foto, solo un libro de color con su inicial */
-.libro-club-portada:not(.con-foto) {
+.libro-club-portada:not(.con-foto),
+.portada-mini:not(.con-foto) {
   padding: 0;
   align-items: center;
   overflow: hidden;
 }
 
-.libro-club-portada:not(.con-foto) .libro-autora {
+.libro-club-portada:not(.con-foto) .libro-autora,
+.portada-mini:not(.con-foto) .libro-autora {
   display: none;
 }
 
-.libro-club-portada:not(.con-foto) .libro-titulo {
+.libro-club-portada:not(.con-foto) .libro-titulo,
+.portada-mini:not(.con-foto) .libro-titulo {
   font-size: 0;
 }
 
-.libro-club-portada:not(.con-foto) .libro-titulo::first-letter {
+.libro-club-portada:not(.con-foto) .libro-titulo::first-letter,
+.portada-mini:not(.con-foto) .libro-titulo::first-letter {
   font-size: 1.8rem;
 }
 
@@ -1792,7 +1804,7 @@ a.pestana {
   font-weight: 700;
   color: var(--cafe-chocolate);
   background: var(--crema);
-  border: 3px solid var(--cafe-chocolate);
+  border: 1px solid var(--borde);
   border-radius: 999px;
   padding: 0.45rem 1rem;
   cursor: pointer;
@@ -1805,7 +1817,7 @@ a.pestana {
 
 .chip-musica.elegida {
   background: var(--amarillo-mantequilla);
-  box-shadow: 0 3px 0 var(--cafe-chocolate);
+  box-shadow: var(--sombra);
 }
 
 .musica-enlace {
@@ -1833,18 +1845,13 @@ a.pestana {
 }
 
 /* =====================================================================
-   🎀 Toque kawaii: decoraciones y animaciones suaves.
-   Todo lo "extra" de decoración está aquí abajo, para encontrarlo fácil.
+   ☕ Estilo minimalista y acogedor (lo que va por encima de lo de arriba).
    ===================================================================== */
 
-/* Fondo de papel de regalo: corazoncitos, destellos y puntitos */
 body {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke='%235b3a29' stroke-width='.8' stroke-linejoin='round' opacity='.32'%3E%3Cpath transform='translate(24 30) scale(1.1)' d='M0 3C0-1 5-1 5 2 5-1 10-1 10 3 10 6 5 9 5 10 5 9 0 6 0 3z' fill='%23f0acb7'/%3E%3Cpath transform='translate(150 150) scale(.9)' d='M0 3C0-1 5-1 5 2 5-1 10-1 10 3 10 6 5 9 5 10 5 9 0 6 0 3z' fill='%23f0acb7'/%3E%3Cpath transform='translate(130 22) scale(1.3)' d='M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8z' fill='%23eace84'/%3E%3Cpath transform='translate(40 150)' d='M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8z' fill='%23eace84'/%3E%3C/g%3E%3Cg fill='%23bab9e1' opacity='.55'%3E%3Ccircle cx='92' cy='92' r='3'/%3E%3Ccircle cx='190' cy='78' r='2.2'/%3E%3Ccircle cx='100' cy='196' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(var(--amarillo-mantequilla) 1.5px, transparent 1.5px);
-  background-size: 220px 220px, 28px 28px;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
 body > main {
@@ -1853,99 +1860,107 @@ body > main {
 }
 
 ::selection {
-  background: var(--rosa-fresa);
-  color: var(--cafe-chocolate);
+  background: var(--acento-suave);
+  color: var(--tinta);
 }
 
-html {
-  scrollbar-color: var(--rosa-fresa) var(--crema);
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
 }
 
-/* Cinta washi en las tarjetas, como en un álbum de recortes */
-.tarjeta {
-  position: relative;
-}
-
-.tarjeta::before {
-  content: "";
-  position: absolute;
-  top: -0.85rem;
-  left: 50%;
-  width: 7rem;
-  height: 1.6rem;
-  transform: translateX(-50%) rotate(-3deg);
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(240, 172, 183, 0.9) 0 8px,
-    rgba(243, 201, 228, 0.9) 8px 16px
-  );
-  border-left: 2px dashed rgba(255, 255, 255, 0.7);
-  border-right: 2px dashed rgba(255, 255, 255, 0.7);
-  border-radius: 3px;
-  box-shadow: 0 2px 3px rgba(91, 58, 41, 0.15);
-  pointer-events: none;
-}
-
-/* Una de cada dos tarjetas lleva la cinta de otro color y más a un lado */
-.tarjeta:nth-of-type(even)::before {
-  left: 82%;
-  transform: translateX(-50%) rotate(4deg);
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(234, 206, 132, 0.9) 0 10px,
-    rgba(176, 227, 205, 0.9) 10px 20px
-  );
-}
-
-/* Títulos de sección subrayados con marcador */
-.estanteria-titulo {
-  width: fit-content;
-  max-width: 100%;
-  padding: 0 0.35rem;
-  background: linear-gradient(
-    transparent 58%,
-    var(--amarillo-mantequilla) 58% 88%,
-    transparent 88%
-  );
-  border-radius: 0.3rem;
-}
-
-/* Títulos grandes con sombrita rosa */
+/* Títulos con un peso más tranquilo */
+.titulo,
 .titulo-tarjeta,
-.titulo {
-  text-shadow: 3px 3px 0 var(--rosa-chicle);
+.estanteria-titulo,
+.periodico-nombre {
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-/* Menú: botones redonditos; la página actual en rosa */
+.opcional,
+.dato-lectora {
+  color: var(--tinta-suave);
+}
+
+/* Tarjetas: superficie blanca, borde fino y sombra suave */
+.tarjeta {
+  border-radius: 1.25rem;
+  box-shadow: var(--sombra);
+}
+
+/* Botón principal: verde azulado con letra blanca */
+.boton-rosa {
+  color: #fff;
+  background: var(--acento);
+  border: 1px solid var(--acento);
+  box-shadow: var(--sombra);
+  font-size: 1.1rem;
+}
+
+.boton-rosa:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--sombra-alta);
+}
+
+.boton-rosa:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.boton-rosa:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.boton-secundario {
+  border-color: var(--borde);
+}
+
+/* Campos de formulario sobre fondo blanco */
+.campo {
+  background: var(--superficie);
+}
+
+.campo:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 1px;
+}
+
+/* Menú: enlaces discretos; la página actual con un fondo suave */
+.navegacion {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--borde);
+}
+
 .navegacion-enlaces {
-  gap: 0.4rem;
+  gap: 0.25rem;
 }
 
 .enlace-nav {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.35rem 0.85rem;
-  border: 2.5px solid transparent;
+  padding: 0.35rem 0.75rem;
   border-radius: 999px;
   text-decoration: none;
-  transition: background 0.15s, transform 0.15s;
+  font-weight: 500;
+  transition: background 0.15s;
 }
 
 .enlace-nav:hover {
   background: var(--amarillo-mantequilla);
-  border-color: var(--cafe-chocolate);
-  transform: translateY(-2px);
 }
 
 .enlace-nav[aria-current="page"] {
-  background: var(--rosa-fresa);
-  border-color: var(--cafe-chocolate);
-  box-shadow: 0 3px 0 var(--cafe-chocolate);
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-weight: 700;
 }
 
 .enlace-nav:focus-visible {
-  outline: 3px dashed var(--rosa-fresa);
+  outline: 2px solid var(--acento);
   outline-offset: 2px;
 }
 
@@ -1955,8 +1970,18 @@ html {
 
 @media (max-width: 40rem) {
   .enlace-nav {
-    padding: 0.3rem 0.65rem;
+    padding: 0.3rem 0.6rem;
   }
+}
+
+.globo-sin-leer {
+  border: none;
+  background: var(--rojo-fresa);
+}
+
+/* Portadas de color: lomo sutil en vez de contorno grueso */
+.libro-portada {
+  box-shadow: var(--sombra);
 }
 
 /* Booky, la mascota */
@@ -1974,120 +1999,288 @@ html {
 }
 
 .booky-saluda {
-  animation: saltito 2.4s ease-in-out infinite;
+  animation: saltito 3s ease-in-out infinite;
 }
 
 /* Cuando algo está vacío, sale Booky dormida */
+.estanteria-vacia {
+  color: var(--tinta-suave);
+}
+
 .estanteria-vacia::before {
   content: "";
   display: block;
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
   margin: 0 auto 0.4rem;
   background: url("/booky-dormida.svg") center / contain no-repeat;
-  animation: respirar 3.5s ease-in-out infinite;
 }
 
 .chat-vacio::before {
   content: "";
   display: block;
-  width: 4rem;
-  height: 4rem;
+  width: 3.5rem;
+  height: 3.5rem;
   margin: 0 auto 0.3rem;
   background: url("/booky.svg") center / contain no-repeat;
 }
 
-/* Inicio: brillitos que flotan */
-.inicio {
-  position: relative;
-  overflow: hidden;
-}
-
-/* El contenido va por encima de los brillitos */
-.inicio > :not(.destellos) {
-  position: relative;
-  z-index: 1;
-}
-
-.destellos span {
-  z-index: 0;
-  position: absolute;
-  font-size: 1.8rem;
-  color: var(--rosa-fresa);
-  animation: flotar 6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.destellos span:nth-child(1) { top: 12%; left: 12%; color: var(--amarillo-mantequilla); }
-.destellos span:nth-child(2) { top: 20%; right: 14%; animation-delay: -1s; }
-.destellos span:nth-child(3) { bottom: 22%; left: 18%; color: var(--verde-salvia); animation-delay: -2s; }
-.destellos span:nth-child(4) { bottom: 14%; right: 20%; animation-delay: -3s; font-size: 2.2rem; }
-.destellos span:nth-child(5) { top: 45%; right: 6%; color: var(--amarillo-mantequilla); animation-delay: -4s; }
-.destellos span:nth-child(6) { top: 52%; left: 5%; animation-delay: -5s; font-size: 1.4rem; }
-
 /* Pie de página */
 .pie-kawaii {
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
   padding: 1rem 1rem 1.5rem;
-  opacity: 0.8;
-}
-
-/* Animaciones al pasar el ratón */
-.tarjeta-lectora:hover .avatar-mediano,
-.tarjeta-lectora:hover .avatar-foto,
-.cabecera-avatar:hover {
-  animation: menearse 0.5s ease-in-out;
-}
-
-.boton-rosa:hover,
-.boton-secundario:hover {
-  animation: gelatina 0.45s ease;
-}
-
-.titulo-tarjeta:hover {
-  animation: menearse 0.6s ease-in-out;
 }
 
 @keyframes saltito {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-8px) rotate(3deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
-@keyframes respirar {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-@keyframes flotar {
-  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-  50% { transform: translateY(-14px) rotate(12deg); opacity: 0.55; }
-}
-
-@keyframes menearse {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-8deg); }
-  75% { transform: rotate(8deg); }
-}
-
-@keyframes gelatina {
-  0% { scale: 1 1; }
-  30% { scale: 1.06 0.94; }
-  60% { scale: 0.97 1.03; }
-  100% { scale: 1 1; }
-}
-
-/* Si el dispositivo pide menos movimiento, nada se mueve */
 @media (prefers-reduced-motion: reduce) {
-  .booky-saluda,
-  .estanteria-vacia::before,
-  .destellos span,
-  .tarjeta-lectora:hover .avatar-mediano,
-  .tarjeta-lectora:hover .avatar-foto,
-  .cabecera-avatar:hover,
-  .boton-rosa:hover,
-  .boton-secundario:hover,
-  .titulo-tarjeta:hover {
+  .booky-saluda {
     animation: none;
   }
+}
+
+/* ---------- 📰 El periódico ---------- */
+.cabecera-periodico {
+  text-align: center;
+  border-top: 2px solid var(--tinta);
+  border-bottom: 4px double var(--tinta);
+  padding: 0.6rem 0 0.9rem;
+}
+
+.cabecera-periodico p {
+  margin: 0;
+}
+
+.periodico-antetitulo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--borde);
+  padding-bottom: 0.45rem;
+}
+
+.periodico-nombre {
+  margin: 0.6rem 0 0.2rem;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: clamp(2.1rem, 7vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.periodico-lema {
+  font-style: italic;
+}
+
+.periodico-ultima-hora {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1rem;
+  background: var(--limon);
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.periodico-ultima-hora:hover {
+  transform: translateY(-2px);
+}
+
+.etiqueta-ultima-hora {
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--acento);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+
+.periodico-columnas {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.5rem;
+}
+
+.periodico-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-left: 1px solid var(--borde);
+  padding-left: 1.5rem;
+}
+
+@media (max-width: 48rem) {
+  .periodico-columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .periodico-lateral {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px dashed var(--borde);
+    padding-top: 1.25rem;
+  }
+}
+
+.periodico-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.periodico-titular {
+  margin: 0;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.35rem;
+  border-bottom: 1px solid var(--tinta);
+  padding-bottom: 0.3rem;
+}
+
+.noticias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.9rem;
+}
+
+.noticias-cortas {
+  grid-template-columns: 1fr;
+}
+
+.noticia-enlace,
+.noticia-club {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 0.7rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.noticia-enlace:hover,
+.noticia-club:hover {
+  transform: translateY(-2px) rotate(-0.5deg);
+}
+
+.noticia-club > span:first-child {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.noticia-club > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.portada-mini {
+  width: 3.6rem;
+  flex-shrink: 0;
+}
+
+.noticia-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.noticia-quien {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.noticia-libro {
+  font-family: var(--fuente-titulos), sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.lecturas-web {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2 18rem;
+  column-gap: 1rem;
+}
+
+.lectura-web {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  box-shadow: var(--sombra);
+}
+
+.lectura-web p {
+  margin: 0.2rem 0;
+}
+
+.etiqueta-sitio {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--celeste);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.lectura-web-titulo {
+  display: block;
+  margin: 0.3rem 0;
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.lectura-web-comentario {
+  font-style: italic;
+}
+
+.lectura-web-quien {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.quien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.en-linea {
+  display: inline;
+}
+
+.en-linea .boton-enlace {
+  margin: 0 0 0 0.3rem;
 }

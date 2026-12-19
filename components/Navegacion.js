@@ -27,7 +27,7 @@ export default async function Navegacion() {
 
   return (
     <nav className="navegacion" aria-label="Menú principal">
-      <Link href="/biblioteca" className="logo">
+      <Link href="/periodico" className="logo">
         <Logo />
       </Link>
       <EnlacesNav sinLeer={sinLeer} />

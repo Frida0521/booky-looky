@@ -1,6 +1,6 @@
 # 📚 Booky Looky
 
-**Booky Looky** es una comunidad lectora acogedora, con estilo kawaii de librería.
+**Booky Looky** es una comunidad lectora con un estilo de librería minimalista y acogedor.
 Aquí vas a poder leer, comentar y compartir libros en compañía.
 
 Ya tiene una página de inicio con el logo, el título "Lee acompañada" y un botón
@@ -71,24 +71,28 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 - **`layout.js`**: el marco que envuelve todas las páginas. Aquí cargamos las
   letras redondeadas (**Fredoka** para títulos y **Nunito** para el texto) y
   el título que aparece en la pestaña del navegador.
-- **`globals.css`**: la "ropa" de la web. Arriba del todo está la **paleta de colores**
-  (paleta *Spring Bliss*):
+- **`globals.css`**: la "ropa" de la web. Arriba del todo está la **paleta de colores**:
+  una base neutra y cálida (papel y tinta) con acentos de la paleta *Spring Bliss*.
 
   | Nombre | Color | Para qué |
   | --- | --- | --- |
-  | Café chocolate | `#5b3a29` | Texto y bordes |
-  | Crema (rosita pálido) | `#f8e5eb` | Fondo de la página y de los campos |
-  | Rosa fresa | `#f0acb7` | Botones principales |
-  | Amarillo mantequilla | `#eace84` | Subrayados y detalles |
-  | Verde salvia (menta) | `#b0e3cd` | Botones secundarios y avisos |
-  | Lavanda, celeste, durazno, limón, rosa chicle, verde té, rojo fresa | | Acentos: pines, chats, globitos… |
+  | Tinta | `#3f342e` | Texto |
+  | Papel | `#faf7f2` | Fondo de la página |
+  | Borde | `#e7ded4` | Líneas finas de tarjetas y campos |
+  | Acento | `#33736f` | Botones principales y página actual del menú |
+  | Tonos suaves | | Amarillo, salvia, lavanda, celeste… para detalles |
 
-  Las portadas de color usan también la paleta (están en `lib/lecturas.js`).
-
-  Si cambias un color ahí, cambia en toda la web.
-  Al final del archivo está la sección **🎀 Toque kawaii**: el fondo de corazoncitos,
-  la cinta washi de las tarjetas, los títulos con marcador y las animaciones suaves
-  (se apagan solas si el dispositivo pide menos movimiento).
+  Si cambias un color ahí, cambia en toda la web. Las portadas de color usan la
+  paleta Spring Bliss (en `lib/lecturas.js`). Al final del archivo está la sección
+  **☕ Estilo minimalista y acogedor**: bordes finos, sombras suaves y la mascota.
+- **`periodico/page.js`**: **El Diario de Booky Looky**, la primera pantalla al
+  entrar. Como la portada de un periódico:
+  - **Última hora**: cuántas personas están leyendo ahora en la sala.
+  - **📖 Empezaron a leer** y **✅ Terminaron**: lo último de toda la comunidad.
+  - **🍓 Clubes nuevos**.
+  - **🔗 Lecturas de internet**: artículos y reportajes (Substack, blogs, revistas…)
+    que alguien recomienda, con un comentario de por qué le interesó.
+- **`periodico/acciones.js`**: compartir y borrar lecturas de internet.
 - **`entrar/page.js`**: la página para entrar, con dos pestañas:
   - 🔐 **Contraseña**: entrar con correo y contraseña, **crear una cuenta nueva**
     o "¿Olvidaste tu contraseña?" (te llega un correo para crear otra).
@@ -162,7 +166,8 @@ Piezas reutilizables:
 - **`Booky.js`**: **Booky**, la mascota de Booky Looky: un librito con carita
   (`public/booky.svg`). Saluda en la página de inicio. Su versión dormida
   (`public/booky-dormida.svg`) aparece cuando una estantería o lista está vacía.
-- **`EnlacesNav.js`**: los botones del menú, con la página en la que estás en rosa.
+- **`EnlacesNav.js`**: los botones del menú, con la página en la que estás resaltada.
+- **`FechaDeHoy.js`**: la fecha de la cabecera del periódico, en tu zona horaria.
 - **`Chat.js`**: el chat que usan tanto la sala como los mensajes privados. Los
   mensajes nuevos aparecen **al momento** (Supabase Realtime). **Enter** envía y
   **Mayúsculas + Enter** hace un salto de línea. Pasa el ratón por un mensaje tuyo
@@ -212,6 +217,9 @@ ver, máximo 1 MB) y añade la imagen al perfil: cada lectora solo puede subir o
 cambiar imágenes en **su** carpeta.
 `..._libros_club.sql` crea la lista de **libros de cada club** (próximos y ya
 leídos): las miembros proponen libros; solo la creadora pasa al siguiente.
+`..._periodico.sql` guarda **cuándo cambió de estado** cada libro (cuándo empezaste
+o terminaste de leerlo; lo pone la base de datos sola) y crea las **lecturas de
+internet** que se comparten en el periódico.
 `..._chat_sala.sql` crea el **chat de la sala**: todas las lectoras con sesión lo
 leen, y cada una solo escribe y borra sus propios mensajes.
 `..._mensajes_privados.sql` crea los **mensajes privados** y los **bloqueos**: solo

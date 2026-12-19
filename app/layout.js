@@ -26,8 +26,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <footer className="pie-kawaii">
-          <span aria-hidden="true">📚</span> Hecho con <span aria-label="amor">💕</span> entre
-          libros · Booky Looky
+          Hecho con <span aria-label="café">☕</span> entre libros · Booky Looky
         </footer>
       </body>
     </html>

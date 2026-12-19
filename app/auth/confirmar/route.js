@@ -15,7 +15,7 @@ export async function GET(request) {
   const destino =
     siguiente.startsWith("/") && !siguiente.startsWith("//")
       ? siguiente
-      : "/biblioteca";
+      : "/periodico";
 
   const supabase = await crearClienteServidor();
   let error = new Error("Enlace incompleto");

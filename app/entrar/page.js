@@ -33,7 +33,7 @@ export default function Entrar({ searchParams }) {
 
   // Ir a la biblioteca con la sesión recién abierta
   function irALaBiblioteca() {
-    router.push("/biblioteca");
+    router.push("/periodico");
     router.refresh();
   }
 
