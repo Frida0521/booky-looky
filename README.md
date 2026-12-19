@@ -67,10 +67,11 @@ En Next.js, **cada carpeta dentro de `app/` es una página** de la web.
 Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 
 - **`page.js`**: la página de inicio (la dirección `/`). Aquí están el logo,
-  el título "Lee acompañada" y el botón rosa. Si quieres cambiar un texto, ¡es aquí!
+  a Booky, el título "Lee acompañada" y el botón para entrar. Si quieres cambiar un texto, ¡es aquí!
 - **`layout.js`**: el marco que envuelve todas las páginas. Aquí cargamos las
-  letras redondeadas (**Fredoka** para títulos y **Nunito** para el texto) y
-  el título que aparece en la pestaña del navegador.
+  letras, gratis de Google Fonts: **Cormorant Garamond** para los títulos (elegante,
+  de libro clásico) y **Raleway** para el texto, los botones y el menú. También el
+  título de la pestaña del navegador y el pie de página.
 - **`globals.css`**: la "ropa" de la web. Arriba del todo está la **paleta de colores**:
   una base neutra y cálida (papel y tinta) con acentos de la paleta *Spring Bliss*.
 
@@ -84,7 +85,9 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 
   Si cambias un color ahí, cambia en toda la web. Las portadas de color usan la
   paleta Spring Bliss (en `lib/lecturas.js`). Al final del archivo está la sección
-  **☕ Estilo minimalista y acogedor**: bordes finos, sombras suaves y la mascota.
+  **☕ Estilo minimalista y acogedor** (bordes finos, sombras suaves y la mascota),
+  **🔤 Tipografía** y **🎨 Más color**: franjas y subrayados con los colores de la
+  paleta Spring Bliss (cada tarjeta y cada sección lleva el suyo).
 - **`periodico/page.js`**: **El Diario de Booky Looky**, la primera pantalla al
   entrar. Como la portada de un periódico:
   - **Última hora**: cuántas personas están leyendo ahora en la sala.

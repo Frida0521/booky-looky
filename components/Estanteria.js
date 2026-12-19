@@ -21,7 +21,7 @@ export default function Estanteria({ lecturas, lectoraId, editable = false }) {
     if (libros.length === 0) return null;
 
     return (
-      <section key={valor} className="estanteria">
+      <section key={valor} className={`estanteria estanteria-${valor}`}>
         <h2 className="estanteria-titulo">{titulo}</h2>
         <ul className="libros">
           {libros.map((libro) => (

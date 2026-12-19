@@ -2284,3 +2284,153 @@ a {
 .en-linea .boton-enlace {
   margin: 0 0 0 0.3rem;
 }
+
+/* ---------- 🔤 Tipografía: Cormorant Garamond (títulos) + Raleway (texto) ---------- */
+body {
+  /* Raleway trae los números "antiguos" (de distintas alturas): los ponemos normales */
+  font-variant-numeric: lining-nums;
+}
+
+/* Cormorant es más pequeña a igual tamaño: los títulos crecen un poco */
+.titulo-tarjeta {
+  font-size: 2.3rem;
+  font-weight: 700;
+}
+
+.estanteria-titulo {
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.periodico-titular {
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.periodico-nombre {
+  font-size: clamp(2.4rem, 8vw, 4.4rem);
+  font-weight: 700;
+}
+
+.titulo {
+  font-weight: 700;
+}
+
+.noticia-libro,
+.lectura-web-titulo,
+.libro-club-datos strong,
+.titulo-libro-club {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* Botones, menú, etiquetas y números van en Raleway (se leen mejor en pequeño) */
+.boton-rosa,
+.boton-secundario,
+.navegacion-enlaces,
+.chat-nombre,
+.cronometro,
+.cronometro-grande,
+.etiqueta-ultima-hora,
+.pin-tipo {
+  font-family: var(--fuente-texto), system-ui, sans-serif;
+}
+
+.cronometro,
+.cronometro-grande {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.boton-rosa {
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 🎨 Más color de la paleta Spring Bliss ---------- */
+:root {
+  --sb-rosa: #f0acb7;
+  --sb-menta: #b0e3cd;
+  --sb-lavanda: #bab9e1;
+  --sb-amarillo: #eace84;
+  --sb-durazno: #f7a97b;
+  --sb-celeste: #98d0f5;
+  --sb-salmon: #e7a396;
+  --sb-verde: #cad892;
+}
+
+/* Cada tarjeta lleva arriba una franja de color, que va cambiando */
+.tarjeta {
+  border-top: 5px solid var(--color-franja, var(--sb-rosa));
+}
+
+.tarjeta:nth-of-type(4n + 2) { --color-franja: var(--sb-menta); }
+.tarjeta:nth-of-type(4n + 3) { --color-franja: var(--sb-lavanda); }
+.tarjeta:nth-of-type(4n + 4) { --color-franja: var(--sb-amarillo); }
+
+/* Títulos de sección con un subrayado de color */
+.estanteria-titulo {
+  width: fit-content;
+  max-width: 100%;
+  border-bottom: 3px solid var(--color-seccion, var(--sb-rosa));
+  padding-bottom: 0.1rem;
+}
+
+.estanteria-leyendo { --color-seccion: var(--sb-rosa); }
+.estanteria-terminado { --color-seccion: var(--sb-menta); }
+.estanteria-quiero_leer { --color-seccion: var(--sb-amarillo); }
+
+/* El periódico: cada sección con su color */
+.periodico-titular {
+  border-bottom: 3px solid var(--color-seccion, var(--tinta));
+}
+
+#titulo-empezaron { --color-seccion: var(--sb-rosa); }
+#titulo-terminaron { --color-seccion: var(--sb-menta); }
+#titulo-clubes { --color-seccion: var(--sb-amarillo); }
+#titulo-internet { --color-seccion: var(--sb-lavanda); }
+
+.noticia-enlace,
+.noticia-club {
+  border-left: 4px solid var(--color-seccion, var(--sb-rosa));
+}
+
+.periodico-lateral .noticia-enlace { --color-seccion: var(--sb-menta); }
+.periodico-lateral .noticia-club { --color-seccion: var(--sb-amarillo); }
+
+.lectura-web {
+  border-top: 4px solid var(--sb-lavanda);
+}
+
+.lectura-web:nth-child(3n + 2) { border-top-color: var(--sb-durazno); }
+.lectura-web:nth-child(3n + 3) { border-top-color: var(--sb-celeste); }
+
+/* Menú: al pasar el ratón, amarillo; la página actual, menta */
+.enlace-nav:hover {
+  background: #f6ecd0;
+}
+
+.enlace-nav[aria-current="page"] {
+  background: #d6efe4;
+}
+
+/* Botón secundario en menta de la paleta */
+.boton-secundario {
+  background: var(--sb-menta);
+  border-color: var(--sb-menta);
+}
+
+/* Tarjetas de la comunidad con un toque de color al pasar el ratón */
+.tarjeta-lectora {
+  border-left: 4px solid var(--sb-lavanda);
+}
+
+.lista-lectoras li:nth-child(3n + 2) .tarjeta-lectora { border-left-color: var(--sb-rosa); }
+.lista-lectoras li:nth-child(3n + 3) .tarjeta-lectora { border-left-color: var(--sb-menta); }
+
+/* Títulos dentro de las portadas de color, un poco más grandes con Cormorant */
+.libro-titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
