@@ -71,15 +71,19 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 - **`layout.js`**: el marco que envuelve todas las páginas. Aquí cargamos las
   letras redondeadas (**Fredoka** para títulos y **Nunito** para el texto) y
   el título que aparece en la pestaña del navegador.
-- **`globals.css`**: la "ropa" de la web. Arriba del todo está la **paleta de colores**:
+- **`globals.css`**: la "ropa" de la web. Arriba del todo está la **paleta de colores**
+  (paleta *Spring Bliss*):
 
-  | Nombre | Color |
-  | --- | --- |
-  | Café chocolate | `#5b3a29` |
-  | Crema | `#fff6ea` |
-  | Rosa fresa | `#ff8fab` |
-  | Amarillo mantequilla | `#ffd98a` |
-  | Verde salvia | `#9cc5a1` |
+  | Nombre | Color | Para qué |
+  | --- | --- | --- |
+  | Café chocolate | `#5b3a29` | Texto y bordes |
+  | Crema (rosita pálido) | `#f8e5eb` | Fondo de la página y de los campos |
+  | Rosa fresa | `#f0acb7` | Botones principales |
+  | Amarillo mantequilla | `#eace84` | Subrayados y detalles |
+  | Verde salvia (menta) | `#b0e3cd` | Botones secundarios y avisos |
+  | Lavanda, celeste, durazno, limón, rosa chicle, verde té, rojo fresa | | Acentos: pines, chats, globitos… |
+
+  Las portadas de color usan también la paleta (están en `lib/lecturas.js`).
 
   Si cambias un color ahí, cambia en toda la web.
   Al final del archivo está la sección **🎀 Toque kawaii**: el fondo de corazoncitos,
