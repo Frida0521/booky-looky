@@ -148,7 +148,7 @@ Piezas que reutilizamos para conectarnos a Supabase:
 ### 📁 `components/`
 Piezas reutilizables:
 - **`MusicaParaLeer.js`**: la **🎶 Música para leer** de la sala. Botones con
-  directos de música tranquila (lofi, synthwave) o un enlace propio de YouTube o
+  videos largos de música tranquila (lofi, piano, lluvia y jazz) o un enlace propio de YouTube o
   Spotify. Solo suena para ti y tu elección se guarda en tu dispositivo
   (`localStorage`). Las músicas sugeridas están al principio del archivo, en
   `MUSICA_SUGERIDA`: ahí se pueden cambiar o añadir otras.

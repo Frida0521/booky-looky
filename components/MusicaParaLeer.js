@@ -1,16 +1,24 @@
 "use client";
-// "🎶 Música para leer" en la sala: cada lectora elige su música (lofi, jazz…)
+// "🎶 Música para leer" en la sala: cada lectora elige su música (lofi, piano, jazz…)
 // o pega un enlace de YouTube o Spotify. Solo suena para ella, y la web
 // recuerda su elección en este dispositivo para la próxima vez.
 import { useState, useSyncExternalStore } from "react";
 import { reproductorDe } from "@/lib/tablero";
 
-// Directos de música para leer (si alguno deja de funcionar, se cambia aquí)
+// Música sugerida: videos largos (de 2 a 12 horas), no directos, porque los
+// directos desaparecen cuando termina la transmisión. Se repiten solos al acabar.
+// Si alguno deja de funcionar, se cambia aquí: el id es lo que va tras "watch?v=".
+const DE_YOUTUBE = (id) => `https://www.youtube.com/watch?v=${id}`;
 export const MUSICA_SUGERIDA = [
-  { emoji: "☕", nombre: "Lofi para leer", enlace: "https://www.youtube.com/watch?v=jfKfPfyJRdk" },
-  { emoji: "🌙", nombre: "Lofi de noche", enlace: "https://www.youtube.com/watch?v=rUxyKA_-grg" },
-  { emoji: "🌃", nombre: "Synthwave", enlace: "https://www.youtube.com/watch?v=4xDzrJKXOOY" },
-];
+  { emoji: "☕", nombre: "Lofi para leer", id: "8gJ716dhStg" },
+  { emoji: "🎹", nombre: "Piano tranquilo", id: "eit2nlhDVMk" },
+  { emoji: "🌧️", nombre: "Lluvia y jazz", id: "TpiGpKWhkpg" },
+  { emoji: "🎷", nombre: "Café jazz", id: "NJuSStkIZBg" },
+  { emoji: "🌙", nombre: "Lofi de noche", id: "UJs6__K7gSY" },
+].map((m) => ({ ...m, enlace: DE_YOUTUBE(m.id) }));
+
+// Sugerencias antiguas que ya no funcionan: si alguien las tenía guardadas, se olvidan
+const RETIRADAS = ["jfKfPfyJRdk", "rUxyKA_-grg", "4xDzrJKXOOY"].map(DE_YOUTUBE);
 
 // La elección se guarda en el navegador (localStorage)
 const CLAVE = "booky-looky-musica";
@@ -39,10 +47,15 @@ const guardada = {
 };
 
 export default function MusicaParaLeer() {
-  const enlace = useSyncExternalStore(guardada.escuchar, guardada.leer, () => "");
+  const enlaceGuardado = useSyncExternalStore(guardada.escuchar, guardada.leer, () => "");
+  const enlace = RETIRADAS.includes(enlaceGuardado) ? "" : enlaceGuardado;
   const [error, setError] = useState(false);
   const reproductor = enlace ? reproductorDe(enlace) : null;
   const sugerida = MUSICA_SUGERIDA.find((m) => m.enlace === enlace);
+  // Las sugeridas vuelven a empezar solas cuando terminan
+  const src = sugerida
+    ? `${reproductor.src}?loop=1&playlist=${sugerida.id}`
+    : reproductor?.src;
 
   function ponerEnlace(evento) {
     evento.preventDefault();
@@ -115,9 +128,9 @@ export default function MusicaParaLeer() {
             </button>
           </p>
           <iframe
-            key={reproductor.src}
+            key={src}
             className={`reproductor reproductor-${reproductor.tipo}`}
-            src={reproductor.src}
+            src={src}
             title="Música para leer"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
             allowFullScreen

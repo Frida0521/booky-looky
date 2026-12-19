@@ -135,32 +135,6 @@ export default async function Sala({ searchParams }) {
         desactivada={faltaTabla}
       />
 
-      <MusicaParaLeer />
-
-      <section className="tarjeta tarjeta-ancha" id="chat" aria-labelledby="titulo-chat">
-        <h2 id="titulo-chat" className="estanteria-titulo">
-          💬 Chat de la sala
-        </h2>
-        <p className="opcional">
-          Para comentar con quien está leyendo a la vez. Lo ven todas las lectoras.
-        </p>
-        {errorChat ? (
-          <p className="aviso" role="alert">
-            Falta preparar el chat de la sala en Supabase (mira el README). 🛠️
-          </p>
-        ) : (
-          <Chat
-            mensajes={mensajes}
-            yoId={lectora.sub}
-            tabla="mensajes_sala"
-            enviar={enviarMensajeSala}
-            borrar={borrarMensajeSala}
-            placeholder="¿Qué tal va tu lectura? 📖"
-            vacio="El chat está tranquilo… ¡saluda a quien esté leyendo! 👋"
-          />
-        )}
-      </section>
-
       <section className="tarjeta tarjeta-ancha" id="registro" aria-labelledby="titulo-registro">
         <div className="registro-cabecera">
           <h2 id="titulo-registro" className="estanteria-titulo">
@@ -186,6 +160,32 @@ export default async function Sala({ searchParams }) {
         <p className="opcional">Lo leído en la sala en los últimos {DIAS_REGISTRO} días.</p>
         <RegistroLectura sesiones={registroLectura} />
       </section>
+
+      <section className="tarjeta tarjeta-ancha" id="chat" aria-labelledby="titulo-chat">
+        <h2 id="titulo-chat" className="estanteria-titulo">
+          💬 Chat de la sala
+        </h2>
+        <p className="opcional">
+          Para comentar con quien está leyendo a la vez. Lo ven todas las lectoras.
+        </p>
+        {errorChat ? (
+          <p className="aviso" role="alert">
+            Falta preparar el chat de la sala en Supabase (mira el README). 🛠️
+          </p>
+        ) : (
+          <Chat
+            mensajes={mensajes}
+            yoId={lectora.sub}
+            tabla="mensajes_sala"
+            enviar={enviarMensajeSala}
+            borrar={borrarMensajeSala}
+            placeholder="¿Qué tal va tu lectura? 📖"
+            vacio="El chat está tranquilo… ¡saluda a quien esté leyendo! 👋"
+          />
+        )}
+      </section>
+
+      <MusicaParaLeer />
     </main>
   );
 }
