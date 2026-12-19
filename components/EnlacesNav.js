@@ -1,6 +1,7 @@
 "use client";
 // Los enlaces del menú. Resalta en rosa la página en la que estás.
 import Link from "next/link";
+import BotonTema from "@/components/BotonTema";
 import { usePathname } from "next/navigation";
 
 const ENLACES = [
@@ -39,6 +40,7 @@ export default function EnlacesNav({ sinLeer = 0 }) {
           </Link>
         );
       })}
+      <BotonTema corto className="enlace-nav" />
     </div>
   );
 }

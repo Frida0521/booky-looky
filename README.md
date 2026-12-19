@@ -92,7 +92,10 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   | Papel | `#fbf6ef` | Fondo de la página |
 
   Si cambias un color ahí, cambia en toda la web. Las portadas de color usan la
-  misma paleta (en `lib/lecturas.js`).
+  misma paleta (`--lomo-1` … `--lomo-8`).
+  Al final está el **🌙 Modo nocturno**: fondo negro, letra blanca y la paleta en
+  colores **neón** (rosa `#FF3EA5`, menta `#1FF2C4`, amarillo `#FFF23A`, lavanda
+  `#C77DFF`, celeste `#3FC8FF`…). Se activa con `<html data-tema="noche">`.
 - **`novedades/page.js`**: **Novedades de Booky Looky**, la primera pantalla al
   entrar. Booky te saluda y te cuenta:
   - **Ahora**: cuántas personas están leyendo en la sala.
@@ -191,6 +194,8 @@ Piezas reutilizables:
   a los personajes principales?), cada una con su texto y hasta 6 fotos tipo polaroid.
 - **`SubirFotoLectura.js`**: el botón «📷 Subir foto» de la reseña. Achica la foto
   (para que pese poco) y la guarda en **Supabase Storage**, en la carpeta de la lectora.
+- **`BotonTema.js`**: el botón 🌙/☀️ para pasar a **modo nocturno** y volver. Está en
+  el menú y abajo de cada página; la web recuerda lo que elegiste en tu navegador.
 - **`Estrellas.js`**: las estrellas de un libro (también salen bajo cada libro de la estantería).
 - **`Logo.js`**: el **logo dibujado** de Booky Looky (usa `public/logo.svg`).
 - **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Clubes,
@@ -352,3 +357,4 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 7. ~~Notas tipo Notion en el visión board.~~ ✅
 8. ~~Avatar con imagen (personajes o dibujos).~~ ✅
 9. ~~Reseña con estrellas, fotos y preguntas sobre el ambiente y los personajes.~~ ✅
+10. ~~Modo nocturno con colores neón.~~ ✅
