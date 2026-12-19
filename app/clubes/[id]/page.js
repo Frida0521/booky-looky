@@ -8,10 +8,14 @@ import Portada from "@/components/Portada";
 import { faltaLaTabla, haceCuanto } from "@/lib/clubes";
 import Navegacion from "@/components/Navegacion";
 import Avatar from "@/components/Avatar";
+import BuscadorLibro from "@/components/BuscadorLibro";
 import {
   borrarClub,
   borrarComentario,
   comentar,
+  empezarLibro,
+  proponerLibro,
+  quitarLibro,
   salirmeDelClub,
   unirmeAlClub,
 } from "../acciones";
@@ -19,11 +23,12 @@ import {
 const MENSAJES_ERROR = {
   comentario: "Tu comentario necesita un texto (máximo 1000 letras).",
   guardar: "No pudimos guardar el cambio. Inténtalo de nuevo en un ratito. 🌷",
+  libro: "El libro necesita un título (máximo 150 letras).",
 };
 
 export default async function PaginaClub({ params, searchParams }) {
   const { id } = await params;
-  const { error } = await searchParams;
+  const { error, nuevo } = await searchParams;
   if (!esIdValido(id)) notFound();
 
   const supabase = await crearClienteServidor();
@@ -49,7 +54,12 @@ export default async function PaginaClub({ params, searchParams }) {
   }
   if (!club) notFound();
 
-  const [{ data: miembros }, { data: comentarios }, { perfil }] = await Promise.all([
+  const [
+    { data: miembros },
+    { data: comentarios },
+    { perfil },
+    { data: librosClub, error: errorLibros },
+  ] = await Promise.all([
     supabase
       .from("miembros_club")
       .select("lectora_id, perfiles(nombre, avatar, foto_url)")
@@ -61,7 +71,16 @@ export default async function PaginaClub({ params, searchParams }) {
       .eq("club_id", id)
       .order("creado_en", { ascending: true }),
     leerPerfil(supabase, lectora.sub),
+    supabase
+      .from("libros_club")
+      .select("id, titulo, autora, portada_url, estado, agregado_por, creado_en, terminado_en, perfiles(nombre)")
+      .eq("club_id", id)
+      .order("creado_en", { ascending: true }),
   ]);
+  const proximos = (librosClub ?? []).filter((l) => l.estado === "siguiente");
+  const leidos = (librosClub ?? [])
+    .filter((l) => l.estado === "leido")
+    .toSorted((a, b) => (b.terminado_en ?? "").localeCompare(a.terminado_en ?? ""));
 
   const soyMiembro = (miembros ?? []).some((m) => m.lectora_id === lectora.sub);
   const soyCreadora = club.creadora_id === lectora.sub;
@@ -77,6 +96,12 @@ export default async function PaginaClub({ params, searchParams }) {
       {error && MENSAJES_ERROR[error] && (
         <p className="aviso" role="alert">
           {MENSAJES_ERROR[error]}
+        </p>
+      )}
+
+      {nuevo && (
+        <p className="aviso aviso-feliz" role="status">
+          ¡Libro nuevo! 🎉 El anterior ya está en «Ya leímos».
         </p>
       )}
 
@@ -136,6 +161,107 @@ export default async function PaginaClub({ params, searchParams }) {
           </Link>
         )}
       </section>
+
+      {!errorLibros && (
+        <section className="tarjeta tarjeta-ancha" id="libros" aria-labelledby="titulo-libros">
+          <h2 id="titulo-libros" className="estanteria-titulo">
+            ⏭️ Próximos libros
+          </h2>
+          {proximos.length === 0 ? (
+            <p className="estanteria-vacia">
+              Aún no hay próximos libros.
+              {soyMiembro ? " ¡Propón el siguiente! 🌱" : ""}
+            </p>
+          ) : (
+            <ol className="libros-club">
+              {proximos.map((l) => (
+                <li key={l.id} className="libro-club">
+                  <Portada
+                    titulo={l.titulo}
+                    autora={l.autora}
+                    portadaUrl={l.portada_url}
+                    className="libro-club-portada"
+                  />
+                  <div className="libro-club-datos">
+                    <strong>{l.titulo}</strong>
+                    {l.autora && <span>{l.autora}</span>}
+                    <span className="dato-lectora">
+                      Lo propuso {l.agregado_por === lectora.sub ? "tú" : l.perfiles?.nombre}
+                    </span>
+                    <div className="libro-club-botones">
+                      {soyCreadora && (
+                        <form action={empezarLibro}>
+                          <input type="hidden" name="club_id" value={club.id} />
+                          <input type="hidden" name="id" value={l.id} />
+                          <button type="submit" className="boton-secundario">
+                            📖 Empezar a leerlo
+                          </button>
+                        </form>
+                      )}
+                      {(soyCreadora || l.agregado_por === lectora.sub) && (
+                        <form action={quitarLibro}>
+                          <input type="hidden" name="club_id" value={club.id} />
+                          <input type="hidden" name="id" value={l.id} />
+                          <button type="submit" className="boton-enlace">
+                            Quitar
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {soyCreadora && proximos.length > 0 && (
+            <p className="opcional">
+              Cuando terminen «{club.libro_titulo}», pulsa «📖 Empezar a leerlo» en el
+              siguiente: el actual pasará a «Ya leímos».
+            </p>
+          )}
+
+          {soyMiembro && (
+            <form action={proponerLibro} className="proponer-libro">
+              <input type="hidden" name="club_id" value={club.id} />
+              <p className="etiqueta">Proponer un libro</p>
+              <div className="fila-formulario fila-dos">
+                <BuscadorLibro placeholderTitulo="Mujercitas" placeholderAutora="Louisa May Alcott" />
+              </div>
+              <button type="submit" className="boton-rosa">
+                Añadir a próximos
+              </button>
+            </form>
+          )}
+
+          {leidos.length > 0 && (
+            <>
+              <h2 className="estanteria-titulo">✅ Ya leímos ({leidos.length})</h2>
+              <ol className="libros-club libros-club-leidos">
+                {leidos.map((l) => (
+                  <li key={l.id} className="libro-club">
+                    <Portada
+                      titulo={l.titulo}
+                      autora={l.autora}
+                      portadaUrl={l.portada_url}
+                      className="libro-club-portada"
+                    />
+                    <div className="libro-club-datos">
+                      <strong>{l.titulo}</strong>
+                      {l.autora && <span>{l.autora}</span>}
+                      {l.terminado_en && (
+                        <span className="dato-lectora">
+                          Terminado {haceCuanto(l.terminado_en)}
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+        </section>
+      )}
 
       <h2 className="estanteria-titulo">
         Lectoras del club ({(miembros ?? []).length})

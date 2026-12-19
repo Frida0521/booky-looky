@@ -1687,3 +1687,82 @@ a.pestana {
   font-family: var(--fuente-titulos), sans-serif;
   font-size: 1.3rem;
 }
+
+/* ---------- Varios libros por club ---------- */
+.libros-club {
+  list-style: none;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.9rem;
+}
+
+.libro-club {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: var(--crema);
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 1.1rem;
+  padding: 0.75rem;
+}
+
+.libro-club-portada {
+  width: 4rem;
+  flex-shrink: 0;
+}
+
+.libro-club-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.libro-club-datos strong {
+  font-family: var(--fuente-titulos), sans-serif;
+  font-size: 1.1rem;
+}
+
+.libro-club-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.libro-club-botones .boton-secundario {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.9rem;
+}
+
+.libros-club-leidos .libro-club {
+  background: #f1f7ee;
+}
+
+.proponer-libro {
+  border-top: 3px dashed var(--cafe-chocolate);
+  padding-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* En portadas pequeñas sin foto, solo un libro de color con su inicial */
+.libro-club-portada:not(.con-foto) {
+  padding: 0;
+  align-items: center;
+  overflow: hidden;
+}
+
+.libro-club-portada:not(.con-foto) .libro-autora {
+  display: none;
+}
+
+.libro-club-portada:not(.con-foto) .libro-titulo {
+  font-size: 0;
+}
+
+.libro-club-portada:not(.con-foto) .libro-titulo::first-letter {
+  font-size: 1.8rem;
+}
