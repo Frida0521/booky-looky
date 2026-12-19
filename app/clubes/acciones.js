@@ -150,3 +150,111 @@ export async function borrarClub(formulario) {
   revalidatePath("/clubes");
   redirect("/clubes");
 }
+
+// ---------- Varios libros por club ----------
+
+// Una miembro propone un libro para la lista de "próximos"
+export async function proponerLibro(formulario) {
+  const clubId = idDelClub(formulario);
+  const titulo = String(formulario.get("titulo") ?? "").trim();
+  const autora = String(formulario.get("autora") ?? "").trim();
+  const portada = String(formulario.get("portada_url") ?? "");
+
+  const datosValidos =
+    titulo.length >= 1 &&
+    titulo.length <= 150 &&
+    autora.length <= 100 &&
+    (portada === "" || esPortadaValida(portada));
+  if (!datosValidos) redirect(`/clubes/${clubId}?error=libro#libros`);
+
+  const { supabase, lectoraId } = await lectoraConSesion();
+  const { error } = await supabase.from("libros_club").insert({
+    club_id: clubId,
+    titulo,
+    autora: autora || null,
+    portada_url: portada || null,
+    agregado_por: lectoraId,
+  });
+  if (error) {
+    console.error("Supabase:", error.code, error.message);
+    redirect(`/clubes/${clubId}?error=guardar#libros`);
+  }
+
+  revalidatePath(`/clubes/${clubId}`);
+}
+
+// Quitar un libro de la lista (quien lo propuso o la creadora; lo asegura Supabase)
+export async function quitarLibro(formulario) {
+  const clubId = idDelClub(formulario);
+  const id = String(formulario.get("id") ?? "");
+  if (!esIdValido(id)) redirect(`/clubes/${clubId}`);
+
+  const { supabase } = await lectoraConSesion();
+  await supabase.from("libros_club").delete().eq("id", id).eq("club_id", clubId);
+
+  revalidatePath(`/clubes/${clubId}`);
+}
+
+// La creadora pasa al siguiente libro: el actual va a "Ya leímos"
+// y el elegido de "Próximos" se convierte en el libro actual.
+export async function empezarLibro(formulario) {
+  const clubId = idDelClub(formulario);
+  const id = String(formulario.get("id") ?? "");
+  if (!esIdValido(id)) redirect(`/clubes/${clubId}`);
+
+  const { supabase, lectoraId } = await lectoraConSesion();
+
+  const [{ data: club }, { data: siguiente }] = await Promise.all([
+    supabase
+      .from("clubes")
+      .select("libro_titulo, libro_autora, portada_url")
+      .eq("id", clubId)
+      .eq("creadora_id", lectoraId)
+      .maybeSingle(),
+    supabase
+      .from("libros_club")
+      .select("id, titulo, autora, portada_url")
+      .eq("id", id)
+      .eq("club_id", clubId)
+      .eq("estado", "siguiente")
+      .maybeSingle(),
+  ]);
+  if (!club || !siguiente) redirect(`/clubes/${clubId}?error=guardar`);
+
+  // 1. El libro actual pasa a "Ya leímos"
+  const { error: errorLeido } = await supabase.from("libros_club").insert({
+    club_id: clubId,
+    titulo: club.libro_titulo,
+    autora: club.libro_autora,
+    portada_url: club.portada_url,
+    estado: "leido",
+    agregado_por: lectoraId,
+    terminado_en: new Date().toISOString(),
+  });
+  if (errorLeido) {
+    console.error("Supabase:", errorLeido.code, errorLeido.message);
+    redirect(`/clubes/${clubId}?error=guardar`);
+  }
+
+  // 2. El elegido se convierte en el libro actual
+  const { error: errorClub } = await supabase
+    .from("clubes")
+    .update({
+      libro_titulo: siguiente.titulo,
+      libro_autora: siguiente.autora,
+      portada_url: siguiente.portada_url,
+    })
+    .eq("id", clubId)
+    .eq("creadora_id", lectoraId);
+  if (errorClub) {
+    console.error("Supabase:", errorClub.code, errorClub.message);
+    redirect(`/clubes/${clubId}?error=guardar`);
+  }
+
+  // 3. Y sale de la lista de próximos
+  await supabase.from("libros_club").delete().eq("id", siguiente.id);
+
+  revalidatePath(`/clubes/${clubId}`);
+  revalidatePath("/clubes");
+  redirect(`/clubes/${clubId}?nuevo=1`);
+}

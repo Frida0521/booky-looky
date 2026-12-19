@@ -112,7 +112,11 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 - **`clubes/[id]/page.js`**: la página de un club: el libro que están leyendo,
   las lectoras del club (👑 = la creadora), el botón **Unirme / Salirme** y los
   **comentarios**. Solo las miembros pueden comentar; la creadora puede borrar el club.
-- **`clubes/acciones.js`**: crear un club, unirse, salirse, comentar y borrar.
+  Un club lee **varios libros**: las miembros proponen libros en **⏭️ Próximos libros**
+  y, cuando terminan el actual, la creadora pulsa «📖 Empezar a leerlo» en el siguiente.
+  El libro anterior pasa a **✅ Ya leímos**.
+- **`clubes/acciones.js`**: crear un club, unirse, salirse, comentar y borrar; proponer,
+  quitar y empezar libros del club.
 - **`comunidad/page.js`**: todas las lectoras con perfil. Pulsa una para ver el suyo,
   o el botón 💌 para mandarle un **mensaje privado**.
 - **`mensajes/page.js`**: tu **bandeja de mensajes privados**: una fila por
@@ -189,6 +193,8 @@ solo la dueña de la lectura los escribe.
 `..._foto_avatar.sql` crea la carpeta **avatares** en Supabase Storage (pública para
 ver, máximo 1 MB) y añade la imagen al perfil: cada lectora solo puede subir o
 cambiar imágenes en **su** carpeta.
+`..._libros_club.sql` crea la lista de **libros de cada club** (próximos y ya
+leídos): las miembros proponen libros; solo la creadora pasa al siguiente.
 `..._chat_sala.sql` crea el **chat de la sala**: todas las lectoras con sesión lo
 leen, y cada una solo escribe y borra sus propios mensajes.
 `..._mensajes_privados.sql` crea los **mensajes privados** y los **bloqueos**: solo
