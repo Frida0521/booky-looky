@@ -555,43 +555,51 @@ a.boton-secundario {
   box-shadow: var(--sombra);
 }
 
-/* Los 6 fondos temáticos (hechos solo con degradados de colores) */
+/* Los 6 fondos temáticos: un dibujo arriba (public/fondos/*.svg) y, debajo,
+   el color del suelo del dibujo para que siga igual hasta abajo */
+.tablero[class*="fondo-"] {
+  /* El dibujo mide la mitad del ancho: dejamos ver el 80 % antes de la primera tarjeta */
+  padding-top: max(7rem, 40%);
+}
+
 .fondo-bosque {
-  background:
-    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.25) 0 6px, transparent 7px) 0 0 / 70px 70px,
-    linear-gradient(160deg, #dde4be, #cad892 55%, #758d46);
+  background: url("/fondos/bosque.svg") center top / 100% auto no-repeat,
+    linear-gradient(#99d98c, #86cc7a);
 }
 
 .fondo-cafe {
-  background:
-    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 18px),
-    linear-gradient(180deg, #efe0cc, #c8a27c);
+  background: url("/fondos/cafe.svg") center top / 100% auto no-repeat,
+    linear-gradient(#c8a27c, #b48c66);
 }
 
 .fondo-noche {
-  background:
-    radial-gradient(#fff 1px, transparent 1.5px) 0 0 / 38px 38px,
-    radial-gradient(var(--amarillo-mantequilla) 1.2px, transparent 2px) 19px 19px / 57px 57px,
-    linear-gradient(180deg, #2b2350, #4a3b7a);
+  background: url("/fondos/noche.svg") center top / 100% auto no-repeat,
+    linear-gradient(#1c1840, #2b2350);
 }
 
 .fondo-fresas {
-  background:
-    radial-gradient(var(--rosa-fresa) 3px, transparent 3.5px) 0 0 / 34px 34px,
-    radial-gradient(var(--verde-salvia) 2px, transparent 2.5px) 17px 17px / 34px 34px,
-    #fdf2f5;
+  background: url("/fondos/fresas.svg") center top / 100% auto no-repeat,
+    linear-gradient(#b5e48c, #a3da7c);
 }
 
 .fondo-mar {
-  background:
-    repeating-linear-gradient(172deg, rgba(255, 255, 255, 0.2) 0 10px, transparent 10px 38px),
-    linear-gradient(180deg, #bdd4f6, #5e9dbe);
+  background: url("/fondos/mar.svg") center top / 100% auto no-repeat,
+    linear-gradient(#3d96dd, #2f82c6);
 }
 
 .fondo-biblioteca {
-  background:
-    linear-gradient(180deg, rgba(40, 20, 10, 0.15), rgba(40, 20, 10, 0.35)),
-    repeating-linear-gradient(90deg, #8a5a3c 0 18px, #a0694a 18px 30px, #6e4530 30px 34px, #c08a5a 34px 46px, #7a4b33 46px 58px);
+  background: url("/fondos/biblioteca.svg") center top / 100% auto no-repeat,
+    linear-gradient(#4a2f22, #3a2419);
+}
+
+/* En las pastillas para elegir fondo se ve el dibujo entero */
+.chip-fondo[class*="fondo-"] {
+  min-height: 4.5rem;
+  min-width: 9rem;
+  display: inline-flex;
+  align-items: flex-end;
+  background-size: cover, cover;
+  background-position: center, center;
 }
 
 .lectura-datos {
@@ -2528,3 +2536,226 @@ body {
 
 .lectura-web:nth-child(3n + 2) .etiqueta-sitio { background: var(--marca-amarillo); }
 .lectura-web:nth-child(3n + 3) .etiqueta-sitio { background: var(--marca-verde); }
+
+/* ---------- ⭐ Reseña con estrellas y fotos ---------- */
+.estrellas {
+  margin: 0.2rem 0 0;
+  display: flex;
+  gap: 0.05rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.estrellas-grandes {
+  font-size: 2rem;
+}
+
+.estrella-llena {
+  color: #ffc93c;
+  text-shadow: 0 2px 0 #f0b429;
+}
+
+.estrella-vacia {
+  color: #ebe1d6;
+}
+
+/* Elegir estrellas: se pintan hasta la que tocas */
+.elegir-estrellas {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+.elegir-estrellas legend {
+  margin-bottom: 0.3rem;
+}
+
+.estrella {
+  cursor: pointer;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: #ebe1d6;
+  transition: transform 0.12s, color 0.12s;
+}
+
+.estrella:hover {
+  transform: scale(1.15);
+}
+
+.elegir-estrellas:has(.estrella:nth-of-type(1) input:checked) .estrella:nth-of-type(-n + 1),
+.elegir-estrellas:has(.estrella:nth-of-type(2) input:checked) .estrella:nth-of-type(-n + 2),
+.elegir-estrellas:has(.estrella:nth-of-type(3) input:checked) .estrella:nth-of-type(-n + 3),
+.elegir-estrellas:has(.estrella:nth-of-type(4) input:checked) .estrella:nth-of-type(-n + 4),
+.elegir-estrellas:has(.estrella:nth-of-type(5) input:checked) .estrella:nth-of-type(-n + 5) {
+  color: #ffc93c;
+  text-shadow: 0 2px 0 #f0b429;
+}
+
+/* Al pasar el ratón, se ilumina hasta esa estrella (y se apagan las demás) */
+@media (hover: hover) {
+  .elegir-estrellas:has(.estrella:hover) .estrella {
+    color: #ebe1d6 !important;
+    text-shadow: none !important;
+  }
+
+  .elegir-estrellas:has(.estrella:hover) .estrella:hover,
+  .elegir-estrellas:has(.estrella:hover) .estrella:has(~ .estrella:hover) {
+    color: #ffd86b !important;
+    text-shadow: 0 2px 0 #f0b429 !important;
+  }
+}
+
+.estrella:has(input:focus-visible) {
+  outline: 3px solid var(--sb-lavanda);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
+
+.sin-estrellas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  cursor: pointer;
+}
+
+.resena-libro {
+  gap: 1rem;
+}
+
+.resena-parte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--marca-rosa);
+}
+
+.resena-ambiente {
+  background: var(--marca-menta);
+}
+
+.resena-personajes {
+  background: var(--marca-lavanda);
+}
+
+.resena-pregunta {
+  margin: 0;
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+
+.resena-texto {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* Fotos como polaroids pegadas */
+.fotos-resena {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 1.1rem;
+}
+
+.foto-polaroid {
+  background: #fff;
+  padding: 0.5rem 0.5rem 0.6rem;
+  border-radius: 0.4rem;
+  box-shadow: 0 4px 0 rgba(63, 52, 46, 0.08), 0 6px 14px rgba(63, 52, 46, 0.1);
+  transform: rotate(-1.5deg);
+  transition: transform 0.15s;
+}
+
+.foto-polaroid:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.foto-polaroid:hover {
+  transform: rotate(0) scale(1.03);
+}
+
+.foto-polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.2rem;
+}
+
+.foto-pie {
+  margin: 0.45rem 0 0;
+  text-align: center;
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+.foto-polaroid form {
+  text-align: center;
+}
+
+.subir-foto-fila {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.subir-foto-fila .campo {
+  flex: 1 1 14rem;
+}
+
+.subir-foto-fila .boton-secundario {
+  margin: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.escribir-resena > summary {
+  display: inline-block;
+  width: auto;
+  padding: 0.6rem 1.4rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.escribir-resena > summary::-webkit-details-marker {
+  display: none;
+}
+
+.escribir-resena[open] > summary {
+  margin-bottom: 0.4rem;
+}
+
+/* Estrellas debajo de cada libro en la estantería */
+.libro .estrellas {
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 40rem) {
+  .tablero {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .resena-parte {
+    padding: 0.8rem;
+  }
+
+  .fotos-resena {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+}
