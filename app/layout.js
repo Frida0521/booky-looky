@@ -1,16 +1,16 @@
 // El "marco" de toda la web: todo lo que pongas aquí aparece en todas las páginas.
-import { Cormorant_Garamond, Raleway } from "next/font/google";
+import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 
-// Letra elegante de libro clásico para los títulos
-const cormorant = Cormorant_Garamond({
+// Letra redondita y amigable para los títulos
+const fredoka = Fredoka({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600"],
   variable: "--fuente-titulos",
 });
 
-// Letra limpia y fácil de leer para el texto, los botones y el menú
-const raleway = Raleway({
+// Letra suave y fácil de leer para el texto, los botones y el menú
+const nunito = Nunito({
   subsets: ["latin"],
   variable: "--fuente-texto",
 });
@@ -23,7 +23,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={`${cormorant.variable} ${raleway.variable}`}>
+    <html lang="es" className={`${fredoka.variable} ${nunito.variable}`}>
       <body>
         {children}
         <footer className="pie-kawaii">

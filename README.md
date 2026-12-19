@@ -1,6 +1,6 @@
 # 📚 Booky Looky
 
-**Booky Looky** es una comunidad lectora con un estilo de librería minimalista y acogedor.
+**Booky Looky** es una comunidad lectora con un estilo acogedor, de colores pastel y con Booky, nuestra mascota.
 Aquí vas a poder leer, comentar y compartir libros en compañía.
 
 Ya tiene una página de inicio con el logo, el título "Lee acompañada" y un botón
@@ -69,33 +69,38 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 - **`page.js`**: la página de inicio (la dirección `/`). Aquí están el logo,
   a Booky, el título "Lee acompañada" y el botón para entrar. Si quieres cambiar un texto, ¡es aquí!
 - **`layout.js`**: el marco que envuelve todas las páginas. Aquí cargamos las
-  letras, gratis de Google Fonts: **Cormorant Garamond** para los títulos (elegante,
-  de libro clásico) y **Raleway** para el texto, los botones y el menú. También el
+  letras, gratis de Google Fonts: **Fredoka** para los títulos (redondita y
+  amigable) y **Nunito** para el texto, los botones y el menú. También el
   título de la pestaña del navegador y el pie de página.
-- **`globals.css`**: la "ropa" de la web. Arriba del todo está la **paleta de colores**:
-  una base neutra y cálida (papel y tinta) con acentos de la paleta *Spring Bliss*.
+- **`globals.css`**: la "ropa" de la web. Al final del archivo está la sección
+  **🍬 Estilo acogedor**: fondo cálido, tarjetas blancas con sombrita "de
+  caramelo", botones redonditos y títulos resaltados como con marcatextos.
+  Arriba de esa sección está la **paleta de estrellitas**:
 
-  | Nombre | Color | Para qué |
+  | Color | Código | Para qué |
   | --- | --- | --- |
+  | Rosa | `#FFB5D1` | Botón principal, Booky |
+  | Menta | `#93DCCD` | Botón secundario |
+  | Amarillo | `#FFEC8F` | Franja de "Ahora", cinta de Booky |
+  | Naranja | `#FFC48A` | Etiqueta "Ahora" |
+  | Durazno | `#FEC5BB` | Portadas |
+  | Verdes | `#99D98C` `#B5E48C` `#D9ED92` | Portadas y detalles |
+  | Azules | `#64B5F6` `#90CAF9` `#BBDEFB` | Portadas y detalles |
+  | Lavanda | `#E7C6FF` | Portadas, Booky dormida |
   | Tinta | `#3f342e` | Texto |
-  | Papel | `#faf7f2` | Fondo de la página |
-  | Borde | `#e7ded4` | Líneas finas de tarjetas y campos |
-  | Acento | `#33736f` | Botones principales y página actual del menú |
-  | Tonos suaves | | Amarillo, salvia, lavanda, celeste… para detalles |
+  | Papel | `#fbf6ef` | Fondo de la página |
 
   Si cambias un color ahí, cambia en toda la web. Las portadas de color usan la
-  paleta Spring Bliss (en `lib/lecturas.js`). Al final del archivo está la sección
-  **☕ Estilo minimalista y acogedor** (bordes finos, sombras suaves y la mascota),
-  **🔤 Tipografía** y **🎨 Más color**: franjas y subrayados con los colores de la
-  paleta Spring Bliss (cada tarjeta y cada sección lleva el suyo).
-- **`periodico/page.js`**: **El Diario de Booky Looky**, la primera pantalla al
-  entrar. Como la portada de un periódico:
-  - **Última hora**: cuántas personas están leyendo ahora en la sala.
+  misma paleta (en `lib/lecturas.js`).
+- **`novedades/page.js`**: **Novedades de Booky Looky**, la primera pantalla al
+  entrar. Booky te saluda y te cuenta:
+  - **Ahora**: cuántas personas están leyendo en la sala.
   - **📖 Empezaron a leer** y **✅ Terminaron**: lo último de toda la comunidad.
   - **🍓 Clubes nuevos**.
   - **🔗 Lecturas de internet**: artículos y reportajes (Substack, blogs, revistas…)
     que alguien recomienda, con un comentario de por qué le interesó.
-- **`periodico/acciones.js`**: compartir y borrar lecturas de internet.
+- **`novedades/acciones.js`**: compartir y borrar lecturas de internet.
+- **`periodico/page.js`**: el nombre viejo; quien entre ahí llega a Novedades.
 - **`entrar/page.js`**: la página para entrar, con dos pestañas:
   - 🔐 **Contraseña**: entrar con correo y contraseña, **crear una cuenta nueva**
     o "¿Olvidaste tu contraseña?" (te llega un correo para crear otra).
@@ -170,7 +175,6 @@ Piezas reutilizables:
   (`public/booky.svg`). Saluda en la página de inicio. Su versión dormida
   (`public/booky-dormida.svg`) aparece cuando una estantería o lista está vacía.
 - **`EnlacesNav.js`**: los botones del menú, con la página en la que estás resaltada.
-- **`FechaDeHoy.js`**: la fecha de la cabecera del periódico, en tu zona horaria.
 - **`Chat.js`**: el chat que usan tanto la sala como los mensajes privados. Los
   mensajes nuevos aparecen **al momento** (Supabase Realtime). **Enter** envía y
   **Mayúsculas + Enter** hace un salto de línea. Pasa el ratón por un mensaje tuyo
@@ -222,7 +226,7 @@ cambiar imágenes en **su** carpeta.
 leídos): las miembros proponen libros; solo la creadora pasa al siguiente.
 `..._periodico.sql` guarda **cuándo cambió de estado** cada libro (cuándo empezaste
 o terminaste de leerlo; lo pone la base de datos sola) y crea las **lecturas de
-internet** que se comparten en el periódico.
+internet** que se comparten en Novedades.
 `..._chat_sala.sql` crea el **chat de la sala**: todas las lectoras con sesión lo
 leen, y cada una solo escribe y borra sus propios mensajes.
 `..._mensajes_privados.sql` crea los **mensajes privados** y los **bloqueos**: solo

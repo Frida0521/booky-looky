@@ -26,7 +26,7 @@ export default async function Perfil({ searchParams }) {
 
   return (
     <main className="inicio">
-      <Link href="/periodico" className="logo">
+      <Link href="/novedades" className="logo">
         <Logo />
       </Link>
 
