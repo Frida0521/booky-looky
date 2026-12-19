@@ -1819,3 +1819,263 @@ a.pestana {
   max-width: 30rem;
   display: block;
 }
+
+/* =====================================================================
+   🎀 Toque kawaii: decoraciones y animaciones suaves.
+   Todo lo "extra" de decoración está aquí abajo, para encontrarlo fácil.
+   ===================================================================== */
+
+/* Fondo de papel de regalo: corazoncitos, destellos y puntitos */
+body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke='%235b3a29' stroke-width='.8' stroke-linejoin='round' opacity='.32'%3E%3Cpath transform='translate(24 30) scale(1.1)' d='M0 3C0-1 5-1 5 2 5-1 10-1 10 3 10 6 5 9 5 10 5 9 0 6 0 3z' fill='%23ff8fab'/%3E%3Cpath transform='translate(150 150) scale(.9)' d='M0 3C0-1 5-1 5 2 5-1 10-1 10 3 10 6 5 9 5 10 5 9 0 6 0 3z' fill='%23ff8fab'/%3E%3Cpath transform='translate(130 22) scale(1.3)' d='M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8z' fill='%23ffc94d'/%3E%3Cpath transform='translate(40 150)' d='M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8z' fill='%23ffc94d'/%3E%3C/g%3E%3Cg fill='%239cc5a1' opacity='.55'%3E%3Ccircle cx='92' cy='92' r='3'/%3E%3Ccircle cx='190' cy='78' r='2.2'/%3E%3Ccircle cx='100' cy='196' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(var(--amarillo-mantequilla) 1.5px, transparent 1.5px);
+  background-size: 220px 220px, 28px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1;
+  width: 100%;
+}
+
+::selection {
+  background: var(--rosa-fresa);
+  color: var(--cafe-chocolate);
+}
+
+html {
+  scrollbar-color: var(--rosa-fresa) var(--crema);
+}
+
+/* Cinta washi en las tarjetas, como en un álbum de recortes */
+.tarjeta {
+  position: relative;
+}
+
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  width: 7rem;
+  height: 1.6rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 143, 171, 0.85) 0 8px,
+    rgba(255, 214, 224, 0.85) 8px 16px
+  );
+  border-left: 2px dashed rgba(255, 255, 255, 0.7);
+  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 3px;
+  box-shadow: 0 2px 3px rgba(91, 58, 41, 0.15);
+  pointer-events: none;
+}
+
+/* Una de cada dos tarjetas lleva la cinta de otro color y más a un lado */
+.tarjeta:nth-of-type(even)::before {
+  left: 82%;
+  transform: translateX(-50%) rotate(4deg);
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 217, 138, 0.9) 0 10px,
+    rgba(156, 197, 161, 0.85) 10px 20px
+  );
+}
+
+/* Títulos de sección subrayados con marcador */
+.estanteria-titulo {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 0.35rem;
+  background: linear-gradient(
+    transparent 58%,
+    var(--amarillo-mantequilla) 58% 88%,
+    transparent 88%
+  );
+  border-radius: 0.3rem;
+}
+
+/* Títulos grandes con sombrita rosa */
+.titulo-tarjeta,
+.titulo {
+  text-shadow: 3px 3px 0 #ffd1dc;
+}
+
+/* Menú: botones redonditos; la página actual en rosa */
+.navegacion-enlaces {
+  gap: 0.4rem;
+}
+
+.enlace-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.85rem;
+  border: 2.5px solid transparent;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.enlace-nav:hover {
+  background: var(--amarillo-mantequilla);
+  border-color: var(--cafe-chocolate);
+  transform: translateY(-2px);
+}
+
+.enlace-nav[aria-current="page"] {
+  background: var(--rosa-fresa);
+  border-color: var(--cafe-chocolate);
+  box-shadow: 0 3px 0 var(--cafe-chocolate);
+}
+
+.enlace-nav:focus-visible {
+  outline: 3px dashed var(--rosa-fresa);
+  outline-offset: 2px;
+}
+
+.enlace-nav .globo-sin-leer {
+  margin-left: 0.1rem;
+}
+
+@media (max-width: 40rem) {
+  .enlace-nav {
+    padding: 0.3rem 0.65rem;
+  }
+}
+
+/* Booky, la mascota */
+.booky {
+  display: block;
+  height: auto;
+}
+
+.titulo-con-booky {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.booky-saluda {
+  animation: saltito 2.4s ease-in-out infinite;
+}
+
+/* Cuando algo está vacío, sale Booky dormida */
+.estanteria-vacia::before {
+  content: "";
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 auto 0.4rem;
+  background: url("/booky-dormida.svg") center / contain no-repeat;
+  animation: respirar 3.5s ease-in-out infinite;
+}
+
+.chat-vacio::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 0.3rem;
+  background: url("/booky.svg") center / contain no-repeat;
+}
+
+/* Inicio: brillitos que flotan */
+.inicio {
+  position: relative;
+  overflow: hidden;
+}
+
+/* El contenido va por encima de los brillitos */
+.inicio > :not(.destellos) {
+  position: relative;
+  z-index: 1;
+}
+
+.destellos span {
+  z-index: 0;
+  position: absolute;
+  font-size: 1.8rem;
+  color: var(--rosa-fresa);
+  animation: flotar 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.destellos span:nth-child(1) { top: 12%; left: 12%; color: var(--amarillo-mantequilla); }
+.destellos span:nth-child(2) { top: 20%; right: 14%; animation-delay: -1s; }
+.destellos span:nth-child(3) { bottom: 22%; left: 18%; color: var(--verde-salvia); animation-delay: -2s; }
+.destellos span:nth-child(4) { bottom: 14%; right: 20%; animation-delay: -3s; font-size: 2.2rem; }
+.destellos span:nth-child(5) { top: 45%; right: 6%; color: var(--amarillo-mantequilla); animation-delay: -4s; }
+.destellos span:nth-child(6) { top: 52%; left: 5%; animation-delay: -5s; font-size: 1.4rem; }
+
+/* Pie de página */
+.pie-kawaii {
+  text-align: center;
+  font-size: 0.9rem;
+  padding: 1rem 1rem 1.5rem;
+  opacity: 0.8;
+}
+
+/* Animaciones al pasar el ratón */
+.tarjeta-lectora:hover .avatar-mediano,
+.tarjeta-lectora:hover .avatar-foto,
+.cabecera-avatar:hover {
+  animation: menearse 0.5s ease-in-out;
+}
+
+.boton-rosa:hover,
+.boton-secundario:hover {
+  animation: gelatina 0.45s ease;
+}
+
+.titulo-tarjeta:hover {
+  animation: menearse 0.6s ease-in-out;
+}
+
+@keyframes saltito {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes respirar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  50% { transform: translateY(-14px) rotate(12deg); opacity: 0.55; }
+}
+
+@keyframes menearse {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+@keyframes gelatina {
+  0% { scale: 1 1; }
+  30% { scale: 1.06 0.94; }
+  60% { scale: 0.97 1.03; }
+  100% { scale: 1 1; }
+}
+
+/* Si el dispositivo pide menos movimiento, nada se mueve */
+@media (prefers-reduced-motion: reduce) {
+  .booky-saluda,
+  .estanteria-vacia::before,
+  .destellos span,
+  .tarjeta-lectora:hover .avatar-mediano,
+  .tarjeta-lectora:hover .avatar-foto,
+  .cabecera-avatar:hover,
+  .boton-rosa:hover,
+  .boton-secundario:hover,
+  .titulo-tarjeta:hover {
+    animation: none;
+  }
+}
