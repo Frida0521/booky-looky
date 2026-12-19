@@ -1,4 +1,5 @@
 // El perfil público de una lectora: su avatar, su nombre y sus estanterías.
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { esIdValido, leerPerfil } from "@/lib/perfil";
@@ -36,8 +37,14 @@ export default async function PerfilLectora({ params }) {
               Libro favorito: <strong>{perfil.libro_favorito}</strong> 📖
             </p>
           )}
-          {esMiPerfil && (
+          {esMiPerfil ? (
             <p className="opcional">Así ven tu perfil las demás lectoras. 👀</p>
+          ) : (
+            <p>
+              <Link href={`/mensajes/${id}`} className="boton-secundario boton-como-enlace">
+                💌 Enviar mensaje
+              </Link>
+            </p>
           )}
         </div>
       </header>

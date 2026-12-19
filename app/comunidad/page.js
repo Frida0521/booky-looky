@@ -9,6 +9,7 @@ export default async function Comunidad() {
   const supabase = await crearClienteServidor();
   const { data } = await supabase.auth.getClaims();
   if (!data?.claims) redirect("/entrar");
+  const yoId = data.claims.sub;
 
   const { data: perfiles } = await supabase
     .from("perfiles")
@@ -19,11 +20,11 @@ export default async function Comunidad() {
     <main className="pagina">
       <Navegacion />
       <h1 className="titulo-tarjeta">Comunidad 👭</h1>
-      <p>Las lectoras de Booky Looky. Entra a su perfil para ver qué están leyendo.</p>
+      <p>Las lectoras de Booky Looky. Entra a su perfil para ver qué están leyendo, o pulsa 💌 para escribirle.</p>
 
       <ul className="lista-lectoras">
         {(perfiles ?? []).map((p) => (
-          <li key={p.id}>
+          <li key={p.id} className="lectora-con-mensaje">
             <Link href={`/lectora/${p.id}`} className="tarjeta-lectora">
               <Avatar perfil={p} />
               <span>
@@ -33,6 +34,16 @@ export default async function Comunidad() {
                 )}
               </span>
             </Link>
+            {p.id !== yoId && (
+              <Link
+                href={`/mensajes/${p.id}`}
+                className="boton-mensaje"
+                aria-label={`Enviar un mensaje a ${p.nombre}`}
+                title="Enviar mensaje"
+              >
+                💌
+              </Link>
+            )}
           </li>
         ))}
       </ul>

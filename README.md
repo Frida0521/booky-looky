@@ -103,15 +103,24 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   "Terminar por hoy"; entonces te dice cuánto leíste. Una sesión olvidada más de
   12 horas deja de mostrarse. Abajo está el **📜 Registro de lectura**: quién leyó,
   qué libro, cuánto tiempo y a qué hora, agrupado por día (últimos 30 días), con
-  pestañas «Todas» y «Solo yo».
-- **`sala/acciones.js`**: empezar y terminar una sesión de lectura.
+  pestañas «Todas» y «Solo yo». También está el **💬 Chat de la sala**, un chat
+  grupal para comentar con quien esté leyendo a la vez (lo ven todas las lectoras).
+- **`sala/acciones.js`**: empezar y terminar una sesión de lectura, y enviar o
+  borrar mensajes del chat de la sala.
 - **`clubes/page.js`**: todos los **clubes de lectura** y el formulario para crear
   uno (nombre, emoji, libro y descripción). Quien crea un club entra en él sola.
 - **`clubes/[id]/page.js`**: la página de un club: el libro que están leyendo,
   las lectoras del club (👑 = la creadora), el botón **Unirme / Salirme** y los
   **comentarios**. Solo las miembros pueden comentar; la creadora puede borrar el club.
 - **`clubes/acciones.js`**: crear un club, unirse, salirse, comentar y borrar.
-- **`comunidad/page.js`**: todas las lectoras con perfil. Pulsa una para ver el suyo.
+- **`comunidad/page.js`**: todas las lectoras con perfil. Pulsa una para ver el suyo,
+  o el botón 💌 para mandarle un **mensaje privado**.
+- **`mensajes/page.js`**: tu **bandeja de mensajes privados**: una fila por
+  conversación, con el último mensaje y un globito rosa con los que no has leído.
+- **`mensajes/[id]/page.js`**: la **conversación 1 a 1** con una lectora. Tus
+  mensajes dicen «✓ enviado» o «✓✓ leído». Aquí también puedes **🚫 Bloquear**:
+  si bloqueas a alguien, ninguna de las dos puede escribirle a la otra.
+- **`mensajes/acciones.js`**: enviar y borrar mensajes privados, bloquear y desbloquear.
 - **`lectora/[id]/page.js`**: el **perfil público** de una lectora con sus estanterías.
   Los corchetes `[id]` significan "aquí va el id de la lectora": una sola página
   sirve para todas.
@@ -133,11 +142,16 @@ Piezas que reutilizamos para conectarnos a Supabase:
 
 ### 📁 `components/`
 Piezas reutilizables:
+- **`Chat.js`**: el chat que usan tanto la sala como los mensajes privados. Los
+  mensajes nuevos aparecen **al momento** (Supabase Realtime). **Enter** envía y
+  **Mayúsculas + Enter** hace un salto de línea. Pasa el ratón por un mensaje tuyo
+  para borrarlo (🗑️).
 - **`Avatar.js`**: el avatar de una lectora: su imagen si subió una, o su emoji.
 - **`SubirAvatar.js`**: el botón «Subir una imagen» del perfil. Recorta la imagen
   en un cuadrado pequeño y la guarda en **Supabase Storage**, en la carpeta de la lectora.
 - **`Logo.js`**: el **logo dibujado** de Booky Looky (usa `public/logo.svg`).
-- **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Clubes, Comunidad).
+- **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Clubes,
+  Comunidad, Mensajes). Junto a «Mensajes» sale un globito con los que no has leído.
 - **`BuscadorLibro.js`**: los campos "Título" y "Autor/a" con buscador. Mientras
   escribes, enseña libros de **Open Library** (una biblioteca abierta y gratis) con
   su portada; si eliges uno, rellena el autor/a y guarda la portada.
@@ -175,6 +189,11 @@ solo la dueña de la lectura los escribe.
 `..._foto_avatar.sql` crea la carpeta **avatares** en Supabase Storage (pública para
 ver, máximo 1 MB) y añade la imagen al perfil: cada lectora solo puede subir o
 cambiar imágenes en **su** carpeta.
+`..._chat_sala.sql` crea el **chat de la sala**: todas las lectoras con sesión lo
+leen, y cada una solo escribe y borra sus propios mensajes.
+`..._mensajes_privados.sql` crea los **mensajes privados** y los **bloqueos**: solo
+las dos lectoras de una conversación pueden leerla, y nadie puede escribirle a
+quien la bloqueó.
 
 > 💡 Si después de ejecutar un SQL que agrega columnas o tablas algo no se guarda,
 > ejecuta `notify pgrst, 'reload schema';` en el SQL Editor: le pide a Supabase que
@@ -184,7 +203,7 @@ Se ejecutan una sola vez, **en orden**, en Supabase → **SQL Editor** (ver abaj
 ### 📄 `proxy.js`
 El "portero" de la web: se ejecuta antes de cada página. Renueva la sesión
 de la lectora para que no se cierre sola y no deja pasar a las páginas privadas
-(biblioteca, perfil, sala, clubes, comunidad…) a quien no haya entrado.
+(biblioteca, perfil, sala, clubes, comunidad, mensajes…) a quien no haya entrado.
 
 ### 📁 `public/`
 Aquí van las imágenes que se ven tal cual. Un archivo `public/gatito.png` se

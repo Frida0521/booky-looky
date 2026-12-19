@@ -9,6 +9,8 @@ import Navegacion from "@/components/Navegacion";
 import SalaEnVivo from "@/components/SalaEnVivo";
 import RegistroLectura from "@/components/RegistroLectura";
 import { duracionBonita } from "@/lib/tiempo";
+import Chat from "@/components/Chat";
+import { borrarMensajeSala, enviarMensajeSala } from "./acciones";
 
 // Una sesión olvidada abierta más de 12 horas ya no se muestra en la sala
 const HORAS_MAXIMAS = 12;
@@ -19,6 +21,7 @@ function limiteSesiones() {
 const MENSAJES_ERROR = {
   libro: "Elige uno de tus libros de 📖 Leyendo ahora.",
   guardar: "No pudimos guardar tu sesión. Inténtalo de nuevo en un ratito. 🌷",
+  chat: "No pudimos enviar tu mensaje. Inténtalo de nuevo en un ratito. 💬",
 };
 
 // El registro enseña lo leído en los últimos 30 días
@@ -62,7 +65,12 @@ export default async function Sala({ searchParams }) {
     .limit(300);
   if (soloMias) consultaRegistro = consultaRegistro.eq("lectora_id", lectora.sub);
 
-  const [{ lecturas }, { data: sesiones, error: errorSesiones }, { data: terminadas }] = await Promise.all([
+  const [
+    { lecturas },
+    { data: sesiones, error: errorSesiones },
+    { data: terminadas },
+    { data: mensajesRecientes, error: errorChat },
+  ] = await Promise.all([
     leerLecturas(supabase, lectora.sub),
     supabase
       .from("sesiones_lectura")
@@ -71,7 +79,14 @@ export default async function Sala({ searchParams }) {
       .gte("empezada_en", limiteSesiones())
       .order("empezada_en", { ascending: true }),
     consultaRegistro,
+    supabase
+      .from("mensajes_sala")
+      .select("id, texto, creado_en, autora:perfiles(id, nombre, avatar, foto_url)")
+      .order("creado_en", { ascending: false })
+      .limit(60),
   ]);
+  // Los más nuevos abajo, como en cualquier chat
+  const mensajes = (mensajesRecientes ?? []).toReversed();
 
   // Quitamos las sesiones de menos de 1 minuto (seguramente fue sin querer)
   const registroLectura = (terminadas ?? []).filter(
@@ -118,6 +133,30 @@ export default async function Sala({ searchParams }) {
         sesiones={sesiones ?? []}
         desactivada={faltaTabla}
       />
+
+      <section className="tarjeta tarjeta-ancha" id="chat" aria-labelledby="titulo-chat">
+        <h2 id="titulo-chat" className="estanteria-titulo">
+          💬 Chat de la sala
+        </h2>
+        <p className="opcional">
+          Para comentar con quien está leyendo a la vez. Lo ven todas las lectoras.
+        </p>
+        {errorChat ? (
+          <p className="aviso" role="alert">
+            Falta preparar el chat de la sala en Supabase (mira el README). 🛠️
+          </p>
+        ) : (
+          <Chat
+            mensajes={mensajes}
+            yoId={lectora.sub}
+            tabla="mensajes_sala"
+            enviar={enviarMensajeSala}
+            borrar={borrarMensajeSala}
+            placeholder="¿Qué tal va tu lectura? 📖"
+            vacio="El chat está tranquilo… ¡saluda a quien esté leyendo! 👋"
+          />
+        )}
+      </section>
 
       <section className="tarjeta tarjeta-ancha" id="registro" aria-labelledby="titulo-registro">
         <div className="registro-cabecera">
