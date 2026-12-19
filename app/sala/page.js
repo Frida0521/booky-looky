@@ -7,6 +7,7 @@ import { leerPerfil } from "@/lib/perfil";
 import { leerLecturas } from "@/lib/lecturas";
 import Navegacion from "@/components/Navegacion";
 import SalaEnVivo from "@/components/SalaEnVivo";
+import MusicaParaLeer from "@/components/MusicaParaLeer";
 import RegistroLectura from "@/components/RegistroLectura";
 import { duracionBonita } from "@/lib/tiempo";
 import Chat from "@/components/Chat";
@@ -133,6 +134,8 @@ export default async function Sala({ searchParams }) {
         sesiones={sesiones ?? []}
         desactivada={faltaTabla}
       />
+
+      <MusicaParaLeer />
 
       <section className="tarjeta tarjeta-ancha" id="chat" aria-labelledby="titulo-chat">
         <h2 id="titulo-chat" className="estanteria-titulo">

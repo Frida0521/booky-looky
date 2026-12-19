@@ -105,6 +105,7 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   qué libro, cuánto tiempo y a qué hora, agrupado por día (últimos 30 días), con
   pestañas «Todas» y «Solo yo». También está el **💬 Chat de la sala**, un chat
   grupal para comentar con quien esté leyendo a la vez (lo ven todas las lectoras).
+  Y **🎶 Música para leer**: música tranquila para escuchar mientras lees.
 - **`sala/acciones.js`**: empezar y terminar una sesión de lectura, y enviar o
   borrar mensajes del chat de la sala.
 - **`clubes/page.js`**: todos los **clubes de lectura** y el formulario para crear
@@ -146,6 +147,11 @@ Piezas que reutilizamos para conectarnos a Supabase:
 
 ### 📁 `components/`
 Piezas reutilizables:
+- **`MusicaParaLeer.js`**: la **🎶 Música para leer** de la sala. Botones con
+  directos de música tranquila (lofi, synthwave) o un enlace propio de YouTube o
+  Spotify. Solo suena para ti y tu elección se guarda en tu dispositivo
+  (`localStorage`). Las músicas sugeridas están al principio del archivo, en
+  `MUSICA_SUGERIDA`: ahí se pueden cambiar o añadir otras.
 - **`Chat.js`**: el chat que usan tanto la sala como los mensajes privados. Los
   mensajes nuevos aparecen **al momento** (Supabase Realtime). **Enter** envía y
   **Mayúsculas + Enter** hace un salto de línea. Pasa el ratón por un mensaje tuyo
