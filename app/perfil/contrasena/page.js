@@ -36,7 +36,7 @@ export default function CambiarContrasena() {
 
   return (
     <main className="inicio">
-      <Link href="/biblioteca" className="logo">
+      <Link href="/periodico" className="logo">
         <Logo />
       </Link>
 

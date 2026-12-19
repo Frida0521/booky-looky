@@ -6,16 +6,6 @@ import Booky from "@/components/Booky";
 export default function Inicio() {
   return (
     <main className="inicio">
-      {/* Brillitos que flotan de fondo (solo decoración) */}
-      <div className="destellos" aria-hidden="true">
-        <span>✦</span>
-        <span>♡</span>
-        <span>☆</span>
-        <span>✿</span>
-        <span>✦</span>
-        <span>♡</span>
-      </div>
-
       <p className="logo-portada">
         <Logo grande prioridad />
       </p>

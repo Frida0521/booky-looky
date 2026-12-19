@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const ENLACES = [
-  { href: "/biblioteca", texto: "Mi biblioteca", emoji: "📚" },
-  { href: "/sala", texto: "Sala de lectura", emoji: "☕" },
-  { href: "/clubes", texto: "Clubes", emoji: "🍓" },
-  { href: "/comunidad", texto: "Comunidad", emoji: "🌷" },
-  { href: "/mensajes", texto: "Mensajes", emoji: "💌" },
+  { href: "/periodico", texto: "Periódico" },
+  { href: "/biblioteca", texto: "Mi biblioteca" },
+  { href: "/sala", texto: "Sala de lectura" },
+  { href: "/clubes", texto: "Clubes" },
+  { href: "/comunidad", texto: "Comunidad" },
+  { href: "/mensajes", texto: "Mensajes" },
 ];
 
 export default function EnlacesNav({ sinLeer = 0 }) {
@@ -16,7 +17,7 @@ export default function EnlacesNav({ sinLeer = 0 }) {
 
   return (
     <div className="navegacion-enlaces">
-      {ENLACES.map(({ href, texto, emoji }) => {
+      {ENLACES.map(({ href, texto }) => {
         // "/comunidad" también cuenta como actual en los perfiles de lectoras
         const actual =
           ruta === href ||
@@ -29,7 +30,7 @@ export default function EnlacesNav({ sinLeer = 0 }) {
             className="enlace-nav"
             aria-current={actual ? "page" : undefined}
           >
-            <span aria-hidden="true">{emoji}</span> {texto}
+            {texto}
             {href === "/mensajes" && sinLeer > 0 && (
               <span className="globo-sin-leer" aria-label={`, ${sinLeer} sin leer`}>
                 {sinLeer > 9 ? "9+" : sinLeer}
