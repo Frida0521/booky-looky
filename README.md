@@ -44,7 +44,7 @@ booky-looky/
 ├── lib/supabase/      ← Las piezas para hablar con Supabase
 ├── lib/perfil.js      ← Los avatares y cómo leer un perfil
 ├── lib/lecturas.js    ← Los estados de un libro y cómo leer las lecturas
-├── lib/tablero.js     ← Fondos, tipos de pin y reproductor de playlists
+├── lib/tablero.js     ← Fondos, tipos de pin, partes de la reseña y reproductor de playlists
 ├── lib/bloques.js     ← Los tipos de bloque de "Mis notas" (tipo Notion)
 ├── lib/portadas.js   ← Buscar libros y portadas en Open Library
 ├── lib/clubes.js      ← Emojis de los clubes y "hace cuánto" de los comentarios
@@ -52,6 +52,7 @@ booky-looky/
 ├── supabase/migrations/ ← Instrucciones (SQL) para crear tablas en la base de datos
 ├── proxy.js           ← El "portero" que revisa la sesión antes de cada página
 ├── public/            ← Imágenes y archivos que se ven tal cual
+│   └── fondos/        ← Los 6 dibujos de fondo del visión board
 ├── .env.example       ← Plantilla para las claves secretas (Supabase)
 ├── .gitignore         ← Lista de cosas que NO se suben a GitHub
 ├── eslint.config.mjs  ← Revisor que avisa de errores en el código
@@ -149,10 +150,13 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
   Los corchetes `[id]` significan "aquí va el id de la lectora": una sola página
   sirve para todas.
 - **`lectora/[id]/libro/[lecturaId]/page.js`**: el **visión board** de una lectura:
-  fondo temático (🌿☕🌙🌸🌊🕯️), reseña, playlist de Spotify o YouTube y
+  fondo temático con su dibujo (🌿 bosque, ☕ café lluvioso, 🌙 noche estrellada,
+  🌸 jardín de fresas, 🌊 mar, 🕯️ biblioteca antigua; están en `public/fondos/`),
+  la **reseña con estrellas y fotos**, playlist de Spotify o YouTube y
   **pines** de visión lectora (💡 idea, ❤️ frase, 😭 me hizo llorar, 🤔 pregunta,
   🔥 giro). Todas lo ven; solo la dueña lo decora.
-- **`lectora/[id]/libro/[lecturaId]/acciones.js`**: guardar el tablero, pegar y quitar pines.
+- **`lectora/[id]/libro/[lecturaId]/acciones.js`**: guardar el tablero y la reseña,
+  poner y quitar fotos, pegar y quitar pines.
 - **`perfil/page.js`**: el formulario del perfil: nombre, avatar kawaii
   (🐱🐰🐻🦊🐸🐼🐧🦉) y libro favorito.
 - **`perfil/acciones.js`**: lo que pasa al pulsar "Guardar mi perfil": comprueba
@@ -182,6 +186,12 @@ Piezas reutilizables:
 - **`Avatar.js`**: el avatar de una lectora: su imagen si subió una, o su emoji.
 - **`SubirAvatar.js`**: el botón «Subir una imagen» del perfil. Recorta la imagen
   en un cuadrado pequeño y la guarda en **Supabase Storage**, en la carpeta de la lectora.
+- **`ResenaConFotos.js`**: la reseña de un libro: **⭐ de 1 a 5 estrellas** y tres
+  preguntas (✍️ ¿qué te pareció?, 🏞️ ¿cómo imaginas el ambiente?, 👥 ¿cómo imaginas
+  a los personajes principales?), cada una con su texto y hasta 6 fotos tipo polaroid.
+- **`SubirFotoLectura.js`**: el botón «📷 Subir foto» de la reseña. Achica la foto
+  (para que pese poco) y la guarda en **Supabase Storage**, en la carpeta de la lectora.
+- **`Estrellas.js`**: las estrellas de un libro (también salen bajo cada libro de la estantería).
 - **`Logo.js`**: el **logo dibujado** de Booky Looky (usa `public/logo.svg`).
 - **`Navegacion.js`**: el menú de arriba (logo, Mi biblioteca, Sala de lectura, Clubes,
   Comunidad, Mensajes). Junto a «Mensajes» sale un globito con los que no has leído.
@@ -224,6 +234,10 @@ ver, máximo 1 MB) y añade la imagen al perfil: cada lectora solo puede subir o
 cambiar imágenes en **su** carpeta.
 `..._libros_club.sql` crea la lista de **libros de cada club** (próximos y ya
 leídos): las miembros proponen libros; solo la creadora pasa al siguiente.
+`..._resena_estrellas_fotos.sql` añade a cada libro la **calificación** (1 a 5
+estrellas) y las respuestas de **ambiente** y **personajes**, crea la carpeta de
+fotos `fotos-lecturas` (máximo 2 MB por foto) y la lista de **fotos de cada reseña**.
+Todas las lectoras con sesión ven las fotos; cada una solo sube y borra las suyas.
 `..._periodico.sql` guarda **cuándo cambió de estado** cada libro (cuándo empezaste
 o terminaste de leerlo; lo pone la base de datos sola) y crea las **lecturas de
 internet** que se comparten en Novedades.
@@ -337,3 +351,4 @@ Sin esto, el enlace del correo no sabría a qué web volver.
 6. ~~Portadas reales de los libros.~~ ✅
 7. ~~Notas tipo Notion en el visión board.~~ ✅
 8. ~~Avatar con imagen (personajes o dibujos).~~ ✅
+9. ~~Reseña con estrellas, fotos y preguntas sobre el ambiente y los personajes.~~ ✅

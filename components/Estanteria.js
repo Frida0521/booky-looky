@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ESTADOS } from "@/lib/lecturas";
 import Portada from "@/components/Portada";
+import Estrellas from "@/components/Estrellas";
 import { cambiarEstado, quitarLectura } from "@/app/biblioteca/acciones";
 
 export default function Estanteria({ lecturas, lectoraId, editable = false }) {
@@ -37,6 +38,7 @@ export default function Estanteria({ lecturas, lectoraId, editable = false }) {
                   portadaUrl={libro.portada_url}
                 />
               </Link>
+              {libro.calificacion && <Estrellas cuantas={libro.calificacion} />}
 
               {editable && (
                 <div className="libro-acciones">

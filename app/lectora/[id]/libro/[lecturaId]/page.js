@@ -9,10 +9,12 @@ import Portada from "@/components/Portada";
 import { FONDOS, TIPOS_PIN, reproductorDe, tipoPin } from "@/lib/tablero";
 import Navegacion from "@/components/Navegacion";
 import Notas from "@/components/Notas";
+import ResenaConFotos from "@/components/ResenaConFotos";
 import { agregarPin, guardarTablero, quitarPin } from "./acciones";
 
 const MENSAJES_ERROR = {
-  datos: "Revisa el formulario: la reseña puede tener como máximo 2000 letras.",
+  datos: "Revisa el formulario: elige un fondo de la lista.",
+  resena: "Cada respuesta de la reseña puede tener como máximo 2000 letras.",
   playlist: "La playlist tiene que ser un enlace de Spotify o de YouTube. 🎧",
   pin: "Tu pin necesita un texto (máximo 500 letras).",
   bloque: "Tu bloque necesita un texto (máximo 2000 letras). Solo el separador va vacío.",
@@ -21,7 +23,7 @@ const MENSAJES_ERROR = {
 
 export default async function PaginaLectura({ params, searchParams }) {
   const { id, lecturaId } = await params;
-  const { error } = await searchParams;
+  const { error, resena: resenaGuardada } = await searchParams;
   if (!esIdValido(id) || !esIdValido(lecturaId)) notFound();
 
   const supabase = await crearClienteServidor();
@@ -30,7 +32,7 @@ export default async function PaginaLectura({ params, searchParams }) {
 
   const { data: lectura, error: errorLectura } = await supabase
     .from("lecturas")
-    .select("titulo, autora, estado, fondo, playlist_url, resena, portada_url")
+    .select("titulo, autora, estado, fondo, playlist_url, resena, ambiente, personajes, calificacion, portada_url")
     .eq("id", lecturaId)
     .eq("lectora_id", id)
     .maybeSingle();
@@ -49,6 +51,12 @@ export default async function PaginaLectura({ params, searchParams }) {
     .select("id, tipo, contenido")
     .eq("lectura_id", lecturaId)
     .order("orden", { ascending: true })
+    .order("creado_en", { ascending: true });
+
+  const { data: fotos } = await supabase
+    .from("fotos_lectura")
+    .select("id, seccion, url, pie")
+    .eq("lectura_id", lecturaId)
     .order("creado_en", { ascending: true });
 
   const { perfil } = await leerPerfil(supabase, id);
@@ -96,17 +104,18 @@ export default async function PaginaLectura({ params, searchParams }) {
             <h1 className="titulo-tarjeta">{lectura.titulo}</h1>
             {lectura.autora && <p>de {lectura.autora}</p>}
             <p className="etiqueta-estado">{nombreEstado(lectura.estado)}</p>
-            {lectura.resena ? (
-              <blockquote className="resena">{lectura.resena}</blockquote>
-            ) : (
-              esMia && (
-                <p className="opcional">
-                  Todavía no escribiste tu reseña. Ábrela en «Decorar mi tablero». ✍️
-                </p>
-              )
-            )}
           </div>
         </article>
+
+        <ResenaConFotos
+          lectura={lectura}
+          fotos={fotos ?? []}
+          esMia={esMia}
+          nombre={perfil?.nombre ?? "la lectora"}
+          lectoraId={id}
+          lecturaId={lecturaId}
+          guardada={resenaGuardada === "1"}
+        />
 
         {reproductor && (
           <section className="tarjeta tarjeta-ancha">
@@ -241,19 +250,6 @@ export default async function PaginaLectura({ params, searchParams }) {
                 placeholder="https://open.spotify.com/playlist/…"
                 className="campo"
                 defaultValue={lectura.playlist_url ?? ""}
-              />
-
-              <label htmlFor="resena" className="etiqueta">
-                Mi reseña <span className="opcional">(opcional)</span>
-              </label>
-              <textarea
-                id="resena"
-                name="resena"
-                maxLength={2000}
-                rows={5}
-                placeholder="¿Qué te pareció este libro?"
-                className="campo campo-texto"
-                defaultValue={lectura.resena ?? ""}
               />
 
               <button type="submit" className="boton-rosa">
