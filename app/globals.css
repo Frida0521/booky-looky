@@ -1872,8 +1872,7 @@ a {
 /* Títulos con un peso más tranquilo */
 .titulo,
 .titulo-tarjeta,
-.estanteria-titulo,
-.periodico-nombre {
+.estanteria-titulo {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -2044,39 +2043,7 @@ a {
   }
 }
 
-/* ---------- 📰 El periódico ---------- */
-.cabecera-periodico {
-  text-align: center;
-  border-top: 2px solid var(--tinta);
-  border-bottom: 4px double var(--tinta);
-  padding: 0.6rem 0 0.9rem;
-}
-
-.cabecera-periodico p {
-  margin: 0;
-}
-
-.periodico-antetitulo {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--borde);
-  padding-bottom: 0.45rem;
-}
-
-.periodico-nombre {
-  margin: 0.6rem 0 0.2rem;
-  font-family: var(--fuente-titulos), sans-serif;
-  font-size: clamp(2.1rem, 7vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.05;
-}
-
-.periodico-lema {
-  font-style: italic;
-}
-
+/* ---------- 💌 Novedades (primera pantalla) ---------- */
 .periodico-ultima-hora {
   display: flex;
   align-items: center;
@@ -2285,152 +2252,279 @@ a {
   margin: 0 0 0 0.3rem;
 }
 
-/* ---------- 🔤 Tipografía: Cormorant Garamond (títulos) + Raleway (texto) ---------- */
+/* =====================================================================
+   🍬 Estilo acogedor: letras redonditas (Fredoka + Nunito), pasteles
+   suaves y botones "de caramelo". Va por encima de todo lo de arriba.
+   ===================================================================== */
+:root {
+  --papel: #fbf6ef; /* fondo cálido */
+  --superficie: #ffffff; /* tarjetas */
+  --borde: #f1e6da; /* bordes suaves */
+  --sombra: 0 4px 0 var(--borde); /* sombra "de caramelo" */
+  --sombra-alta: 0 6px 0 var(--borde);
+  --acento: #a63d6b; /* rosa oscuro para textos y enlaces (se lee bien) */
+  --acento-suave: #ffe3ee;
+
+  /* Paleta de estrellitas (la que eligió Frida) */
+  --sb-rosa: #ffb5d1;
+  --sb-rosa-sombra: #e68fb2;
+  --sb-menta: #93dccd;
+  --sb-menta-clara: #d2f3ec;
+  --sb-menta-sombra: #6fc4b2;
+  --sb-lavanda: #e7c6ff;
+  --sb-amarillo: #ffec8f;
+  --sb-durazno: #fec5bb;
+  --sb-naranja: #ffc48a;
+  --sb-celeste: #90caf9;
+  --sb-azul: #64b5f6;
+  --sb-celeste-claro: #bbdefb;
+  --sb-verde-hoja: #99d98c;
+  --sb-verde: #b5e48c;
+  --sb-lima: #d9ed92;
+
+  /* Colores para resaltar títulos (como marcatextos) */
+  --marca-rosa: #ffd6e6;
+  --marca-menta: #c9efe7;
+  --marca-amarillo: #fff3b8;
+  --marca-lavanda: #f1e0ff;
+  --marca-celeste: #d7ebfd;
+  --marca-verde: #ddf3c4;
+  --marca-naranja: #ffe0c2;
+}
+
 body {
-  /* Raleway trae los números "antiguos" (de distintas alturas): los ponemos normales */
-  font-variant-numeric: lining-nums;
+  background: var(--papel);
+  font-family: var(--fuente-texto), system-ui, sans-serif;
 }
 
-/* Cormorant es más pequeña a igual tamaño: los títulos crecen un poco */
+/* Títulos redonditos */
+.titulo,
+.titulo-tarjeta,
+.estanteria-titulo,
+.periodico-titular,
+.novedades-titulo,
+.noticia-libro,
+.lectura-web-titulo,
+.libro-titulo,
+.libro-club-datos strong,
+.titulo-libro-club {
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 .titulo-tarjeta {
-  font-size: 2.3rem;
-  font-weight: 700;
-}
-
-.estanteria-titulo {
-  font-size: 1.65rem;
-  font-weight: 700;
-}
-
-.periodico-titular {
-  font-size: 1.65rem;
-  font-weight: 700;
-}
-
-.periodico-nombre {
-  font-size: clamp(2.4rem, 8vw, 4.4rem);
-  font-weight: 700;
-}
-
-.titulo {
-  font-weight: 700;
+  font-size: 1.9rem;
 }
 
 .noticia-libro,
-.lectura-web-titulo,
-.libro-club-datos strong,
-.titulo-libro-club {
-  font-weight: 700;
-  font-size: 1.3rem;
+.lectura-web-titulo {
+  font-size: 1.1rem;
+  font-weight: 500;
 }
 
-/* Botones, menú, etiquetas y números van en Raleway (se leen mejor en pequeño) */
-.boton-rosa,
-.boton-secundario,
+.libro-titulo {
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Títulos de sección con marcatextos de color */
+.estanteria-titulo,
+.periodico-titular {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 1.4rem;
+  border: none;
+  padding: 0 0.25rem;
+  background: linear-gradient(transparent 58%, var(--color-marca, var(--marca-rosa)) 58%);
+}
+
+.estanteria-leyendo { --color-marca: var(--marca-rosa); }
+.estanteria-terminado { --color-marca: var(--marca-menta); }
+.estanteria-quiero_leer { --color-marca: var(--marca-amarillo); }
+
+#titulo-empezaron { --color-marca: var(--marca-rosa); }
+#titulo-terminaron { --color-marca: var(--marca-menta); }
+#titulo-clubes { --color-marca: var(--marca-naranja); }
+#titulo-internet { --color-marca: var(--marca-lavanda); }
+
+/* Tarjetas blancas con borde suave y sombrita de caramelo */
+.tarjeta {
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 1.25rem;
+  box-shadow: var(--sombra);
+}
+
+/* Botón principal: rosa caramelo con letra oscura */
+.boton-rosa {
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--tinta);
+  background: var(--sb-rosa);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--sb-rosa-sombra);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.boton-rosa:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--sb-rosa-sombra);
+}
+
+.boton-rosa:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--sb-rosa-sombra);
+}
+
+/* Botón secundario: menta caramelo */
+.boton-secundario {
+  font-family: var(--fuente-texto), system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--sb-menta-clara);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--sb-menta-sombra);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.boton-secundario:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--sb-menta-sombra);
+}
+
+.boton-rosa:focus-visible,
+.boton-secundario:focus-visible,
+.enlace-nav:focus-visible,
+.campo:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid var(--sb-lavanda);
+  outline-offset: 2px;
+}
+
+/* Campos redonditos */
+.campo {
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 0.9rem;
+}
+
+/* Menú: pastillas suaves; la página actual en rosa */
+.navegacion {
+  border-bottom: 2px dashed var(--borde);
+}
+
 .navegacion-enlaces,
 .chat-nombre,
 .cronometro,
 .cronometro-grande,
-.etiqueta-ultima-hora,
 .pin-tipo {
   font-family: var(--fuente-texto), system-ui, sans-serif;
 }
 
-.cronometro,
-.cronometro-grande {
-  font-variant-numeric: lining-nums tabular-nums;
+.enlace-nav {
+  font-weight: 700;
 }
 
-.boton-rosa {
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.01em;
-}
-
-/* ---------- 🎨 Más color de la paleta Spring Bliss ---------- */
-:root {
-  --sb-rosa: #f0acb7;
-  --sb-menta: #b0e3cd;
-  --sb-lavanda: #bab9e1;
-  --sb-amarillo: #eace84;
-  --sb-durazno: #f7a97b;
-  --sb-celeste: #98d0f5;
-  --sb-salmon: #e7a396;
-  --sb-verde: #cad892;
-}
-
-/* Cada tarjeta lleva arriba una franja de color, que va cambiando */
-.tarjeta {
-  border-top: 5px solid var(--color-franja, var(--sb-rosa));
-}
-
-.tarjeta:nth-of-type(4n + 2) { --color-franja: var(--sb-menta); }
-.tarjeta:nth-of-type(4n + 3) { --color-franja: var(--sb-lavanda); }
-.tarjeta:nth-of-type(4n + 4) { --color-franja: var(--sb-amarillo); }
-
-/* Títulos de sección con un subrayado de color */
-.estanteria-titulo {
-  width: fit-content;
-  max-width: 100%;
-  border-bottom: 3px solid var(--color-seccion, var(--sb-rosa));
-  padding-bottom: 0.1rem;
-}
-
-.estanteria-leyendo { --color-seccion: var(--sb-rosa); }
-.estanteria-terminado { --color-seccion: var(--sb-menta); }
-.estanteria-quiero_leer { --color-seccion: var(--sb-amarillo); }
-
-/* El periódico: cada sección con su color */
-.periodico-titular {
-  border-bottom: 3px solid var(--color-seccion, var(--tinta));
-}
-
-#titulo-empezaron { --color-seccion: var(--sb-rosa); }
-#titulo-terminaron { --color-seccion: var(--sb-menta); }
-#titulo-clubes { --color-seccion: var(--sb-amarillo); }
-#titulo-internet { --color-seccion: var(--sb-lavanda); }
-
-.noticia-enlace,
-.noticia-club {
-  border-left: 4px solid var(--color-seccion, var(--sb-rosa));
-}
-
-.periodico-lateral .noticia-enlace { --color-seccion: var(--sb-menta); }
-.periodico-lateral .noticia-club { --color-seccion: var(--sb-amarillo); }
-
-.lectura-web {
-  border-top: 4px solid var(--sb-lavanda);
-}
-
-.lectura-web:nth-child(3n + 2) { border-top-color: var(--sb-durazno); }
-.lectura-web:nth-child(3n + 3) { border-top-color: var(--sb-celeste); }
-
-/* Menú: al pasar el ratón, amarillo; la página actual, menta */
 .enlace-nav:hover {
-  background: #f6ecd0;
+  background: var(--marca-amarillo);
 }
 
 .enlace-nav[aria-current="page"] {
-  background: #d6efe4;
+  background: var(--acento-suave);
+  color: var(--tinta);
+  box-shadow: 0 2px 0 var(--marca-rosa);
 }
 
-/* Botón secundario en menta de la paleta */
-.boton-secundario {
-  background: var(--sb-menta);
-  border-color: var(--sb-menta);
+.cronometro,
+.cronometro-grande {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Tarjetas de la comunidad con un toque de color al pasar el ratón */
+/* Comunidad: un toque de color en cada tarjeta */
 .tarjeta-lectora {
   border-left: 4px solid var(--sb-lavanda);
 }
 
 .lista-lectoras li:nth-child(3n + 2) .tarjeta-lectora { border-left-color: var(--sb-rosa); }
-.lista-lectoras li:nth-child(3n + 3) .tarjeta-lectora { border-left-color: var(--sb-menta); }
+.lista-lectoras li:nth-child(3n + 3) .tarjeta-lectora { border-left-color: var(--sb-celeste); }
 
-/* Títulos dentro de las portadas de color, un poco más grandes con Cormorant */
-.libro-titulo {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.15;
+/* ---------- 💌 Novedades ---------- */
+.cabecera-novedades {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
+
+.novedades-titulo {
+  margin: 0;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.novedades-saludo {
+  margin: 0.25rem 0 0;
+  color: var(--tinta-suave);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 30rem) {
+  .cabecera-novedades .booky {
+    width: 56px;
+  }
+}
+
+/* La franja de "Ahora" (quién está en la sala) */
+.periodico-ultima-hora {
+  background: #fff6c7;
+  border: 2px solid var(--sb-amarillo);
+  border-radius: 1.1rem;
+  box-shadow: 0 4px 0 #f3d968;
+}
+
+.etiqueta-ultima-hora {
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  background: var(--sb-naranja);
+  color: var(--tinta);
+}
+
+.periodico-lateral {
+  border-left: 2px dashed var(--borde);
+}
+
+@media (max-width: 48rem) {
+  .periodico-lateral {
+    border-left: none;
+    border-top: 2px dashed var(--borde);
+  }
+}
+
+/* Cada novedad, una tarjetita blanca */
+.noticia-enlace,
+.noticia-club,
+.lectura-web {
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 1rem;
+  box-shadow: var(--sombra);
+}
+
+.noticia-enlace:hover,
+.noticia-club:hover {
+  transform: translateY(-2px);
+}
+
+.etiqueta-sitio {
+  background: var(--marca-celeste);
+  border: none;
+}
+
+.lectura-web:nth-child(3n + 2) .etiqueta-sitio { background: var(--marca-amarillo); }
+.lectura-web:nth-child(3n + 3) .etiqueta-sitio { background: var(--marca-verde); }

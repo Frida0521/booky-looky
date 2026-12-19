@@ -1,10 +1,10 @@
 "use server";
-// Acciones del periódico: compartir y borrar lecturas de internet.
+// Acciones de las novedades: compartir y borrar lecturas de internet.
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { esIdValido } from "@/lib/perfil";
-import { esEnlaceValido } from "@/lib/periodico";
+import { esEnlaceValido } from "@/lib/novedades";
 
 async function lectoraConSesion() {
   const supabase = await crearClienteServidor();
@@ -24,7 +24,7 @@ export async function compartirLecturaWeb(formulario) {
     titulo.length >= 1 &&
     titulo.length <= 200 &&
     comentario.length <= 500;
-  if (!datosValidos) redirect("/periodico?error=datos#compartir");
+  if (!datosValidos) redirect("/novedades?error=datos#compartir");
 
   const { supabase, lectoraId } = await lectoraConSesion();
   const { error } = await supabase.from("lecturas_web").insert({
@@ -35,19 +35,19 @@ export async function compartirLecturaWeb(formulario) {
   });
   if (error) {
     console.error("Supabase:", error.code, error.message);
-    redirect("/periodico?error=guardar#compartir");
+    redirect("/novedades?error=guardar#compartir");
   }
 
-  revalidatePath("/periodico");
-  redirect("/periodico?compartida=1#internet");
+  revalidatePath("/novedades");
+  redirect("/novedades?compartida=1#internet");
 }
 
 export async function borrarLecturaWeb(formulario) {
   const id = String(formulario.get("id") ?? "");
-  if (!esIdValido(id)) redirect("/periodico");
+  if (!esIdValido(id)) redirect("/novedades");
 
   const { supabase, lectoraId } = await lectoraConSesion();
   await supabase.from("lecturas_web").delete().eq("id", id).eq("lectora_id", lectoraId);
 
-  revalidatePath("/periodico");
+  revalidatePath("/novedades");
 }

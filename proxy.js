@@ -35,7 +35,7 @@ export async function proxy(request) {
   const lectora = data?.claims;
 
   // Si alguien sin sesión intenta entrar a una página privada, la mandamos a /entrar.
-  const paginasPrivadas = ["/biblioteca", "/perfil", "/comunidad", "/lectora", "/sala", "/clubes", "/mensajes", "/periodico"];
+  const paginasPrivadas = ["/biblioteca", "/perfil", "/comunidad", "/lectora", "/sala", "/clubes", "/mensajes", "/novedades"];
   const esPrivada = paginasPrivadas.some((ruta) =>
     request.nextUrl.pathname.startsWith(ruta)
   );
