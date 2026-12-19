@@ -1,7 +1,9 @@
 // El menú de arriba de las páginas de la comunidad.
 // Junto a "Mensajes" sale un globito con los mensajes privados sin leer.
+// Los enlaces están en EnlacesNav (así saben en qué página estás).
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import EnlacesNav from "@/components/EnlacesNav";
 import { crearClienteServidor } from "@/lib/supabase/server";
 
 async function contarSinLeer() {
@@ -28,20 +30,7 @@ export default async function Navegacion() {
       <Link href="/biblioteca" className="logo">
         <Logo />
       </Link>
-      <div className="navegacion-enlaces">
-        <Link href="/biblioteca">Mi biblioteca</Link>
-        <Link href="/sala">Sala de lectura</Link>
-        <Link href="/clubes">Clubes</Link>
-        <Link href="/comunidad">Comunidad</Link>
-        <Link href="/mensajes">
-          Mensajes
-          {sinLeer > 0 && (
-            <span className="globo-sin-leer" aria-label={`, ${sinLeer} sin leer`}>
-              {sinLeer > 9 ? "9+" : sinLeer}
-            </span>
-          )}
-        </Link>
-      </div>
+      <EnlacesNav sinLeer={sinLeer} />
     </nav>
   );
 }

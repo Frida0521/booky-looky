@@ -71,17 +71,24 @@ Si un día creamos `app/libros/page.js`, existirá la dirección `/libros`.
 - **`layout.js`**: el marco que envuelve todas las páginas. Aquí cargamos las
   letras redondeadas (**Fredoka** para títulos y **Nunito** para el texto) y
   el título que aparece en la pestaña del navegador.
-- **`globals.css`**: la "ropa" de la web. Arriba del todo está la **paleta de colores**:
+- **`globals.css`**: la "ropa" de la web. Arriba del todo está la **paleta de colores**
+  (paleta *Spring Bliss*):
 
-  | Nombre | Color |
-  | --- | --- |
-  | Café chocolate | `#5b3a29` |
-  | Crema | `#fff6ea` |
-  | Rosa fresa | `#ff8fab` |
-  | Amarillo mantequilla | `#ffd98a` |
-  | Verde salvia | `#9cc5a1` |
+  | Nombre | Color | Para qué |
+  | --- | --- | --- |
+  | Café chocolate | `#5b3a29` | Texto y bordes |
+  | Crema (rosita pálido) | `#f8e5eb` | Fondo de la página y de los campos |
+  | Rosa fresa | `#f0acb7` | Botones principales |
+  | Amarillo mantequilla | `#eace84` | Subrayados y detalles |
+  | Verde salvia (menta) | `#b0e3cd` | Botones secundarios y avisos |
+  | Lavanda, celeste, durazno, limón, rosa chicle, verde té, rojo fresa | | Acentos: pines, chats, globitos… |
+
+  Las portadas de color usan también la paleta (están en `lib/lecturas.js`).
 
   Si cambias un color ahí, cambia en toda la web.
+  Al final del archivo está la sección **🎀 Toque kawaii**: el fondo de corazoncitos,
+  la cinta washi de las tarjetas, los títulos con marcador y las animaciones suaves
+  (se apagan solas si el dispositivo pide menos movimiento).
 - **`entrar/page.js`**: la página para entrar, con dos pestañas:
   - 🔐 **Contraseña**: entrar con correo y contraseña, **crear una cuenta nueva**
     o "¿Olvidaste tu contraseña?" (te llega un correo para crear otra).
@@ -152,6 +159,10 @@ Piezas reutilizables:
   Spotify. Solo suena para ti y tu elección se guarda en tu dispositivo
   (`localStorage`). Las músicas sugeridas están al principio del archivo, en
   `MUSICA_SUGERIDA`: ahí se pueden cambiar o añadir otras.
+- **`Booky.js`**: **Booky**, la mascota de Booky Looky: un librito con carita
+  (`public/booky.svg`). Saluda en la página de inicio. Su versión dormida
+  (`public/booky-dormida.svg`) aparece cuando una estantería o lista está vacía.
+- **`EnlacesNav.js`**: los botones del menú, con la página en la que estás en rosa.
 - **`Chat.js`**: el chat que usan tanto la sala como los mensajes privados. Los
   mensajes nuevos aparecen **al momento** (Supabase Realtime). **Enter** envía y
   **Mayúsculas + Enter** hace un salto de línea. Pasa el ratón por un mensaje tuyo

@@ -23,7 +23,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es" className={`${fredoka.variable} ${nunito.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <footer className="pie-kawaii">
+          <span aria-hidden="true">📚</span> Hecho con <span aria-label="amor">💕</span> entre
+          libros · Booky Looky
+        </footer>
+      </body>
     </html>
   );
 }
