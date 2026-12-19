@@ -7,19 +7,55 @@ import { useRouter } from "next/navigation";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import { agregarFoto } from "@/app/lectora/[id]/libro/[lecturaId]/acciones";
 
-const LADO_MAXIMO = 1200; // píxeles del lado más largo
+const LADO_MAXIMO = 1600; // píxeles del lado más largo
+const PESO_MAXIMO = 1.9 * 1024 * 1024; // un poco menos de los 2 MB que acepta Supabase
 
-// Achica la imagen (sin recortarla) y la convierte en WebP
+// Abre la imagen. Si el navegador no puede con createImageBitmap (pasa con
+// algunas fotos de iPhone), la abrimos con una etiqueta <img>.
+async function abrirImagen(archivo) {
+  try {
+    return await createImageBitmap(archivo);
+  } catch {
+    const url = URL.createObjectURL(archivo);
+    try {
+      const imagen = new Image();
+      imagen.src = url;
+      await imagen.decode();
+      return imagen;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+}
+
+function lienzoABlob(lienzo, tipo, calidad) {
+  return new Promise((resolver) => lienzo.toBlob(resolver, tipo, calidad));
+}
+
+// Achica la imagen (sin recortarla) hasta que pese menos de PESO_MAXIMO.
+// Usa WebP; Safari no sabe crear WebP (devuelve PNG, que pesa mucho), así
+// que en ese caso usamos JPG.
 async function achicar(archivo) {
-  const imagen = await createImageBitmap(archivo);
-  const escala = Math.min(1, LADO_MAXIMO / Math.max(imagen.width, imagen.height));
-  const lienzo = document.createElement("canvas");
-  lienzo.width = Math.round(imagen.width * escala);
-  lienzo.height = Math.round(imagen.height * escala);
-  lienzo.getContext("2d").drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-  return new Promise((resolver, fallar) =>
-    lienzo.toBlob((blob) => (blob ? resolver(blob) : fallar()), "image/webp", 0.82)
-  );
+  const imagen = await abrirImagen(archivo);
+  const ancho = imagen.width;
+  const alto = imagen.height;
+  let lado = LADO_MAXIMO;
+
+  for (let intento = 0; intento < 5; intento++) {
+    const escala = Math.min(1, lado / Math.max(ancho, alto));
+    const lienzo = document.createElement("canvas");
+    lienzo.width = Math.max(1, Math.round(ancho * escala));
+    lienzo.height = Math.max(1, Math.round(alto * escala));
+    lienzo.getContext("2d").drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+
+    let blob = await lienzoABlob(lienzo, "image/webp", 0.82);
+    if (!blob || blob.type !== "image/webp") {
+      blob = await lienzoABlob(lienzo, "image/jpeg", 0.82);
+    }
+    if (blob && blob.size <= PESO_MAXIMO) return blob;
+    lado = Math.round(lado * 0.75); // todavía pesa mucho: la hacemos más chica
+  }
+  throw new Error("La foto sigue pesando demasiado");
 }
 
 const MENSAJES = {
@@ -47,14 +83,17 @@ export default function SubirFotoLectura({ lectoraId, lecturaId, seccion, pista 
 
     setEstado("subiendo");
     const supabase = crearClienteNavegador();
-    const ruta = `${lectoraId}/${lecturaId}/${crypto.randomUUID()}.webp`;
+    let ruta;
     try {
       const imagen = await achicar(archivo);
+      const extension = imagen.type === "image/webp" ? "webp" : "jpg";
+      ruta = `${lectoraId}/${lecturaId}/${crypto.randomUUID()}.${extension}`;
       const { error } = await supabase.storage
         .from("fotos-lecturas")
-        .upload(ruta, imagen, { contentType: "image/webp" });
+        .upload(ruta, imagen, { contentType: imagen.type });
       if (error) throw error;
-    } catch {
+    } catch (error) {
+      console.error("No se pudo subir la foto:", error);
       setEstado("subir");
       if (campo.current) campo.current.value = "";
       return;
