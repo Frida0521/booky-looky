@@ -107,16 +107,6 @@ export default async function PaginaLectura({ params, searchParams }) {
           </div>
         </article>
 
-        <ResenaConFotos
-          lectura={lectura}
-          fotos={fotos ?? []}
-          esMia={esMia}
-          nombre={perfil?.nombre ?? "la lectora"}
-          lectoraId={id}
-          lecturaId={lecturaId}
-          guardada={resenaGuardada === "1"}
-        />
-
         {reproductor && (
           <section className="tarjeta tarjeta-ancha">
             <h2 className="estanteria-titulo">🎧 La banda sonora de esta lectura</h2>
@@ -130,6 +120,16 @@ export default async function PaginaLectura({ params, searchParams }) {
             />
           </section>
         )}
+
+        <ResenaConFotos
+          lectura={lectura}
+          fotos={fotos ?? []}
+          esMia={esMia}
+          nombre={perfil?.nombre ?? "la lectora"}
+          lectoraId={id}
+          lecturaId={lecturaId}
+          guardada={resenaGuardada === "1"}
+        />
 
         <Notas bloques={bloques ?? []} lecturaId={lecturaId} esMia={esMia} />
 
