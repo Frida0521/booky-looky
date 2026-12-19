@@ -1766,3 +1766,56 @@ a.pestana {
 .libro-club-portada:not(.con-foto) .libro-titulo::first-letter {
   font-size: 1.8rem;
 }
+
+/* ---------- Música para leer (sala) ---------- */
+.musica-sugerida {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.chip-musica {
+  font: inherit;
+  font-weight: 700;
+  color: var(--cafe-chocolate);
+  background: var(--crema);
+  border: 3px solid var(--cafe-chocolate);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.chip-musica:hover {
+  transform: translateY(-2px);
+}
+
+.chip-musica.elegida {
+  background: var(--amarillo-mantequilla);
+  box-shadow: 0 3px 0 var(--cafe-chocolate);
+}
+
+.musica-enlace {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.musica-enlace .campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.musica-enlace .boton-secundario {
+  margin-top: 0;
+}
+
+.musica-sonando .etiqueta {
+  margin-top: 1rem;
+}
+
+.musica-sonando .reproductor-youtube {
+  max-width: 30rem;
+  display: block;
+}
