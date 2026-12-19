@@ -1,6 +1,6 @@
 # 📚 Booky Looky
 
-**Booky Looky** es una comunidad lectora acogedora, con un estilo minimalista y acogedor de librería.
+**Booky Looky** es una comunidad lectora con un estilo de librería minimalista y acogedor.
 Aquí vas a poder leer, comentar y compartir libros en compañía.
 
 Ya tiene una página de inicio con el logo, el título "Lee acompañada" y un botón
